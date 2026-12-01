@@ -1,0 +1,18 @@
+{%- comment -%}
+The viewer that assets/js/lightbox.js opens a gallery's screenshot in, full
+size over the dimmed page. A modal <dialog>, like the menu, so the browser
+keeps focus inside it and closes it with Escape. The panel fills the dialog,
+so any click on it closes it.
+{%- endcomment -%}
+<dialog class="lightbox" aria-label="Screenshot">
+  <div class="lightbox-panel">
+    <button class="lightbox-close" type="button" aria-label="Close screenshot">
+      {%- include icons/close.svg -%}
+    </button>
+    <figure class="lightbox-figure">
+      {%- comment -%} The script sets its source and size on opening {%- endcomment %}
+      <img class="lightbox-image" alt="">
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+</dialog>

@@ -47,6 +47,8 @@ On phones the header links move into a menu card that drops in at the top of the
 
 Wand and Wit's card links to its page on this site, `/projects/wand-and-wit` (`_pages/wand-and-wit.html`), until wandandwit.com is up; then point its `url` there. Its screenshots are JPEGs in `assets/img/projects/wand-and-wit`, rendered headless by the game's native client on the biome maps with the ultra preset, at 1920 by 1080. Whole frames are scaled to 1280 by 720; the spell shots are the middle 1280 by 720 of the frame, and each cast animation is an eight-frame strip in two rows of four.
 
+A page's screenshots sit in `<div class="shot-gallery">` grids of `<figure>`s, and any of them opens full size over the darkened page when clicked. The page layout adds the viewer, a modal `<dialog>` in `_includes/lightbox.html`, to a page with a gallery, and `assets/js/lightbox.js` makes each screenshot a button that opens it there with its caption. A click anywhere or Escape closes it. Without JavaScript the screenshots are plain images.
+
 ## Search
 
 Notes are searched by topic, note and defined term. A note marks each term it defines in bold, and `_plugins/search.rb` gives every bold term an id from its text, e.g. `/notes/probability/moments#variance`, so a result opens at the definition, which is highlighted. A term defined twice in one note, as `expectation` is in Moments, keeps its first id and the repeat takes the next number, `expectation-2`. Renaming a bold term changes its id, which breaks links to the old one. The plugin publishes the topics, notes and terms as `/notes/search.json`, about 20 KB compressed.

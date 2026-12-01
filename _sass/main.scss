@@ -1325,6 +1325,112 @@ mark {
   }
 }
 
+// A screenshot, made a button by assets/js/lightbox.js, that opens in the
+// viewer
+.shot-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: zoom-in;
+
+  img {
+    display: block;
+  }
+}
+
+// The screenshot viewer, a modal <dialog>, so the browser keeps focus inside
+// it and closes it with Escape. The screenshot at its own size, or as large
+// as fits the screen, over the page dimmed further than for the menu, so the
+// picture stands out.
+.lightbox {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  color: #fff;
+  background: none;
+  border: none;
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 80%);
+  }
+
+  // Grows in as it opens; it closes at once
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+
+    @starting-style {
+      &[open] {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+    }
+
+    &::backdrop {
+      transition: opacity 0.15s ease-out;
+    }
+
+    @starting-style {
+      &[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+// Keeps the page behind the open viewer from scrolling
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+// Fills the dialog, with the close button over the screenshot's corner
+.lightbox-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: zoom-out;
+}
+
+.lightbox-close {
+  @extend .search-close;
+  align-self: flex-end;
+  margin-bottom: 4px;
+  color: rgb(255 255 255 / 80%);
+
+  @media (hover: hover) {
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+.lightbox-figure {
+  margin: 0;
+}
+
+// Leaves room on screen for the close button above and the caption below
+.lightbox-image {
+  display: block;
+  width: auto;
+  max-width: calc(100vw - #{$spacing-unit});
+  height: auto;
+  max-height: calc(100dvh - 120px);
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.lightbox-caption {
+  margin-top: 8px;
+  text-align: center;
+}
+
 
 
 /**

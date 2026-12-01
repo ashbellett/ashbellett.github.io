@@ -10,8 +10,8 @@
   <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
   {%- comment -%}
   GitHub Pages cannot send response headers, so the Content Security Policy
-  is a meta tag. Scripts are the site's own theme toggle, menu and
-  search, which fetches its index from this site, and analytics: Cloudflare
+  is a meta tag. Scripts are the site's own theme toggle, menu, screenshot
+  viewer and search, which fetches its index from this site, and analytics: Cloudflare
   Web Analytics (the beacon script and the endpoint it reports to) and PostHog
   (its library, the add-ons and project settings it loads from the assets
   host, and the API host it reports to). KaTeX output relies on style
@@ -58,6 +58,7 @@
   {%- comment -%} Not deferred: it must set the saved theme before the first paint {%- endcomment %}
   <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ build }}"></script>
   <script src="{{ '/assets/js/menu.js' | relative_url }}?v={{ build }}" defer></script>
+  <script src="{{ '/assets/js/lightbox.js' | relative_url }}?v={{ build }}" defer></script>
   {%- comment -%} The index is tagged like the assets, so it always matches the notes' ids {%- endcomment %}
   <script src="{{ '/assets/js/search.js' | relative_url }}?v={{ build }}" data-index="{{ '/notes/search.json' | relative_url }}?v={{ build }}" defer></script>
   {%- if page.layout == 'post' %}

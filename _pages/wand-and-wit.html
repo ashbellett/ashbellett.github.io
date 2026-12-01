@@ -8,562 +8,563 @@ permalink: /projects/wand-and-wit
 {%- comment -%}
 The Wand and Wit project page. The screenshots are JPEGs in
 assets/img/projects/wand-and-wit, rendered headless by the game's native client
-on the baked small map with the rigged characters, at 1920 by 1080 and scaled
-to 1280 by 720. The character portraits are one 1350 by 720 sheet, and each
-animation grid is eight frames of a cast at 1280 by 711.
+on the ultra preset at 1920 by 1080. Whole frames are scaled to 1280 by 720;
+the spell shots are the middle 1280 by 720 of the frame, so the spell reads
+larger. Each cast animation is eight frames of a strip in two rows of four.
 {%- endcomment %}
 <h1>Wand and Wit</h1>
 
 <p>
-  Wand and Wit is a spell duelling game I'm building: a third-person 3D
-  multiplayer magic duel for 2 to 10 players in a stylised fantasy forest.
-  Players lock on to each other and trade spells, and every spell has a
-  visible wind-up and travel, so the defender can read it and answer with a
-  block or a dodge. The last player standing wins.
+  Wand and Wit is a spell duelling game I'm building: a third-person magic
+  duel for 2 to 10 players in a bright, ink-outlined fantasy world. You pick a
+  character and five spells, lock on to an opponent and trade spells with
+  them, one duel at a time. Every spell has a wind-up you can see and a flight
+  you can follow, so the duel is a game of reading your opponent and answering
+  with a block or a dodge. The last player or team standing wins.
 </p>
 
 <p>
-  It's written from scratch in Rust, with no game engine: about 155,000 lines
-  of Rust across a shared simulation, an authoritative server, a client that renders
-  with wgpu natively and on WebGPU in the browser, and a headless test
-  harness. You can play it at
-  <a href="https://wandandwit.com">wandandwit.com</a> in Chrome on a computer:
-  host a room, send the code to your friends, and start the match when
-  everyone is ready. It's still in development.
-</p>
-
-<h2>Readable duels</h2>
-
-<p>
-  Every attack is decided at the moment it lands, by what the defender did:
-  dodged while it flew, it misses; blocking as it lands, it's blocked;
-  otherwise it hits. Blocking and dodging draw on one shared stamina that
-  recovers slowly, and a blocked spell that empties it breaks the guard and
-  staggers the defender. A spell's cooldown starts short and only grows to its
-  full length if the server confirms a hit, so a whiffed spell comes back
-  sooner. Control doesn't chain: a player who has just been knocked down,
-  lifted or frozen can't be put under more until they've had a moment to
-  recover. Players can jump and fly, and blocking works in the air.
-</p>
-
-<p>
-  Below, the wizard casts ice shard at the witch. The wind-up gathers
-  crystals round him, a glowing crack runs along the ground to her, shards
-  erupt round her, and the hit lands with an impact frame on the caster's
-  screen. A dodge any time before the shards smash would have made it miss.
+  It's written from scratch in Rust on a game engine of my own. It plays in
+  the browser at <a href="https://wandandwit.com">wandandwit.com</a>, in Chrome
+  on a computer, and a native build for Steam is on the way. It's still in
+  development.
 </p>
 
 <div class="shot-gallery">
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/cast-1-wind-up.jpg' | relative_url }}" alt="Seen over his shoulder, the wizard begins his wind-up as ice crystals form in a ring round his feet; the witch waits across the meadow" width="1280" height="720" loading="lazy">
-    <figcaption>1. Wind-up</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/hero.jpg' | relative_url }}" alt="Seen over his shoulder on a forest path, the wizard calls a violet lightning bolt down on the witch across a stream" width="1280" height="720">
+    <figcaption>A duel in the forest</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/cast-2-charge.jpg' | relative_url }}" alt="The wizard raises a glowing ball of ice overhead as the crystals round him brighten" width="1280" height="720" loading="lazy">
-    <figcaption>2. The charge overhead</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/biome-forest.jpg' | relative_url }}" alt="The forest map from the air: a turquoise river winding between stands of trees in late-afternoon light" width="1280" height="720">
+    <figcaption>The forest from the air</figcaption>
+  </figure>
+</div>
+
+<h2>Playing a match</h2>
+
+<h3>Rooms</h3>
+
+<p>
+  Rooms are private. Host one, send the code or the invite link to your
+  friends, and everyone chooses a character, a wand and their spells on the
+  room's stage. The host picks the world, a forest, the plains or the
+  mountains, and the map grows with the number of players. The host starts
+  the match when everyone is ready.
+</p>
+
+<h3>Modes and bots</h3>
+
+<p>
+  A match is a free-for-all or two teams, Azure and Ember. It's played to a
+  number of rounds with one life each, or against the clock, where the fallen
+  come back and the most kills wins. Empty places can be filled with bots at
+  three difficulties: easy bots are forgiving to someone in their first
+  matches, and hard ones follow up their hits, use cover and play for their
+  team. Bots play by exactly the same rules as everyone else.
+</p>
+
+<h3>A match</h3>
+
+<p>
+  Everyone spawns apart and goes looking for a fight. The fallen spectate the
+  duels still going. At the end, everyone sees the results and can save clips
+  of their kills, their deaths or the whole match before heading back to the
+  room for a rematch.
+</p>
+
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/menu.jpg' | relative_url }}" alt="The title screen: a painted wizard and witch trade ice and lightning across a river under autumn trees, with Host and Join buttons" width="1280" height="720" loading="lazy">
+    <figcaption>The title screen</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/cast-3-crack.jpg' | relative_url }}" alt="A jagged white crack races across the grass from the wizard toward the witch" width="1280" height="720" loading="lazy">
-    <figcaption>3. Travel: the crack runs to her</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/lobby.jpg' | relative_url }}" alt="A full room choosing spells: the spell tiles by class on the left, and ten characters standing together on a meadow stage" width="1280" height="720" loading="lazy">
+    <figcaption>A full room choosing spells</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/cast-4-shards.jpg' | relative_url }}" alt="Ice shards burst out of the ground round the witch at the end of the crack" width="1280" height="720" loading="lazy">
-    <figcaption>4. Shards erupt round the target</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/team-round.jpg' | relative_url }}" alt="The countdown to round one under red autumn trees, the teams listed at the top left" width="1280" height="720" loading="lazy">
+    <figcaption>The countdown to a round</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/cast-5-impact-frame.jpg' | relative_url }}" alt="The hit: the world drops to a stark black and white frame with speed lines converging on an icy flash" width="1280" height="720" loading="lazy">
-    <figcaption>5. Impact frame</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/results.jpg' | relative_url }}" alt="The results: Azure wins, each player's kills and damage, and the clips of the match ready to save" width="1280" height="720" loading="lazy">
+    <figcaption>The results and the clips</figcaption>
+  </figure>
+</div>
+
+<h2>The duel</h2>
+
+<h3>One duel at a time</h3>
+
+<p>
+  Look at an enemy who isn't already fighting and the lock-on starts a duel
+  between the two of you. As it begins, the camera glides in on your opponent
+  between letterbox bars, holds on them, and whips back behind you just as
+  "Duel!" flashes up and casting opens. Until one of you falls or walks away,
+  your spells reach only each other, and nobody else can join in. Outlines
+  and arrows show who's free to fight and where your opponent is.
+</p>
+
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/duel-in.jpg' | relative_url }}" alt="Between letterbox bars, the camera holds on the witch, outlined in gold, wading in a stream" width="1280" height="720" loading="lazy">
+    <figcaption>The opening: the camera finds your opponent</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/cast-6-burst.jpg' | relative_url }}" alt="A ring of frost and a burst of ice and smoke where the witch stood" width="1280" height="720" loading="lazy">
-    <figcaption>6. The burst</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/duel-go.jpg' | relative_url }}" alt="Back behind the wizard on a forest path as the word Duel! appears over the witch" width="1280" height="720" loading="lazy">
+    <figcaption>"Duel!"</figcaption>
+  </figure>
+</div>
+
+<h3>Read and answer</h3>
+
+<p>
+  Every spell gives itself away: a pose and a glow as it winds up, then a
+  flight or a gathering over its target. Dodge while it's on its way and it
+  misses. Raise your guard as it lands and it breaks on a disc of clear
+  light. Do neither and it hits. Blocking and dodging draw on one shared
+  stamina, and a spell that empties it shatters the guard and staggers you.
+  Someone who has just been knocked down, lifted or frozen can't be put under
+  more straight away, so control never chains.
+</p>
+
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/tell.jpg' | relative_url }}" alt="Seen by the wizard, the witch glows gold in the stream as she winds up a spell at him" width="1280" height="720" loading="lazy">
+    <figcaption>The tell: she's winding up at you</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/block.jpg' | relative_url }}" alt="Ice shards burst against a disc of clear light held up by the wizard" width="1280" height="720" loading="lazy">
+    <figcaption>Block</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/dodge.jpg' | relative_url }}" alt="The wizard darts aside in a blur of speed lines" width="1280" height="720" loading="lazy">
+    <figcaption>Dodge</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/hit.jpg' | relative_url }}" alt="The screen washes red as the spell lands on the wizard" width="1280" height="720" loading="lazy">
+    <figcaption>Or take the hit</figcaption>
+  </figure>
+</div>
+
+<h3>Rhythm</h3>
+
+<p>
+  Spells come in a rhythm. Cast again the moment you're able and the next
+  spell comes sooner, and your wand runs hotter with every cast in the chain:
+  sparks fly from the tip, its light burns whiter, and a coal glows on it
+  between casts, so your opponent can see the pressure building. Each wand
+  keeps the colour of its last spell for a beat, so one spell runs into the
+  next.
+</p>
+
+<h3>Flying</h3>
+
+<p>
+  Double tap jump to take off and fly anywhere over the map. Boost and the
+  camera rushes back as the world streams past in speed lines and wind. The
+  air is no refuge, though: nobody can cast or block in flight, so a flyer's
+  only answer to a spell is to land or get out of its way.
+</p>
+
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/take-off.jpg' | relative_url }}" alt="A blurred rush of trees and sunlight as the wizard boosts low over the forest" width="1280" height="720" loading="lazy">
+    <figcaption>A boost through the trees</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/air-mountains.jpg' | relative_url }}" alt="The wizard flies over a rocky mountain spur toward the sea" width="1280" height="720" loading="lazy">
+    <figcaption>Over the mountains</figcaption>
   </figure>
 </div>
 
 <h2>Spells</h2>
 
 <p>
-  There are 24 spells in four classes. Each player picks three primaries for
-  Q, E and R, a secondary for F and a signature for Tab before the match, and
-  keeps them for the match.
+  There are 31 spells in four classes. Before the match, each player picks
+  three primaries, a secondary and a signature, and keeps them for the match.
 </p>
+
+<h3>Primaries</h3>
 
 <ul>
-  <li><strong>Primaries:</strong> fire bolt, ice shard, lightning strike,
-    light beam, black hole, boulder throw, brandish weapon (a purple flaming
-    greatsword with a three-hit combo), raise skeleton (a minion that charges
-    the nearest enemy and bursts into bones) and heal.</li>
-  <li><strong>Secondaries:</strong> teleport behind (always out of the
-    target's sight), go invisible, fling (a black tentacle lashes the target
-    18&nbsp;m across the map), mirror spell (sends spells back at their
-    caster), transform enemy (into a chicken) and disable spell (the target's
-    next spell goes up as a firework instead).</li>
-  <li><strong>Signatures:</strong> summon meteor, earthquake, volcanic
-    eruption, time stop, thunderstorm and tidal wave. Each has a minute's
-    cooldown and isn't ready for the first 30 seconds.</li>
-  <li><strong>Cosmetic:</strong> every minute the server grants a random
-    living player change time, change light or change weather, which reshapes
-    the world for everyone while it's held.</li>
+  <li><strong>Fire bolt:</strong> a quick bolt of flame trailing black smoke.</li>
+  <li><strong>Ice shard:</strong> a crack of frost races along the ground, and shards of clear ice erupt round the target.</li>
+  <li><strong>Lightning strike:</strong> a charge gathers over the target's head, then the bolt comes down.</li>
+  <li><strong>Boulder throw:</strong> rocks tear out of the ground round the caster and slam into the target.</li>
+  <li><strong>Light beam:</strong> a magic circle tracks the target, then a column of light drops from the sky.</li>
+  <li><strong>Shoot arrow:</strong> an arrow of light from a bow of light hurls the target backwards.</li>
+  <li><strong>Tornado:</strong> a funnel of turning air whirls the target up and drops them.</li>
+  <li><strong>Drain life:</strong> black tendrils grip the target and drink their life back to the caster.</li>
+  <li><strong>Barrage:</strong> shards of glass and thorns gather over the caster's shoulders and stream at the target.</li>
+  <li><strong>Black hole:</strong> a void opens where it's placed, dragging enemies into its heart as the sky goes black.</li>
+  <li><strong>Raise dead:</strong> a skeleton claws out of the ground, hunts down an enemy and bursts into bones.</li>
+  <li><strong>Brandish weapon:</strong> a greatsword for a three-swing combo, with a leap to close the gap.</li>
 </ul>
 
-<p>
-  Spells are data: their timings, damage, knockback and cooldowns live in a
-  data file, built from shared parts (projectiles, placed areas, launches,
-  melee swings, summons, timed states and map-wide fields), and the native
-  client reloads it while the game runs, so a spell can be tuned mid-duel.
-  Wind-ups sit on a 0.2-second grid by class, so each class has a few cast
-  lengths to learn. The numbers are checked against a set of written balance
-  principles by a report that runs every spell through them. Some of the
-  stranger spells are built on small tricks. Time stop freezes every other
-  player by moving all of their timers forward by the length of the stop, so
-  nothing else in the simulation has to know about it, and spells aimed at a
-  frozen player hang in the air until it ends. The volcano's lava bombs are
-  generated from the cast's id, so the server and every client agree on where
-  each one lands without a message per bomb.
-</p>
-
 <div class="shot-gallery">
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/lightning-strike.jpg' | relative_url }}" alt="A forked lightning bolt lands on the witch inside a glowing violet ring" width="1280" height="720" loading="lazy">
-    <figcaption>Lightning strike</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/light-beam.jpg' | relative_url }}" alt="A column of white light drops from the sky onto the witch" width="1280" height="720" loading="lazy">
-    <figcaption>Light beam</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/black-hole.jpg' | relative_url }}" alt="The witch is lifted toward a black hole ringed by a cyan and violet nebula" width="1280" height="720" loading="lazy">
-    <figcaption>Black hole</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/boulder-throw.jpg' | relative_url }}" alt="Boulders rise out of the ground round the wizard" width="1280" height="720" loading="lazy">
-    <figcaption>Boulder throw</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/raise-skeleton.jpg' | relative_url }}" alt="A skeleton climbs out of a cloud of dust beside the wizard" width="1280" height="720" loading="lazy">
-    <figcaption>Raise skeleton</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/fling.jpg' | relative_url }}" alt="A huge black tentacle curls up out of the ground beside the witch" width="1280" height="720" loading="lazy">
-    <figcaption>Fling</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/mirror-spell.jpg' | relative_url }}" alt="The wizard stands inside a glassy, reflective bubble" width="1280" height="720" loading="lazy">
-    <figcaption>Mirror spell</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/disable-spell.jpg' | relative_url }}" alt="A dark orb of void ringed in violet flies from the wizard's wand" width="1280" height="720" loading="lazy">
-    <figcaption>Disable spell</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/summon-meteor.jpg' | relative_url }}" alt="A blazing meteor trailing a rainbow falls toward the meadow" width="1280" height="720" loading="lazy">
-    <figcaption>Summon meteor</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/earthquake.jpg' | relative_url }}" alt="Glowing cracks split the ground and rocks fly up round the wizard" width="1280" height="720" loading="lazy">
-    <figcaption>Earthquake</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/volcanic-eruption.jpg' | relative_url }}" alt="A volcano streaming lava rises from the meadow under a red sky" width="1280" height="720" loading="lazy">
-    <figcaption>Volcanic eruption</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/thunderstorm.jpg' | relative_url }}" alt="Under a dark storm sky, lightning strikes the witch in the rain" width="1280" height="720" loading="lazy">
-    <figcaption>Thunderstorm</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/tidal-wave.jpg' | relative_url }}" alt="A towering turquoise wave with a foaming crest rolls across the forest" width="1280" height="720" loading="lazy">
-    <figcaption>Tidal wave</figcaption>
-  </figure>
-</div>
-
-<h2>Impact frames</h2>
-
-<p>
-  A hit freezes the caster's view while the duel carries on. The renderer
-  holds the last finished image for a few frames and keeps compositing it
-  through the post-processing stage, so the grade, the speed lines and the HUD
-  stay live while the simulation underneath never pauses. Each spell has its
-  own sequence of frames, built from three kinds of step: a colour grade
-  (greyscale, sepia, inverted), a two-tone frame that splits every pixel into
-  one of two colours by its brightness, and a flash that washes the world
-  toward a colour. Speed lines converge on the point of impact, and the
-  caster's camera shakes and punches in. The player who was hit sees a red
-  frame of their own instead, and their camera stays still. A comfort setting
-  softens the flashes and inversions into a low-saturation hold.
-</p>
-
-<div class="shot-gallery">
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/impact-fire-bolt.jpg' | relative_url }}" alt="A fire bolt hit: the forest drops to a cream and brown silhouette with speed lines converging on the burst" width="1280" height="720" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-fire-bolt.jpg' | relative_url }}" alt="A fire bolt streaks past the witch in the stream, trailing orange flame" width="1280" height="720" loading="lazy">
     <figcaption>Fire bolt</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/impact-ice-shard.jpg' | relative_url }}" alt="An ice shard hit: a black and white frame with an icy flash at the centre" width="1280" height="720" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-ice-shard.jpg' | relative_url }}" alt="Shards of ice burst up round the witch, a ring of light expanding from the hit" width="1280" height="720" loading="lazy">
     <figcaption>Ice shard</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/impact-lightning-strike.jpg' | relative_url }}" alt="A lightning strike hit: the colours invert as the bolt lands on the witch" width="1280" height="720" loading="lazy">
-    <figcaption>Lightning strike</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-boulder-throw.jpg' | relative_url }}" alt="Two great boulders rise out of the stream on either side of the witch" width="1280" height="720" loading="lazy">
+    <figcaption>Boulder throw</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/impact-light-beam.jpg' | relative_url }}" alt="A light beam hit: the scene splits into deep purple and cream" width="1280" height="720" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-light-beam.jpg' | relative_url }}" alt="A blazing column of golden light drops onto the path in front of the wizard" width="1280" height="720" loading="lazy">
     <figcaption>Light beam</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/impact-black-hole.jpg' | relative_url }}" alt="A black hole taking hold: the meadow turns grey with violet rings round the caught witch" width="1280" height="720" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-shoot-arrow.jpg' | relative_url }}" alt="A streak of golden light flies across the stream past the witch" width="1280" height="720" loading="lazy">
+    <figcaption>Shoot arrow</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-tornado.jpg' | relative_url }}" alt="A funnel of white wind lifts the witch high into the air above the stream" width="1280" height="720" loading="lazy">
+    <figcaption>Tornado</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-drain-life.jpg' | relative_url }}" alt="Dark purple tendrils stretch from the wizard's wand toward the witch" width="1280" height="720" loading="lazy">
+    <figcaption>Drain life</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-barrage.jpg' | relative_url }}" alt="A stream of green shards bursts in a glowing ring in front of the wizard" width="1280" height="720" loading="lazy">
+    <figcaption>Barrage</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-black-hole.jpg' | relative_url }}" alt="Under a sky turned black and starry, a ringed void holds the witch in its centre" width="1280" height="720" loading="lazy">
     <figcaption>Black hole</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/impact-summon-meteor.jpg' | relative_url }}" alt="A meteor landing: a white flash with orange silhouettes of the trees" width="1280" height="720" loading="lazy">
-    <figcaption>Summon meteor</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-raise-dead.jpg' | relative_url }}" alt="A skeleton with a glowing violet chest stalks through the stream beside the witch" width="1280" height="720" loading="lazy">
+    <figcaption>Raise dead</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/impact-earthquake.jpg' | relative_url }}" alt="An earthquake: the scene in flat brown and cream, the cracks glowing pale" width="1280" height="720" loading="lazy">
-    <figcaption>Earthquake</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/impact-volcanic-eruption.jpg' | relative_url }}" alt="A volcanic eruption: the scene splits into flat red and yellow shapes" width="1280" height="720" loading="lazy">
-    <figcaption>Volcanic eruption</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-brandish-weapon.jpg' | relative_url }}" alt="The wizard swings a greatsword in a bright white arc" width="1280" height="720" loading="lazy">
+    <figcaption>Brandish weapon</figcaption>
   </figure>
 </div>
 
-<h2>Characters and animation</h2>
+<h3>Secondaries</h3>
+
+<ul>
+  <li><strong>Teleport behind:</strong> appear at the target's back, always out of their sight.</li>
+  <li><strong>Go invisible:</strong> fade to a shimmer that nobody can lock on to.</li>
+  <li><strong>Heal:</strong> mend yourself, or every hurt team-mate nearby on a thread of light.</li>
+  <li><strong>Blind:</strong> darkness closes over the target's view until only a dim spot is left.</li>
+  <li><strong>Fling:</strong> a black tentacle rises beside the target and hurls them across the map.</li>
+  <li><strong>Disable spell:</strong> an orb of void that turns the target's next spell into a harmless firework.</li>
+  <li><strong>Mirror spell:</strong> a shell of clear glass that sends spells back at whoever cast them.</li>
+  <li><strong>Transform:</strong> turns the target into a chicken.</li>
+</ul>
+
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-teleport-behind.jpg' | relative_url }}" alt="In a burst of pink speed lines, the wizard appears right behind the witch in the stream" width="1280" height="720" loading="lazy">
+    <figcaption>Teleport behind</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-heal.jpg' | relative_url }}" alt="Green ribbons of light rise round the wizard from a glowing circle at his feet" width="1280" height="720" loading="lazy">
+    <figcaption>Heal</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-blind.jpg' | relative_url }}" alt="The blinded player's view: darkness everywhere but a small ragged window onto the witch" width="1280" height="720" loading="lazy">
+    <figcaption>Blind, from the target's eyes</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-fling.jpg' | relative_url }}" alt="A dark tentacle bursts up in a purple cloud and throws the witch high over the trees" width="1280" height="720" loading="lazy">
+    <figcaption>Fling</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-disable-spell.jpg' | relative_url }}" alt="A ring of violet void flies across the stream from the witch" width="1280" height="720" loading="lazy">
+    <figcaption>Disable spell</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-mirror-spell.jpg' | relative_url }}" alt="The wizard stands inside a bubble of clear glass that bends the forest behind it" width="1280" height="720" loading="lazy">
+    <figcaption>Mirror spell</figcaption>
+  </figure>
+</div>
+
+<h3>Signatures</h3>
 
 <p>
-  There are ten characters to choose from: wizard, witch, monk, mystic,
-  scholar, alchemist, warlock, fairy, necromancer and goddess, each with one
-  of six wands. They're cosmetic only, and each player in a room wears a
-  different one. The characters arrive as finished, textured models, and a
-  headless Blender pipeline, written in Python, turns each one into something
-  the game can animate, with no hand rigging:
+  A signature is cast from a meter that fills as you deal damage, take it and
+  win duels, and it reaches across the whole map. As you cast one, your
+  camera swings round to face you between letterbox bars, and only one
+  signature can be loose on the map at a time.
 </p>
 
 <ul>
-  <li><strong>Preparation:</strong> the model is joined into one mesh,
-    checked for scale and facing, welded along its UV seams and measured for
-    holes and self-intersections.</li>
-  <li><strong>Skeleton:</strong> the joints are found from the mesh's
-    silhouettes (the armpit fold, the crotch, the narrowest wrist and neck,
-    each finger's tip), with Mixamo's proportions filling in what a
-    silhouette can't show, and Mixamo's 65-bone skeleton is built on them.
-    Calibrated on Mixamo's own character, every joint lands within 2.6&nbsp;cm
-    of Mixamo's. The arms are then turned onto one line, so every character
-    rests exactly as the skeleton does.</li>
-  <li><strong>Skinning:</strong> bone-heat weights, then corrections: each
-    hand vertex keeps one finger, far-off bones lose their pull, hair follows
-    only the head and neck, and a coat's hem is told apart from the leg
-    underneath it, since the clothes and the body are one fused surface.</li>
-  <li><strong>Sockets and hands:</strong> a socket in each palm where a
-    weapon sits, and hand poses solved so every finger bends until it meets
-    the grip.</li>
-  <li><strong>Simulation regions and colliders:</strong> hair, hems, wings
-    and hat tips are marked per character as data, and twelve capsules sized
-    from the body keep them out of it.</li>
-  <li><strong>Checks:</strong> the exported glTF file is read back with an
-    independent reader and checked joint by joint, weight by weight, and the
-    stress poses are measured for collapsing or stretching triangles. Every
-    weapon is tried in both hands of every character, and textures are capped
-    at 1024 pixels, or 512 for the browser.</li>
+  <li><strong>Summon meteor:</strong> a meteor falls on every enemy at once and leaves a rainbow hanging in the air.</li>
+  <li><strong>Thunderstorm:</strong> the sky breaks into a storm and lightning hunts down every enemy.</li>
+  <li><strong>Earthquake:</strong> rocks knock flyers out of the sky, then the whole map shakes.</li>
+  <li><strong>Volcanic eruption:</strong> a volcano bursts out of the ground and rains lava bombs under a hellish red sky.</li>
+  <li><strong>Divine call:</strong> a beam of light falls on the caster, who rampages as an untouchable giant.</li>
+  <li><strong>Blizzard:</strong> a white-out that slows every enemy to a crawl, then freezes them solid.</li>
+  <li><strong>Tidal wave:</strong> a towering wave rolls across the whole map and carries off everyone it catches.</li>
+  <li><strong>Stop time:</strong> every enemy freezes, and spells cast at them hang in the air until time starts again.</li>
 </ul>
 
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/sigcam-volcano.jpg' | relative_url }}" alt="Between letterbox bars the camera faces the wizard as embers swirl round him, winding up a volcanic eruption under a pink mountain sky" width="1280" height="720" loading="lazy">
+    <figcaption>A signature's wind-up</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-summon-meteor.jpg' | relative_url }}" alt="A rainbow pours down through tall pines where the meteor landed" width="1280" height="720" loading="lazy">
+    <figcaption>Summon meteor</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-thunderstorm.jpg' | relative_url }}" alt="Under a dark storm, a bolt of lightning crackles down on the witch among the pines" width="1280" height="720" loading="lazy">
+    <figcaption>Thunderstorm</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-earthquake.jpg' | relative_url }}" alt="In a sepia flash, boulders burst out of the forest floor round the wizard" width="1280" height="720" loading="lazy">
+    <figcaption>Earthquake</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-volcanic-eruption.jpg' | relative_url }}" alt="A volcano streaming lava towers over the wizard under a blood-red sky" width="1280" height="720" loading="lazy">
+    <figcaption>Volcanic eruption</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-divine-call.jpg' | relative_url }}" alt="A slanting beam of golden light falls through the pines onto the glowing caster" width="1280" height="720" loading="lazy">
+    <figcaption>Divine call</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-blizzard.jpg' | relative_url }}" alt="Driving snow and a pale white-out swallow the forest round the wizard" width="1280" height="720" loading="lazy">
+    <figcaption>Blizzard</figcaption>
+  </figure>
+</div>
+
+<h3>Cosmetic spells</h3>
+
 <p>
-  Animation comes from motion-capture clips, retargeted onto each character
-  by the game. A data file says which part of which clip plays for each
-  action and each spell's cast. Casts are laid over the legs, so a player can
-  cast on the run, gaits blend by direction and speed, and hits, falls and
-  deaths play by the side they came from. Cloth and hair swing with the
-  body's movement and the wind, from springs on the regions the pipeline
-  marked. The skeleton that raise skeleton summons and the chicken that
-  transform enemy turns players into come through the same pipeline; the
-  chicken has a skeleton and walk cycle of its own.
+  Every minute, one random player is granted a cosmetic spell, held down to
+  reshape the world for everyone. They change nothing about the fight.
+</p>
+
+<ul>
+  <li><strong>Change time:</strong> spins the clock forward, from afternoon to night and back to morning.</li>
+  <li><strong>Change light:</strong> swings the sun and moon nearer and farther, flooding and dimming the world.</li>
+  <li><strong>Change weather:</strong> steps the sky from sun through rain to storm and back.</li>
+</ul>
+
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-change-time.jpg' | relative_url }}" alt="A glowing clock face turns round the wizard as the forest falls into blue night" width="1280" height="720" loading="lazy">
+    <figcaption>Change time</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/spell-change-light.jpg' | relative_url }}" alt="A huge blazing sun hangs low over the wizard, flooding the clearing with light" width="1280" height="720" loading="lazy">
+    <figcaption>Change light</figcaption>
+  </figure>
+</div>
+
+<h2>The moment of the hit</h2>
+
+<p>
+  A hit lands with an impact frame on the caster's screen: the world drops
+  for an instant into a stark two-tone picture or a burst of colour, every
+  spell its own, with speed lines rushing in on the point of impact and the
+  camera punching in. The duel never pauses for it; the frame is gone before
+  the next move. The player who was hit sees a red flash of their own, and an
+  arc round the crosshair shows where a hit came from when they couldn't see
+  the caster. Bodies react with weight: thrown by an arrow, whirled by a
+  tornado, flung by a tentacle or churned helplessly inside a black hole.
 </p>
 
 <div class="shot-gallery">
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/characters.jpg' | relative_url }}" alt="Ten characters standing in the meadow, each holding a glowing wand: wizard, witch, monk, mystic, scholar, alchemist, warlock, fairy, necromancer and goddess" width="1350" height="720" loading="lazy">
-    <figcaption>The ten characters</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/impact-fire-bolt.jpg' | relative_url }}" alt="A fire bolt hit: the forest in black silhouette against a red sky, speed lines converging on a fiery ring" width="1280" height="720" loading="lazy">
+    <figcaption>Fire bolt</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/character-selection.jpg' | relative_url }}" alt="The character selection: portrait cards for each character and a row of wands beside the wizard standing on the stage" width="1280" height="720" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/impact-ice-shard.jpg' | relative_url }}" alt="An ice shard hit: a stark black and white frame with an icy flash at its centre" width="1280" height="720" loading="lazy">
+    <figcaption>Ice shard</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/impact-lightning-strike.jpg' | relative_url }}" alt="A lightning strike hit: the colours invert to pale violet and gold as the bolt lands" width="1280" height="720" loading="lazy">
+    <figcaption>Lightning strike</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/impact-boulder-throw.jpg' | relative_url }}" alt="A boulder hit: the scene in sepia, a flash of dust where the rocks struck" width="1280" height="720" loading="lazy">
+    <figcaption>Boulder throw</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/impact-light-beam.jpg' | relative_url }}" alt="A light beam hit: the forest splits into flat cream and deep purple" width="1280" height="720" loading="lazy">
+    <figcaption>Light beam</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/impact-shoot-arrow.jpg' | relative_url }}" alt="An arrow hit: the trees in gold silhouette round a white flash" width="1280" height="720" loading="lazy">
+    <figcaption>Shoot arrow</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/impact-transform.jpg' | relative_url }}" alt="A transform hit: the forest bursts into clashing magenta, green and orange" width="1280" height="720" loading="lazy">
+    <figcaption>Transform</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/caught-black-hole.jpg' | relative_url }}" alt="Seen by the player it holds: a black hole's dark core ringed in light, the sky a swirl of cyan cloud" width="1280" height="720" loading="lazy">
+    <figcaption>Caught in a black hole</figcaption>
+  </figure>
+</div>
+
+<h2>Characters</h2>
+
+<p>
+  There are ten characters to choose from, wizard, witch, monk, mystic,
+  scholar, alchemist, warlock, fairy, necromancer and goddess, and six wands
+  to carry. They're purely cosmetic and never change how a spell reads: every
+  character casts with the same tells. Casts play over the legs, so you can
+  cast on the run, robes and hair swing as you move, and hits and falls play
+  out from the side they came from.
+</p>
+
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/creator.jpg' | relative_url }}" alt="The character selection: portraits of every character and wand on the left, the wizard standing on the meadow stage with two others" width="1280" height="720" loading="lazy">
     <figcaption>Choosing a character</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/animation-fire-bolt.jpg' | relative_url }}" alt="Eight frames of the wizard casting a fire bolt, from the wind-up to the follow-through" width="1280" height="711" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/cast-fire-bolt.jpg' | relative_url }}" alt="Eight frames of the wizard casting a fire bolt in a mountain meadow, from the wind-up to the bolt flying away" width="1280" height="720" loading="lazy">
     <figcaption>Casting fire bolt</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/animation-boulder-throw.jpg' | relative_url }}" alt="Eight frames of the wizard raising boulders round himself and hurling them" width="1280" height="711" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/cast-boulder-throw.jpg' | relative_url }}" alt="Eight frames of the wizard raising boulders round himself and hurling them" width="1280" height="720" loading="lazy">
     <figcaption>Casting boulder throw</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/animation-summon-meteor.jpg' | relative_url }}" alt="Eight frames of the wizard summoning a meteor, his arms raised as lights gather, then thrown down" width="1280" height="711" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/cast-summon-meteor.jpg' | relative_url }}" alt="Eight frames of the wizard raising a pillar of light overhead, then throwing it down" width="1280" height="720" loading="lazy">
     <figcaption>Casting summon meteor</figcaption>
   </figure>
 </div>
 
-<h2>Audio</h2>
+<h2>The world</h2>
+
+<h3>Three biomes</h3>
 
 <p>
-  There's no music: the sound is the combat, the bodies and the world. Like
-  the visual effects, audio lives entirely in the client and is driven by the
-  simulation's events, by the animation and by the world as it's drawn, so
-  the server and the rules know nothing about it. Each event becomes a cue
-  that names keys from the most to the least specific, such as this spell's
-  release heard by its own caster, then this spell's release, and the sound
-  bank plays the first one it has. A recorded sound replaces exactly the cues
-  it's keyed for, and anything without a recording can fall back to a
-  placeholder synthesised in code at start-up.
-</p>
-
-<p>
-  Every cue has a seat: sounds the local player made play in their head, a
-  spell aimed at them gets its own warning, and everyone else's are placed
-  where they happen and fade with distance. A bolt from the sky uses a longer
-  range, so a strike on the edge of the map is still heard. Each character
-  speaks their incantations in one of two recorded voices, timed so the last word lands
-  with the release. Footsteps fall where the run cycle's feet touch down,
-  thunder follows its lightning at the speed of sound, and the nature, wind,
-  rain and river beds follow the weather and the distance to water. Five
-  buses (ambience, foley, combat, voice and interface) mix through kira, and
-  the world ducks under an impact frame and falls silent through a time stop.
-  The recordings are mastered by a script to a loudness target per kind of
-  sound, and the browser downloads them as one bundle once the game has
-  started, playing the placeholders until they arrive.
-</p>
-
-<h2>Rendering</h2>
-
-<p>
-  The renderer is my own, written on wgpu with eighteen WGSL shaders, and the
-  same code runs on Metal natively and on WebGPU in the browser. Each frame,
-  the game hands it one description of what to draw, and it runs a fixed list
-  of passes over an HDR target: shadows, the sky, the lit scene, decals,
-  effects and sprites, ambient occlusion, bloom, god rays, streaks and flare,
-  tone mapping, anti-aliasing, then the screen effects and the HUD. Every pass
-  and every effect has its own switch and its numbers in a data file, so each
-  can be judged alone and tuned while the game runs. The window and the
-  headless captures share every pipeline, which is how every screenshot on
-  this page was made.
-</p>
-
-<h3>Lighting and shadows</h3>
-
-<p>
-  The world is cel-shaded: light falls off in steps, and shadows from
-  cascaded shadow maps keep hard edges, with each cascade fitted to a slice
-  of the view. Point lights from spells, wands and lanterns are clustered:
-  the view is cut into a grid of tiles and depth slices, and each cell lists
-  the lights that reach it, so a pixel only weighs the lights near it.
-  Characters are shaded with their own normal, roughness and metal maps on
-  top of the cel lighting, so trim catches the light and metal shines.
-  Ambient occlusion reads as ink in the crevices.
-</p>
-
-<h3>Ink and outlines</h3>
-
-<p>
-  Characters and props are outlined by inverted hulls, a slightly larger copy
-  of each mesh drawn inside out in a dark ink colour. A screen-space ink pass
-  outlines what the hulls miss, such as grass and leaves, by inking the near
-  side of every jump in depth.
-</p>
-
-<h3>Sky, time and the moon</h3>
-
-<p>
-  Matches start at golden hour, and the world clock is shared state that the
-  server sends in every snapshot. Change time runs the clock forward for
-  everyone while it's held, so a duel can carry on into the night. The sky,
-  the sun, the ambient light, the fog and the lanterns all follow the hour.
-  At night a moon rises on the sun's path, twelve hours behind it, with a
-  phase that follows where the sun lights it from. As the sun sets, the moon
-  takes over its shadows and its god rays. Change light pulls the sun and the
-  moon nearer or pushes them farther away, cycling while it's held. The light
-  falls off with the square of the distance, but stays within bounds so the
-  world is never too bright or too dark to read a spell.
+  Matches are fought in one of three worlds, each in three sizes: a forest
+  with a winding river, fords and the ocean along one side; the plains, open
+  rolling fields with a hill at the middle, hedges, copses and a pond; and
+  the mountains, a massif of spurs, saddles and cliffs with tracks that
+  switch back up it. Every spawn has the same cover, bushes hide whoever
+  stands in them, and nobody ever sees the edge of the map: it fades into
+  mountain walls, the sea or fields that go on into the haze.
 </p>
 
 <div class="shot-gallery">
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/golden-hour.jpg' | relative_url }}" alt="The wizard throws a fire bolt at the witch across a meadow in warm golden light" width="1280" height="720" loading="lazy">
-    <figcaption>Golden hour</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/air-forest.jpg' | relative_url }}" alt="The wizard flies over the forest's red and green trees toward the river mouth and the sea" width="1280" height="720" loading="lazy">
+    <figcaption>The forest</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/casting-change-time.jpg' | relative_url }}" alt="The wizard stands inside a glowing clock face as he holds change time" width="1280" height="720" loading="lazy">
-    <figcaption>Casting change time</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/biome-plains.jpg' | relative_url }}" alt="The plains from the air: rolling green fields crossed by tracks, scattered trees and a pond" width="1280" height="720" loading="lazy">
+    <figcaption>The plains</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/dusk.jpg' | relative_url }}" alt="The same duel at dusk under a pink and violet sky" width="1280" height="720" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/biome-mountains.jpg' | relative_url }}" alt="The mountains from the air: a rocky ridge with pines and switchback tracks under a cliff" width="1280" height="720" loading="lazy">
+    <figcaption>The mountains</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/wade.jpg' | relative_url }}" alt="The wizard wades waist deep in clear turquoise water toward a sandy bank" width="1280" height="720" loading="lazy">
+    <figcaption>Wading a ford</figcaption>
+  </figure>
+</div>
+
+<h3>A living ground</h3>
+
+<p>
+  Dense grass grows in patches of different kinds, short lawn, tall meadow
+  grass with seed heads and pale dry tufts, with drifts of daisies, poppies
+  and lupins among them. Every plant parts round a player's feet, leaves
+  rustle as bodies pass through them, and grass and flowers lie flat round
+  every tell on the ground, so they never hide a spell. Mist lies low on the
+  water and deep in the valleys.
+</p>
+
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/meadow.jpg' | relative_url }}" alt="A sunny meadow of dense, golden-green grass rolling away under a blue sky" width="1280" height="720" loading="lazy">
+    <figcaption>A meadow on the plains</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/hour-17.jpg' | relative_url }}" alt="The wizard faces the witch across a stream on a forest path in warm afternoon light" width="1280" height="720" loading="lazy">
+    <figcaption>Afternoon on the forest path</figcaption>
+  </figure>
+</div>
+
+<h3>Time of day</h3>
+
+<p>
+  Every match starts in the late afternoon, and the clock runs on through it,
+  an hour every minute, so a long match ends under the stars. The sky, the
+  light, the fog and the colour of the whole picture follow the hour. As the
+  sun sets, a painted night sky fades in, with twinkling stars and the violet
+  band of the galaxy, and it shows in the water.
+</p>
+
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/hour-19.jpg' | relative_url }}" alt="The same duel at dusk, the forest steeped in deep magenta" width="1280" height="720" loading="lazy">
     <figcaption>Dusk</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/night.jpg' | relative_url }}" alt="The same duel at midnight, the meadow blue and the fire bolt glowing" width="1280" height="720" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/hour-20-5.jpg' | relative_url }}" alt="The same duel under the first night sky, a violet band of stars over the trees" width="1280" height="720" loading="lazy">
+    <figcaption>Nightfall</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/hour-23.jpg' | relative_url }}" alt="The same duel at midnight under a deep blue, star-filled sky" width="1280" height="720" loading="lazy">
     <figcaption>Midnight</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/light-near-day.jpg' | relative_url }}" alt="The meadow washed in bright, hazy sunlight" width="1280" height="720" loading="lazy">
-    <figcaption>Change light, the sun pulled near</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/light-far-day.jpg' | relative_url }}" alt="The same meadow dimmer and cooler, the sun pushed far away" width="1280" height="720" loading="lazy">
-    <figcaption>Change light, the sun pushed far</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/hour-6.jpg' | relative_url }}" alt="The same duel at dawn, the forest glowing peach and gold in hazy light" width="1280" height="720" loading="lazy">
+    <figcaption>Dawn</figcaption>
   </figure>
 </div>
 
-<h3>Fog and light in the air</h3>
+<h3>Weather</h3>
 
 <p>
-  Fog keeps the scene's colour rather than greying it out. A compute pass
-  fills a grid of cells over the view each frame, marching out from the eye
-  through the mist and lighting each cell by the sun through the shadow map,
-  by the sky and by nearby lights; the scene and the sky read it back as a 3D
-  texture. God rays, anamorphic streaks and lens flare come after, from the
-  bright parts of the image.
-</p>
-
-<h3>Weather and water</h3>
-
-<p>
-  The weather moves between sun, cloud, rain and storm, only ever to a
-  neighbouring state, so the sky builds up and clears through cloud. Like the
-  clock, it's state in every snapshot, so every player sees the same sky; the
-  wind, the rain, the wetness and the storm's lightning are all worked out on
-  each client from that state and never sent. It's cosmetic only: no rule
-  reads it. Rain is thousands of strokes placed entirely in the vertex shader.
-  A height map of the level, built once when the map loads, tells each drop
-  where it lands, so no rain falls under a canopy or through a rock, and
-  drops splash on the ground, on rocks and on the players. Open ground
-  darkens as it soaks and puddles spread, then dry out after the rain.
-</p>
-
-<p>
-  The river is a fine mesh with waves driven by the wind. It refracts the
-  scene beneath it, absorbs light with depth, and throws caustics on the bed.
-  A wave equation stepped on the GPU carries ripples from waders, splashes,
-  spells and rain, which cross each other and die on the bank.
+  The weather drifts on its own between sun, cloud, rain and storm, and
+  everyone sees the same sky. Rain falls in depth, wets the ground and gathers
+  in puddles; a storm brings gusting wind that bends the trees and lightning
+  on the horizon. The blizzard belongs to its spell alone: a pale white-out of
+  driving snow. Like the time of day, the weather never changes the rules and
+  never gets so dark that a spell can't be read.
 </p>
 
 <div class="shot-gallery">
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/weather-sun.jpg' | relative_url }}" alt="A duel in the meadow in clear sunshine" width="1280" height="720" loading="lazy">
-    <figcaption>Sun</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/weather-cloud.jpg' | relative_url }}" alt="The same duel under a sky of broken cloud" width="1280" height="720" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/weather-cloud.jpg' | relative_url }}" alt="The same duel under a sky of broken white cloud" width="1280" height="720" loading="lazy">
     <figcaption>Cloud</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/weather-rain.jpg' | relative_url }}" alt="The same duel in grey rain, the ground darkened" width="1280" height="720" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/weather-rain.jpg' | relative_url }}" alt="The same duel in grey-blue rain" width="1280" height="720" loading="lazy">
     <figcaption>Rain</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/weather-storm.jpg' | relative_url }}" alt="The same duel in a dark storm" width="1280" height="720" loading="lazy">
+    <img src="{{ '/assets/img/projects/wand-and-wit/weather-storm.jpg' | relative_url }}" alt="The same duel in a slate-violet storm, mist rising off the stream" width="1280" height="720" loading="lazy">
     <figcaption>Storm</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/river-sun.jpg' | relative_url }}" alt="The wizard wades in a clear turquoise river as the witch watches from the bank" width="1280" height="720" loading="lazy">
-    <figcaption>The river in the sun</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/river-rain.jpg' | relative_url }}" alt="The same river murky and grey-green in the rain" width="1280" height="720" loading="lazy">
-    <figcaption>The river in the rain</figcaption>
+    <img src="{{ '/assets/img/projects/wand-and-wit/weather-blizzard.jpg' | relative_url }}" alt="The same duel lost in a pale blizzard, snow streaking past" width="1280" height="720" loading="lazy">
+    <figcaption>Blizzard</figcaption>
   </figure>
 </div>
 
-<h3>Effects</h3>
+<h2>Sound</h2>
 
 <p>
-  Effects are a vocabulary of reusable pieces, each a data definition
-  triggered by events from the simulation: wand trails, shockwave rings,
-  dodge afterimages, ground cracks and flying rocks, two-tone smoke puffs with
-  inked edges, flip-book explosions and hit sparks. Sprites and debris
-  animate on twos, stepping at about 12 frames a second while the 3D scene
-  renders at the display rate, as hand-drawn animation does. Spells light the
-  scene round them, a block raises a shield of refracted light, and the black
-  hole glows with a nebula and a corona and stretches the bodies it catches.
+  There's no music: the sound is the fight and the world. Every character
+  speaks their incantations in one of four voices, timed so the last word
+  lands as the spell leaves the wand. A spell aimed at you has its own
+  warning, while everyone else's are heard where they happen, fading with
+  distance and behind cover. Footsteps change with the ground underfoot,
+  thunder follows its lightning, and the wind, the rain, the leaves and the
+  water follow the weather. An impact frame holds the world's sound along
+  with its picture.
 </p>
-
-<h3>The world and the browser</h3>
-
-<p>
-  Trees, rocks and ground cover fade between levels of detail with a dither,
-  and the far forest is drawn as impostors. Vegetation, robes
-  and hats sway in the wind in the vertex shader. Materials and character maps
-  live in texture arrays, and a character's maps are written into them a
-  few a frame as the characters load. On the high preset a frame takes
-  about 8&nbsp;ms at 1080p on an M4 Max; medium and low presets and a dynamic
-  resolution that steps down when frames run over budget cover weaker
-  machines. A frame profile times every pass on the GPU. The browser loads
-  the game in steps: the page and the game itself, then the small map and
-  the starting characters, then the rest of the characters and a room's map
-  when they're needed.
-</p>
-
-<h2>The server and the simulation</h2>
-
-<p>
-  The rules live in one pure simulation: a fixed 30&nbsp;Hz tick, no
-  rendering, no I/O and no clock, with time measured in ticks. The same code
-  runs on the server, which decides every outcome, and in each client, which
-  predicts its own player's movement, dodges and blocks the instant they're
-  pressed. When a snapshot disagrees, the client rewinds to the server's
-  state, replays its inputs and smooths away the difference. Everyone else is
-  drawn a little in the past, interpolated between snapshots.
-</p>
-
-<p>
-  Spells aren't replicated as objects. The server sends one release event
-  with the caster, the target and the tick it lands, and every client flies
-  the spell from that. Hits favour the defender within a cap: a dodge counts
-  if it was pressed before the spell landed, even if it arrived a little late.
-  Clients reach the server through a websocket for signalling and WebRTC data
-  channels for play, so the browser and native clients play together.
-  Snapshots carry only what changed since the last one a client acknowledged,
-  packed tight, which keeps a ten-player fight to 6 to 8&nbsp;KB a second to
-  each client; events are numbered and resent until they arrive.
-</p>
-
-<p>
-  Rooms are private and joined by a code. Each player picks a character and
-  their spells, marks themselves ready, and the host begins; the map follows
-  the number of players in the room, and loads only once every client
-  reports ready. The dead spectate, and everyone returns to the room for a
-  rematch. The page is served from Cloudflare, the game's files from R2, and
-  the room servers run on a Vultr machine, each match writing a log of
-  events that measure how it played.
-</p>
-
-<p>
-  A headless harness runs bot matches through the real server and client over
-  a simulated network, at up to 300&nbsp;ms of latency with jitter and 5% packet
-  loss, and checks invariants on every tick: health never goes negative,
-  cooldowns are respected, every match ends, nothing panics. A playtest goes
-  further: whole sessions played by simulated people, from joining a room to
-  the rematch, on the arena and every map, failing on any bug they run into. The workspace has about 1,360 tests.
-</p>
-
-<h2>Maps</h2>
-
-<p>
-  Maps are generated ahead of time in three sizes, from 120&nbsp;m across for
-  two players to 280&nbsp;m for ten, with hills, cliffs, rocks, a river to wade
-  through and bushes to hide in, dressed from a kit of props. Each is baked
-  once into the files the game loads, so every player gets exactly the same
-  map, and rocks and tree trunks have colliders fitted to their meshes.
-</p>
-
-<div class="shot-gallery">
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/map-small-top.jpg' | relative_url }}" alt="The small map from above: a ring of meadow and forest round a central pond, autumn trees on one side and pines on the other" width="1280" height="720" loading="lazy">
-    <figcaption>The small map from above</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/map-air.jpg' | relative_url }}" alt="The wizard flies high over red and gold treetops toward a pond" width="1280" height="720" loading="lazy">
-    <figcaption>Flying over the small map</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/map-wade.jpg' | relative_url }}" alt="The wizard wades waist deep in the river, the witch on the far bank" width="1280" height="720" loading="lazy">
-    <figcaption>Wading the river</figcaption>
-  </figure>
-</div>

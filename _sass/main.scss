@@ -1234,6 +1234,10 @@ mark {
   list-style: none;
 }
 
+.project-list + .project-list {
+  margin-top: $spacing-unit;
+}
+
 .project-card {
   position: relative;
   overflow: hidden;

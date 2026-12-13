@@ -52,12 +52,17 @@ module Search
     doc.data["layout"] == "post" && doc.collection.label != "posts"
   end
 
-  # The index, in reading order: topics by their key in _config.yml, then each
-  # topic's notes in its configured order. A term defined twice in one note,
-  # e.g. for discrete and continuous random variables, links to the first.
-  def self.index(site)
+  # Topics in reading order, by their key in _config.yml. Each topic's notes
+  # are in its configured order.
+  def self.topics(site)
     topics = site.collections.values.reject { |c| c.label == "posts" }
-    topics.sort_by { |c| c.metadata["key"] }.map do |collection|
+    topics.sort_by { |c| c.metadata["key"] }
+  end
+
+  # The index, in reading order. A term defined twice in one note, e.g. for
+  # discrete and continuous random variables, links to the first.
+  def self.index(site)
+    topics(site).map do |collection|
       topic_page = collection.docs.find { |doc| doc.data["layout"] == "collection" }
       {
         title: collection.metadata["title"],

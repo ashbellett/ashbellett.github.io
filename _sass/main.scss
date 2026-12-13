@@ -1512,6 +1512,21 @@ html:has(.lightbox[open]) {
       animation: definition-arrives 0.6s ease-out;
     }
   }
+
+  // A term defined in an earlier note, linked by _plugins/term-links.rb. It
+  // reads as prose, marked only by a faint dotted underline, until hovered.
+  .term-link,
+  .term-link:visited {
+    color: inherit;
+    text-decoration: underline dotted $brand-color;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .term-link:hover {
+    color: $link-base-color;
+    text-decoration: underline solid;
+  }
 }
 
 // The highlight closes in on the definition

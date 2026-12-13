@@ -55,6 +55,21 @@ Notes are searched by topic, note and defined term. A note marks each term it de
 
 `assets/js/search.js` fetches the index the first time a visitor heads for search, which is why the Content Security Policy allows `connect-src 'self'`. The header's search button, `/` or Ctrl+K (⌘K on a Mac) opens a palette of results, except on `/notes/`, which has a field above the topics that filters them as you type and keeps the query in the address, e.g. `/notes/?q=variance`. Matching ignores case and accents, and Greek letters match their names, so `holder` finds Hölder’s inequality and `sigma` finds σ-algebra. Without JavaScript the button and the field are hidden.
 
+## Term links
+
+The first use in a note of a term that an earlier note defines, in reading order, links to its definition, e.g. *Bayesian model* in Computational Inference links to `/notes/bayesian-statistics/bayesian-inference#bayesian-model`. `_plugins/term-links.rb` adds the links when the site is built. A linked term keeps the text colour with a faint dotted underline, and takes the link colour when hovered.
+
+Terms of two or more words are found automatically, so the notes' markdown needs nothing extra. The plugin matches a bold term's text, ignoring case and allowing a plural in *s* or *es*, outside formulae, headings, bold text and other links, and prefers the longest term, so *standard normal distribution* wins over *normal distribution*. It skips a term in a note that defines it itself, and one that earlier notes define more than once, as *positive definite* is. A bold term with a formula in it or just before it, such as ε-*close*, is never linked.
+
+A single word such as *set*, *sum* or *mean* is often everyday English or another sense, so it is linked only where `_data/term-links.yml` says, at a use that means the defined term: in a labelled sample, 71% of single-word first uses were the defined sense, against 99% for terms of several words. Each note lists its links as
+
+```yaml
+bayesian-statistics/computational-inference:
+  - {text: function, before: be a, target: "sets/functions#function"}
+```
+
+where `text` is the word as written, `before` the words just before it since the last formula or link, `target` the definition as note and id, and an optional `use` picks the second or later of several uses with the same words before them. The build fails if a listed use or target is not found, so after editing a note's text near a listed word, or renaming a bold term, update its entry. The list was made by judging each use of each single word against its definition; a new note's single words are not linked until they are added.
+
 ## Analytics
 
 Production builds load two analytics services; local builds load neither. [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) counts page views, its site token being `analytics` in `_config.yml`. [PostHog](https://posthog.com/) records page views, clicks, time on page and Core Web Vitals, configured under `posthog` in `_config.yml`. PostHog's library comes from its CDN, always at the latest release, and `assets/js/analytics.js` starts it, because the Content Security Policy blocks PostHog's usual inline snippet. It runs in cookieless mode, so it stores nothing in the browser and needs no consent banner. PostHog's servers tell visitors apart with a daily hash, which requires *Cookieless server hash mode* in the project's settings; without it, PostHog drops every event. Session replay does not work without cookies. The Content Security Policy reads PostHog's hosts from `_config.yml`, so moving to another region needs no other change.

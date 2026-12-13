@@ -1,22 +1,10 @@
 # Links a term to its definition. The first use in a note of a term that an
 # earlier note defines, in reading order, links to that definition's id from
 # _plugins/search.rb, e.g. "Bayesian model" in Computational Inference links
-# to /notes/bayesian-statistics/bayesian-inference#bayesian-model.
+# to /notes/bayesian-statistics/bayesian-inference#bayesian-model. Terms of
+# several words are found automatically; single words are linked only where
+# _data/term-links.yml lists them.
 module TermLinks
-  # Terms that are also everyday words, or that later notes use in another
-  # sense, so most uses are not the defined one. Lowercase, singular.
-  UNLINKED = %w[
-    addition angle argument binary blocked centre close coefficients columns
-    complete conditions control energy equivalent estimate evidence exact
-    experiment extends failure field finite generated improper invariant
-    inverse linear markov maximum mean minimum minor multiplication necessary
-    object occurs open order orientation outcome path potential power
-    precision prediction quadratic radial recursive rectangle regular
-    remainder rows scale selection separation simple size specification
-    speed square success sufficient sum symmetric target transformation unit
-    velocity vertex volume
-  ].freeze
-
   # Elements whose text is never linked: a link may not nest in another, bold
   # is a definition, and KaTeX's MathML and TeX are not prose
   SKIP = %w[a strong code pre script style h1 h2 h3 h4 h5 h6 math].freeze
@@ -55,10 +43,13 @@ module TermLinks
 
   # The definition a note links a label to: the only earlier one. A label the
   # note defines itself, or that earlier notes define more than once for
-  # different objects, such as "bounded", is left alone.
+  # different objects, such as "positive definite", is left alone. So is a
+  # single word: "sum", "set" or "mean" is as often everyday English or
+  # another sense as the defined term, while a phrase such as "posterior
+  # distribution" almost always is the term.
   def self.links_for(table, position, own_labels)
     table.each_with_object({}) do |(label, definitions), links|
-      next if own_labels.include?(label) || UNLINKED.include?(label)
+      next if own_labels.include?(label) || !label.include?(" ")
 
       earlier = definitions.select { |definition| definition.position < position }
       links[label] = earlier.first.url if earlier.size == 1
@@ -106,6 +97,74 @@ module TermLinks
     end.join
   end
 
+  # The listed single-word links, by note, each checked against the notes and
+  # the defined terms so a typo or a renamed term fails the build
+  def self.listed(site, notes)
+    entries = site.data["term-links"] || {}
+    raise "_data/term-links.yml must map notes to lists of links" unless entries.is_a?(Hash)
+
+    paths = notes.to_h { |doc| [doc.url.delete_prefix("/notes/"), doc] }
+    ids = notes.flat_map do |doc|
+      doc.data["terms"].to_a.map { |_, id| "#{doc.url.delete_prefix("/notes/")}##{id}" }
+    end.to_set
+    entries.each_with_object({}) do |(note, links), listed|
+      doc = paths[note] or raise "_data/term-links.yml: no note #{note}"
+      links.each do |entry|
+        unless entry.is_a?(Hash) && entry["text"].is_a?(String) && ids.include?(entry["target"])
+          raise "_data/term-links.yml: #{note} has a link without text or with an unknown target: #{entry.inspect}"
+        end
+      end
+      listed[doc] = links
+    end
+  end
+
+  # Links each listed word at its use: the first, or the use-th, whose text
+  # since the last tag or formula ends with the words given as "before". All
+  # are found in one pass, so one link never moves another's "before".
+  def self.link_listed(html, links, base, note)
+    return html if links.empty?
+
+    pending = links.map do |entry|
+      { entry: entry, seen: 0, wanted: entry.fetch("use", 1),
+        before: entry["before"].to_s.gsub(/\s+/, " ").strip.downcase,
+        word: /(?<![\p{L}\p{N}\-])#{Regexp.escape(escape(entry["text"]))}(?![\p{L}\p{N}\-])/i }
+    end
+    skipping = []
+    result = html.split(TOKEN).map do |part|
+      if part.start_with?("<")
+        track(part, skipping)
+        next part
+      end
+      next part unless skipping.empty?
+
+      spans = []
+      pending.each do |link|
+        next if link[:seen] >= link[:wanted]
+
+        part.scan(link[:word]) do
+          match = Regexp.last_match
+          prefix = CGI.unescapeHTML(match.pre_match).gsub(/\s+/, " ").strip.downcase
+          next unless link[:before].empty? || prefix == link[:before] || prefix.end_with?(" #{link[:before]}")
+
+          link[:seen] += 1
+          spans << [match.begin(0), match.end(0), link[:entry]["target"]] if link[:seen] == link[:wanted]
+        end
+      end
+      spans.sort.each_cons(2) do |(_, to, _), (from, _, _)|
+        raise "_data/term-links.yml: two links in #{note} share the words at \"#{part[from, 30]}\"" if from < to
+      end
+      spans.sort.reverse.reduce(part) do |text, (from, to, target)|
+        %(#{text[0...from]}<a class="term-link" href="#{base}/notes/#{target}">#{text[from...to]}</a>#{text[to..]})
+      end
+    end.join
+    pending.each do |link|
+      next if link[:seen] >= link[:wanted]
+
+      raise "_data/term-links.yml: no use of \"#{link[:entry]["text"]}\" after \"#{link[:before]}\" in #{note}"
+    end
+    result
+  end
+
   # Keeps a stack of open elements that are skipped, or sit in one that is.
   # KaTeX's output is a span with the class katex, whose own spans nest inside.
   def self.track(tag, skipping)
@@ -128,15 +187,16 @@ end
 Jekyll::Hooks.register :site, :post_render do |site|
   notes = TermLinks.notes(site)
   table = TermLinks.definitions(site, notes)
+  listed = TermLinks.listed(site, notes)
   notes.each_with_index do |doc, position|
     own = doc.data["terms"].to_a.map { |label, _| label.downcase }
-    links = TermLinks.links_for(table, position, own)
-    next if links.empty?
+    html = TermLinks.link(doc.content, TermLinks.links_for(table, position, own))
+    html = TermLinks.link_listed(html, listed.fetch(doc, []), site.baseurl.to_s, doc.relative_path)
+    next if html == doc.content
 
     start = doc.output.index(doc.content)
     raise "Could not find the content of #{doc.relative_path} in its page" unless start
 
-    doc.output = doc.output[0...start] + TermLinks.link(doc.content, links) +
-                 doc.output[(start + doc.content.length)..]
+    doc.output = doc.output[0...start] + html + doc.output[(start + doc.content.length)..]
   end
 end

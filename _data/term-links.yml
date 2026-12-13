@@ -1,0 +1,1040 @@
+# Single words linked to their definitions, by note. Terms of several words
+# are linked automatically by _plugins/term-links.rb; a single word is linked
+# only here, where its use means the defined term. Each link names the word
+# as written, the words just before it since the last formula or link, and
+# the definition, as note#id; "use" picks between uses with the same words
+# before them. See README.md, Term links.
+sets/functions:
+  - {text: sets, before: be, target: "sets/sets#set"}
+  - {text: predicate, before: be a, target: "sets/sets#predicate"}
+  - {text: elements, before: set of, target: "sets/sets#element"}
+linear-algebra/vector-spaces:
+  - {text: set, before: be a, target: "sets/sets#set"}
+  - {text: function, before: is a, target: "sets/functions#function"}
+  - {text: elements, before: pair of, target: "sets/sets#element"}
+  - {text: subset, before: is a, target: "sets/sets#subset"}
+  - {text: finite, before: be a, target: "sets/functions#finite"}
+  - {text: infinite, before: an, target: "sets/functions#infinite"}
+linear-algebra/inner-product-spaces:
+  - {text: field, before: over the, target: "linear-algebra/vector-spaces#field"}
+  - {text: function, before: is a, target: "sets/functions#function"}
+  - {text: vector, before: a, use: 6, target: "linear-algebra/vector-spaces#vector"}
+  - {text: set, before: the, target: "sets/sets#set"}
+  - {text: basis, before: is a, target: "linear-algebra/vector-spaces#basis"}
+  - {text: span, target: "linear-algebra/vector-spaces#spans"}
+  - {text: subspace, before: the same, target: "linear-algebra/vector-spaces#subspace"}
+linear-algebra/linear-transformations:
+  - {text: field, before: over the, target: "linear-algebra/vector-spaces#field"}
+  - {text: function, before: a, target: "sets/functions#function"}
+  - {text: set, before: is the, target: "sets/sets#set"}
+  - {text: vectors, before: set of, target: "linear-algebra/vector-spaces#vector"}
+  - {text: subspace, before: is a, target: "linear-algebra/vector-spaces#subspace"}
+  - {text: dimension, before: is the, target: "linear-algebra/vector-spaces#dimension"}
+  - {text: bijection, before: is a, target: "sets/functions#bijection"}
+linear-algebra/matrices:
+  - {text: field, before: be a, target: "linear-algebra/vector-spaces#field"}
+  - {text: scalars, target: "linear-algebra/vector-spaces#scalar"}
+  - {text: set, before: the, target: "sets/sets#set"}
+  - {text: subspace, before: is the, target: "linear-algebra/vector-spaces#subspace"}
+  - {text: dimension, before: have equal, target: "linear-algebra/vector-spaces#dimension"}
+  - {text: basis, before: form a, target: "linear-algebra/vector-spaces#basis"}
+linear-algebra/determinants:
+  - {text: square, before: be a, target: "linear-algebra/matrices#square"}
+  - {text: matrix, before: a square, target: "linear-algebra/matrices#matrix"}
+  - {text: row, target: "linear-algebra/matrices#rows"}
+  - {text: column, target: "linear-algebra/matrices#columns"}
+  - {text: scalar, before: is the, target: "linear-algebra/vector-spaces#scalar"}
+  - {text: vectors, before: taken as, target: "linear-algebra/vector-spaces#vector"}
+  - {text: transpose, before: determinant of, target: "linear-algebra/matrices#transpose"}
+  - {text: inverse, before: of matrix, target: "linear-algebra/matrices#inverse"}
+  - {text: invertible, before: is, target: "linear-algebra/matrices#invertible"}
+  - {text: rank, before: has, target: "linear-algebra/matrices#rank"}
+linear-algebra/eigenvalues-eigenvectors:
+  - {text: square, before: be a, target: "linear-algebra/matrices#square"}
+  - {text: matrix, before: a square, target: "linear-algebra/matrices#matrix"}
+  - {text: scalar, before: "matrix. a", target: "linear-algebra/vector-spaces#scalar"}
+  - {text: vector, before: a non-zero, target: "linear-algebra/vector-spaces#vector"}
+  - {text: determinant, before: by the, target: "linear-algebra/determinants#determinant"}
+  - {text: singular, before: is, target: "linear-algebra/matrices#singular"}
+  - {text: set, before: is the, target: "sets/sets#set"}
+  - {text: cardinality, before: eigen-spectrum has, target: "sets/functions#cardinality"}
+  - {text: kernel, before: is the, target: "linear-algebra/linear-transformations#kernel"}
+  - {text: subspace, before: is a, target: "linear-algebra/vector-spaces#subspace"}
+  - {text: dimension, before: is the, target: "linear-algebra/vector-spaces#dimension"}
+  - {text: basis, before: is a, target: "linear-algebra/vector-spaces#basis"}
+  - {text: columns, before: matrix whose, target: "linear-algebra/matrices#columns"}
+linear-algebra/matrix-decompositions:
+  - {text: matrix, before: be a, target: "linear-algebra/matrices#matrix"}
+  - {text: diagonalisation, before: "matrices. the", target: "linear-algebra/eigenvalues-eigenvectors#diagonalisation"}
+  - {text: non-defective, before: of a, target: "linear-algebra/eigenvalues-eigenvectors#non-defective"}
+  - {text: square, before: a non-defective, target: "linear-algebra/matrices#square"}
+  - {text: eigenvalues, before: real, target: "linear-algebra/eigenvalues-eigenvectors#eigenvalue"}
+  - {text: eigen-basis, before: and an, target: "linear-algebra/eigenvalues-eigenvectors#eigen-basis"}
+  - {text: columns, before: whose, target: "linear-algebra/matrices#columns"}
+  - {text: orthonormal, before: are an, target: "linear-algebra/inner-product-spaces#orthonormal"}
+  - {text: order, before: of, target: "linear-algebra/matrices#order"}
+  - {text: rows, target: "linear-algebra/matrices#rows"}
+  - {text: determinant, before: is the, target: "linear-algebra/determinants#determinant"}
+  - {text: invertible, before: is, target: "linear-algebra/matrices#invertible"}
+  - {text: rank, before: matrix with, target: "linear-algebra/matrices#rank"}
+  - {text: basis, before: are any, target: "linear-algebra/vector-spaces#basis"}
+  - {text: transpose, before: and its, target: "linear-algebra/matrices#transpose"}
+  - {text: vectors, before: the orthonormalised, target: "linear-algebra/vector-spaces#vector"}
+  - {text: eigenvectors, before: are orthonormal, target: "linear-algebra/eigenvalues-eigenvectors#eigenvector"}
+  - {text: kernel, before: of the, target: "linear-algebra/linear-transformations#kernel"}
+  - {text: set, before: the, target: "sets/sets#set"}
+  - {text: norm, before: in frobenius, target: "linear-algebra/inner-product-spaces#norm"}
+real-analysis/real-numbers:
+  - {text: set, before: the, target: "sets/sets#set"}
+real-analysis/sequences:
+  - {text: function, before: is a, target: "sets/functions#function"}
+  - {text: set, before: if the, target: "sets/sets#set"}
+real-analysis/limits:
+  - {text: sequence, before: be a, target: "real-analysis/sequences#sequence"}
+  - {text: converges, before: sequence that, target: "real-analysis/sequences#converges"}
+  - {text: convergent, before: be, target: "real-analysis/sequences#convergent"}
+  - {text: scalar, before: "sums, differences,", target: "linear-algebra/vector-spaces#scalar"}
+  - {text: necessary, before: assumption is, target: "sets/logic#necessary"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+real-analysis/series:
+  - {text: sequence, before: be a, target: "real-analysis/sequences#sequence"}
+  - {text: finite, before: be a, target: "sets/functions#finite"}
+  - {text: set, before: a finite, target: "sets/sets#set"}
+  - {text: cardinality, before: set with, target: "sets/functions#cardinality"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: bijection, before: be a, target: "sets/functions#bijection"}
+  - {text: elements, before: which the, target: "sets/sets#element"}
+  - {text: scalar, before: "that sums,", target: "linear-algebra/vector-spaces#scalar"}
+  - {text: limit, before: that the, target: "real-analysis/limits#limit"}
+  - {text: divergent, before: and, target: "real-analysis/sequences#divergent"}
+  - {text: coefficients, before: with, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: interval, before: "converges. the", target: "real-analysis/real-numbers#interval"}
+  - {text: endpoints, before: contain the, target: "real-analysis/real-numbers#endpoints"}
+  - {text: Addition, target: "linear-algebra/vector-spaces#addition"}
+  - {text: multiplication, before: addition and, target: "linear-algebra/vector-spaces#multiplication"}
+  - {text: field, before: is a, target: "linear-algebra/vector-spaces#field"}
+  - {text: injective, before: it is, target: "sets/functions#injective"}
+  - {text: image, before: with, target: "sets/functions#image"}
+real-analysis/continuity:
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: limit, before: if the, target: "real-analysis/limits#limit"}
+  - {text: composition, before: the, target: "sets/functions#composition"}
+  - {text: sequence, before: be a, target: "real-analysis/sequences#sequence"}
+  - {text: interval, before: inside that, target: "real-analysis/real-numbers#interval"}
+  - {text: cosine, before: "the exponential,", target: "real-analysis/series#cosine"}
+  - {text: sine, before: cosine and, target: "real-analysis/series#sine"}
+  - {text: image, before: if its, target: "sets/functions#image"}
+  - {text: set, before: a bounded, target: "sets/sets#set"}
+  - {text: maximum, before: attains its, target: "real-analysis/real-numbers#maximum"}
+  - {text: minimum, before: maximum and, target: "real-analysis/real-numbers#minimum"}
+  - {text: elements, before: of its, target: "sets/sets#element"}
+  - {text: injective, before: is, target: "sets/functions#injective"}
+real-analysis/derivatives:
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: limit, before: if the, target: "real-analysis/limits#limit"}
+  - {text: continuous, before: is, target: "real-analysis/continuity#continuous"}
+  - {text: set, before: the, target: "sets/sets#set"}
+  - {text: scalar, before: sums and, target: "linear-algebra/vector-spaces#scalar"}
+  - {text: composition, before: that the, target: "sets/functions#composition"}
+  - {text: interval, before: be an, target: "real-analysis/real-numbers#interval"}
+  - {text: maximum, before: or global, target: "real-analysis/real-numbers#maximum"}
+  - {text: endpoints, before: "points, the", target: "real-analysis/real-numbers#endpoints"}
+  - {text: coefficients, before: whose, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: converges, target: "real-analysis/series#converges"}
+  - {text: cosine, before: "the exponential,", target: "real-analysis/series#cosine"}
+  - {text: sine, before: cosine and, target: "real-analysis/series#sine"}
+  - {text: vector, before: is the, target: "linear-algebra/vector-spaces#vector"}
+  - {text: matrix, target: "linear-algebra/matrices#matrix"}
+  - {text: row, before: entry in, target: "linear-algebra/matrices#rows"}
+  - {text: column, before: and, target: "linear-algebra/matrices#columns"}
+real-analysis/integrals:
+  - {text: bounded, before: a closed, target: "real-analysis/real-numbers#bounded"}
+  - {text: interval, before: closed bounded, target: "real-analysis/real-numbers#interval"}
+  - {text: finite, before: is a, target: "sets/functions#finite"}
+  - {text: set, before: a finite, target: "sets/sets#set"}
+  - {text: lengths, before: "intervals. the", target: "real-analysis/real-numbers#length"}
+  - {text: intersections, before: the non-empty, target: "sets/sets#intersection"}
+  - {text: supremum, before: of the, target: "real-analysis/real-numbers#supremum"}
+  - {text: infimum, before: with the, target: "real-analysis/real-numbers#infimum"}
+  - {text: function, before: "bounded. the", target: "sets/functions#function"}
+  - {text: continuous, before: is, target: "real-analysis/continuity#continuous"}
+  - {text: monotonic, before: bounded and, target: "real-analysis/continuity#monotonic"}
+  - {text: sequence, before: be a, target: "real-analysis/sequences#sequence"}
+  - {text: differentiable, before: is, target: "real-analysis/derivatives#differentiable"}
+  - {text: derivative, before: "continuous, with", target: "real-analysis/derivatives#derivative"}
+  - {text: image, before: have, target: "sets/functions#image"}
+  - {text: open, before: be, use: 2, target: "real-analysis/derivatives#open"}
+  - {text: bijection, before: be a, target: "sets/functions#bijection"}
+  - {text: determinant, before: of the, target: "linear-algebra/determinants#determinant"}
+real-analysis/vector-calculus:
+  - {text: open, before: be, target: "real-analysis/derivatives#open"}
+  - {text: function, before: is a, target: "sets/functions#function"}
+  - {text: vector, before: assigns a, target: "linear-algebra/vector-spaces#vector"}
+  - {text: orthogonal, before: vectors are, target: "linear-algebra/inner-product-spaces#orthogonal"}
+  - {text: differentiable, before: of a, target: "real-analysis/derivatives#differentiable"}
+  - {text: continuous, before: with, target: "real-analysis/continuity#continuous"}
+  - {text: injective, before: it is, target: "sets/functions#injective"}
+  - {text: derivatives, before: vector of, target: "real-analysis/derivatives#derivative"}
+  - {text: union, before: is the, target: "sets/sets#union"}
+  - {text: intervals, before: finitely many, target: "real-analysis/real-numbers#interval"}
+  - {text: integral, before: is the, target: "real-analysis/integrals#integral"}
+  - {text: bijection, target: "sets/functions#bijection"}
+  - {text: image, before: the same, target: "sets/functions#image"}
+  - {text: determinant, before: where the, target: "linear-algebra/determinants#determinant"}
+  - {text: row, before: its first, target: "linear-algebra/matrices#rows"}
+  - {text: angle, before: is the, target: "linear-algebra/inner-product-spaces#angle"}
+  - {text: matrix, before: of the, target: "linear-algebra/matrices#matrix"}
+  - {text: volume, before: is the, target: "real-analysis/integrals#volume"}
+  - {text: gradient, before: "field. the", target: "real-analysis/derivatives#gradient"}
+  - {text: length, before: the, target: "linear-algebra/inner-product-spaces#length"}
+  - {text: set, before: is the, target: "sets/sets#set"}
+  - {text: trace, before: are the, target: "linear-algebra/matrices#trace"}
+  - {text: rectangles, before: open, target: "real-analysis/integrals#rectangle"}
+  - {text: bounded, before: a closed, target: "real-analysis/real-numbers#bounded"}
+  - {text: limits, before: these, target: "real-analysis/limits#limit"}
+topology/metric-spaces:
+  - {text: set, before: be a, target: "sets/sets#set"}
+  - {text: function, before: is a, target: "sets/functions#function"}
+  - {text: scalars, before: and all, target: "linear-algebra/vector-spaces#scalar"}
+  - {text: vectors, before: of two, target: "linear-algebra/vector-spaces#vector"}
+  - {text: ball, before: some open, target: "real-analysis/vector-calculus#ball"}
+  - {text: finite, before: spheres and, target: "sets/functions#finite"}
+  - {text: union, before: the, target: "sets/sets#union"}
+  - {text: intersection, before: and the, target: "sets/sets#intersection"}
+  - {text: interval, before: the, target: "real-analysis/real-numbers#interval"}
+  - {text: supremum, before: is the, target: "real-analysis/real-numbers#supremum"}
+  - {text: sequence, before: be a, target: "real-analysis/sequences#sequence"}
+  - {text: limit, before: exactly one, target: "real-analysis/limits#limit"}
+  - {text: subsequence, before: every, target: "real-analysis/sequences#subsequence"}
+  - {text: composition, before: a, target: "sets/functions#composition"}
+  - {text: injective, before: isometry is, target: "sets/functions#injective"}
+topology/completeness:
+  - {text: sequence, before: be a, target: "real-analysis/sequences#sequence"}
+  - {text: bounded, before: sequence is, target: "real-analysis/sequences#bounded"}
+  - {text: subsequence, before: a convergent, target: "real-analysis/sequences#subsequence"}
+  - {text: converges, before: convergent subsequence, target: "topology/metric-spaces#converges"}
+  - {text: limit, before: the same, target: "real-analysis/limits#limit"}
+  - {text: norm, before: with any, target: "topology/metric-spaces#norm"}
+  - {text: completeness, target: "real-analysis/sequences#completeness"}
+  - {text: metrics, before: equivalence of, target: "topology/metric-spaces#metric"}
+  - {text: closed, before: is, target: "topology/metric-spaces#closed"}
+  - {text: dense, before: as a, target: "topology/metric-spaces#dense"}
+  - {text: subset, before: a dense, target: "sets/sets#subset"}
+  - {text: isometry, before: up to, target: "topology/metric-spaces#isometry"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+topology/topological-spaces:
+  - {text: set, before: be a, target: "sets/sets#set"}
+  - {text: subsets, before: of, target: "sets/sets#subset"}
+  - {text: union, before: the, target: "sets/sets#union"}
+  - {text: intersection, before: the, target: "sets/sets#intersection"}
+  - {text: finite, before: intersections and, target: "sets/functions#finite"}
+  - {text: open, before: collection of, target: "topology/metric-spaces#open"}
+  - {text: equivalent, before: "topology, and", target: "topology/metric-spaces#equivalent"}
+  - {text: metrics, before: and equivalent, target: "topology/metric-spaces#metric"}
+  - {text: interior, before: and the, target: "topology/metric-spaces#interior"}
+  - {text: closure, before: "the interior,", target: "topology/metric-spaces#closure"}
+  - {text: boundary, before: closure and, target: "topology/metric-spaces#boundary"}
+  - {text: sequence, before: be a, target: "real-analysis/sequences#sequence"}
+  - {text: endpoints, before: with rational, target: "real-analysis/real-numbers#endpoints"}
+  - {text: countable, before: form a, target: "sets/functions#countable"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: composition, before: a, target: "sets/functions#composition"}
+  - {text: bijection, before: is a, target: "sets/functions#bijection"}
+  - {text: completeness, before: boundedness and, target: "real-analysis/sequences#completeness"}
+  - {text: bounded, before: from the, target: "topology/metric-spaces#bounded"}
+  - {text: discontinuous, before: inverse is, target: "real-analysis/continuity#discontinuous"}
+  - {text: disjoint, before: points have, target: "sets/sets#disjoint"}
+  - {text: limit, before: exactly one, target: "real-analysis/limits#limit"}
+topology/compactness:
+  - {text: union, before: whose, target: "sets/sets#union"}
+  - {text: set, before: the, target: "sets/sets#set"}
+  - {text: finite, before: has a, target: "sets/functions#finite"}
+  - {text: subset, before: as a, target: "sets/sets#subset"}
+  - {text: subspace, before: of the, target: "topology/topological-spaces#subspace"}
+  - {text: closed, before: a, target: "topology/metric-spaces#closed"}
+  - {text: bounded, before: a closed, target: "real-analysis/real-numbers#bounded"}
+  - {text: interval, before: closed bounded, target: "real-analysis/real-numbers#interval"}
+  - {text: Hausdorff, before: of a, target: "topology/topological-spaces#hausdorff"}
+  - {text: continuous, before: the, target: "topology/topological-spaces#continuous"}
+  - {text: image, before: the continuous, target: "sets/functions#image"}
+  - {text: bijection, before: a continuous, target: "sets/functions#bijection"}
+  - {text: homeomorphism, before: is a, target: "topology/topological-spaces#homeomorphism"}
+  - {text: sequence, before: if every, target: "real-analysis/sequences#sequence"}
+  - {text: subsequence, before: has a, target: "real-analysis/sequences#subsequence"}
+  - {text: converges, before: subsequence that, target: "topology/metric-spaces#converges"}
+  - {text: complete, before: is, target: "topology/completeness#complete"}
+  - {text: ball, before: closed unit, target: "real-analysis/vector-calculus#ball"}
+  - {text: infinite, before: makes every, target: "sets/functions#infinite"}
+  - {text: diameter, before: with, target: "topology/metric-spaces#diameter"}
+  - {text: supremum, before: contains its, target: "real-analysis/real-numbers#supremum"}
+  - {text: infimum, before: supremum and, target: "real-analysis/real-numbers#infimum"}
+  - {text: maximum, before: attains its, target: "real-analysis/real-numbers#maximum"}
+  - {text: minimum, before: maximum and, target: "real-analysis/real-numbers#minimum"}
+  - {text: function, before: a continuous, target: "sets/functions#function"}
+  - {text: disjoint, before: and two, target: "sets/sets#disjoint"}
+topology/connectedness:
+  - {text: disjoint, before: pair of, target: "sets/sets#disjoint"}
+  - {text: union, before: whose, target: "sets/sets#union"}
+  - {text: subsets, before: the only, target: "sets/sets#subset"}
+  - {text: closed, before: open and, target: "topology/topological-spaces#closed"}
+  - {text: set, before: the, target: "sets/sets#set"}
+  - {text: subspace, before: as a, target: "topology/topological-spaces#subspace"}
+  - {text: interval, before: is an, target: "real-analysis/real-numbers#interval"}
+  - {text: closure, before: the, target: "topology/metric-spaces#closure"}
+  - {text: continuous, before: the, target: "topology/topological-spaces#continuous"}
+  - {text: image, before: the continuous, target: "sets/functions#image"}
+  - {text: function, before: continuous real-valued, target: "sets/functions#function"}
+  - {text: homeomorphic, before: is not, target: "topology/topological-spaces#homeomorphic"}
+  - {text: balls, before: "segments, so", target: "real-analysis/vector-calculus#ball"}
+  - {text: spheres, target: "topology/metric-spaces#sphere"}
+  - {text: open, before: "closure. an", target: "real-analysis/derivatives#open"}
+topology/function-spaces:
+  - {text: set, before: be a, target: "sets/sets#set"}
+  - {text: functions, before: set of, target: "sets/functions#function"}
+  - {text: supremum, before: is the, target: "real-analysis/real-numbers#supremum"}
+  - {text: norm, before: the supremum, target: "topology/metric-spaces#norm"}
+  - {text: sequence, before: a, target: "real-analysis/sequences#sequence"}
+  - {text: converges, target: "topology/metric-spaces#converges"}
+  - {text: metric, before: in this, target: "topology/metric-spaces#metric"}
+  - {text: uncountable, before: is, target: "sets/functions#uncountable"}
+  - {text: continuous, before: set of, target: "topology/topological-spaces#continuous"}
+  - {text: compact, before: is, target: "topology/compactness#compact"}
+  - {text: bounded, before: is, target: "real-analysis/continuity#bounded"}
+  - {text: closed, before: for a, target: "topology/metric-spaces#closed"}
+  - {text: interval, before: closed bounded, target: "real-analysis/real-numbers#interval"}
+  - {text: complete, before: is, target: "topology/completeness#complete"}
+  - {text: limit, before: the uniform, target: "real-analysis/limits#limit"}
+  - {text: subset, before: a closed, target: "sets/sets#subset"}
+  - {text: dense, before: polynomials are, target: "topology/metric-spaces#dense"}
+  - {text: differentiable, before: not be, target: "real-analysis/derivatives#differentiable"}
+  - {text: coefficients, before: with rational, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: countable, before: coefficients are, target: "sets/functions#countable"}
+  - {text: Hausdorff, before: a compact, target: "topology/topological-spaces#hausdorff"}
+  - {text: subspace, before: a vector, target: "linear-algebra/vector-spaces#subspace"}
+differential-equations/ordinary-differential-equations:
+  - {text: function, before: an unknown, target: "sets/functions#function"}
+  - {text: derivatives, before: to its, target: "real-analysis/derivatives#derivative"}
+  - {text: interval, before: be an, target: "real-analysis/real-numbers#interval"}
+  - {text: differentiable, before: times, target: "real-analysis/derivatives#differentiable"}
+  - {text: coefficient, before: and, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: endpoints, before: typically the, target: "real-analysis/real-numbers#endpoints"}
+  - {text: continuous, target: "topology/metric-spaces#continuous"}
+  - {text: sequence, before: is the, target: "real-analysis/sequences#sequence"}
+  - {text: open, before: on an, target: "real-analysis/derivatives#open"}
+  - {text: set, before: an open, target: "sets/sets#set"}
+  - {text: closed, before: on every, target: "topology/metric-spaces#closed"}
+  - {text: bounded, before: every closed, target: "topology/metric-spaces#bounded"}
+  - {text: rectangle, before: closed bounded, target: "real-analysis/integrals#rectangle"}
+  - {text: converge, before: picard iterates, target: "topology/metric-spaces#converges"}
+  - {text: complete, before: on the, target: "topology/completeness#complete"}
+  - {text: contraction, before: is a, target: "topology/completeness#contraction"}
+  - {text: compact, before: leaves every, target: "topology/compactness#compact"}
+  - {text: subset, before: every compact, target: "sets/sets#subset"}
+differential-equations/first-order-equations:
+  - {text: function, before: of a, target: "sets/functions#function"}
+  - {text: differentiable, before: a, target: "real-analysis/derivatives#differentiable"}
+  - {text: antiderivative, before: is an, target: "real-analysis/integrals#antiderivative"}
+  - {text: solution, before: the constant, target: "differential-equations/ordinary-differential-equations#solution"}
+  - {text: continuous, before: are, target: "real-analysis/continuity#continuous"}
+  - {text: interval, before: be an, target: "real-analysis/real-numbers#interval"}
+  - {text: linear, before: a first-order, target: "differential-equations/ordinary-differential-equations#linear"}
+  - {text: homogeneous, before: of the, target: "differential-equations/ordinary-differential-equations#homogeneous"}
+  - {text: non-linear, before: is the, target: "differential-equations/ordinary-differential-equations#non-linear"}
+  - {text: open, before: be, target: "real-analysis/derivatives#open"}
+  - {text: conservative, before: is, target: "real-analysis/vector-calculus#conservative"}
+  - {text: potential, before: exists a, target: "real-analysis/vector-calculus#potential"}
+  - {text: irrotational, before: since every, target: "real-analysis/vector-calculus#irrotational"}
+  - {text: set, before: simply connected, target: "sets/sets#set"}
+  - {text: autonomous, before: a first-order, target: "differential-equations/ordinary-differential-equations#autonomous"}
+differential-equations/second-order-linear-equations:
+  - {text: interval, before: be an, target: "real-analysis/real-numbers#interval"}
+  - {text: continuous, before: be, target: "real-analysis/continuity#continuous"}
+  - {text: solution, before: exactly one, target: "differential-equations/ordinary-differential-equations#solution"}
+  - {text: function, before: maps a, target: "sets/functions#function"}
+  - {text: linear, before: a second-order, target: "differential-equations/ordinary-differential-equations#linear"}
+  - {text: homogeneous, before: of the, target: "differential-equations/ordinary-differential-equations#homogeneous"}
+  - {text: inhomogeneous, before: of the, target: "differential-equations/ordinary-differential-equations#inhomogeneous"}
+  - {text: kernel, before: form the, target: "linear-algebra/linear-transformations#kernel"}
+  - {text: differentiable, before: be, target: "real-analysis/derivatives#differentiable"}
+  - {text: determinant, before: is the, target: "linear-algebra/determinants#determinant"}
+  - {text: matrix, before: of the, target: "linear-algebra/matrices#matrix"}
+  - {text: rows, before: matrix whose, target: "linear-algebra/matrices#rows"}
+  - {text: derivatives, before: and their, target: "real-analysis/derivatives#derivative"}
+  - {text: dimension, before: space has, target: "linear-algebra/vector-spaces#dimension"}
+  - {text: isomorphism, before: is an, target: "linear-algebra/linear-transformations#isomorphism"}
+  - {text: basis, before: is a, target: "linear-algebra/vector-spaces#basis"}
+  - {text: order, before: equation of, target: "differential-equations/ordinary-differential-equations#order"}
+  - {text: coefficients, before: with continuous, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: set, before: a fundamental, target: "sets/sets#set"}
+  - {text: integral, before: a single, target: "real-analysis/integrals#integral"}
+  - {text: period, before: of, target: "real-analysis/series#period"}
+differential-equations/systems-of-equations:
+  - {text: interval, before: be an, target: "real-analysis/real-numbers#interval"}
+  - {text: function, before: a matrix-valued, target: "sets/functions#function"}
+  - {text: continuous, before: function with, target: "real-analysis/continuity#continuous"}
+  - {text: derivatives, before: and, target: "real-analysis/derivatives#derivative"}
+  - {text: Linear, target: "differential-equations/ordinary-differential-equations#linear"}
+  - {text: solution, before: exactly one, target: "differential-equations/ordinary-differential-equations#solution"}
+  - {text: homogeneous, before: of the, target: "differential-equations/ordinary-differential-equations#homogeneous"}
+  - {text: inhomogeneous, before: of the, target: "differential-equations/ordinary-differential-equations#inhomogeneous"}
+  - {text: dimension, before: system has, target: "linear-algebra/vector-spaces#dimension"}
+  - {text: isomorphism, before: is an, target: "linear-algebra/linear-transformations#isomorphism"}
+  - {text: order, before: equation of, target: "differential-equations/ordinary-differential-equations#order"}
+  - {text: matrix, before: is the, target: "linear-algebra/matrices#matrix"}
+  - {text: row, before: its last, target: "linear-algebra/matrices#rows"}
+  - {text: columns, before: whose, target: "linear-algebra/matrices#columns"}
+  - {text: basis, before: are a, target: "linear-algebra/vector-spaces#basis"}
+  - {text: invertible, before: is, target: "linear-algebra/matrices#invertible"}
+  - {text: determinant, before: is the, target: "linear-algebra/determinants#determinant"}
+  - {text: sum, before: is the, use: 2, target: "real-analysis/series#sum"}
+  - {text: scalar, before: of the, target: "linear-algebra/vector-spaces#scalar"}
+  - {text: converges, before: the series, target: "real-analysis/series#converges"}
+  - {text: norm, before: with this, target: "topology/metric-spaces#norm"}
+  - {text: complete, before: norm is, target: "topology/completeness#complete"}
+  - {text: diagonalisable, before: is, target: "linear-algebra/eigenvalues-eigenvectors#diagonalisable"}
+  - {text: eigenvector, before: is an, target: "linear-algebra/eigenvalues-eigenvectors#eigenvector"}
+  - {text: eigenvalue, before: with, target: "linear-algebra/eigenvalues-eigenvectors#eigenvalue"}
+  - {text: eigen-basis, before: and an, target: "linear-algebra/eigenvalues-eigenvectors#eigen-basis"}
+  - {text: square, before: be a, target: "linear-algebra/matrices#square"}
+  - {text: vector, before: is a, target: "linear-algebra/vector-spaces#vector"}
+  - {text: set, before: a fundamental, target: "sets/sets#set"}
+  - {text: defective, before: is, target: "linear-algebra/eigenvalues-eigenvectors#defective"}
+  - {text: open, before: be, target: "real-analysis/derivatives#open"}
+  - {text: autonomous, before: be an, target: "differential-equations/ordinary-differential-equations#autonomous"}
+  - {text: image, before: is the, target: "sets/functions#image"}
+  - {text: closed, before: is a, target: "real-analysis/vector-calculus#closed"}
+  - {text: curve, before: a closed, target: "real-analysis/vector-calculus#curve"}
+  - {text: periodic, before: to a, target: "real-analysis/series#periodic"}
+  - {text: trace, before: by the, target: "linear-algebra/matrices#trace"}
+  - {text: remainder, before: discarding the, target: "real-analysis/derivatives#remainder"}
+  - {text: homeomorphism, before: under a, target: "topology/topological-spaces#homeomorphism"}
+  - {text: minimum, before: by its, target: "real-analysis/real-numbers#minimum"}
+differential-equations/series-and-transform-methods:
+  - {text: linear, before: a second-order, target: "differential-equations/ordinary-differential-equations#linear"}
+  - {text: homogeneous, before: second-order linear, target: "differential-equations/ordinary-differential-equations#homogeneous"}
+  - {text: analytic, before: are, target: "real-analysis/derivatives#analytic"}
+  - {text: solutions, before: that finds, target: "differential-equations/ordinary-differential-equations#solution"}
+  - {text: coefficients, before: with unknown, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: converge, before: whose solutions, target: "real-analysis/series#converges"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: bounded, before: on every, target: "real-analysis/real-numbers#bounded"}
+  - {text: interval, before: every bounded, target: "real-analysis/real-numbers#interval"}
+  - {text: continuous, before: of a, target: "real-analysis/continuity#continuous"}
+  - {text: equal, before: transform are, target: "sets/functions#equal"}
+  - {text: discontinuous, before: transform handles, target: "real-analysis/continuity#discontinuous"}
+  - {text: periodic, before: be, target: "real-analysis/series#periodic"}
+  - {text: period, before: periodic with, target: "real-analysis/series#period"}
+  - {text: orthogonal, before: are, target: "linear-algebra/inner-product-spaces#orthogonal"}
+  - {text: integrals, before: and, target: "real-analysis/integrals#integral"}
+  - {text: norm, before: in the, target: "linear-algebra/inner-product-spaces#norm"}
+  - {text: limits, before: are the, target: "real-analysis/limits#limit"}
+differential-equations/partial-differential-equations:
+  - {text: open, before: be, target: "real-analysis/derivatives#open"}
+  - {text: function, before: the unknown, target: "sets/functions#function"}
+  - {text: derivatives, before: and its, target: "real-analysis/derivatives#derivative"}
+  - {text: coefficients, before: derivatives with, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: integrals, before: series and, target: "real-analysis/integrals#integral"}
+  - {text: sum, before: under the, target: "real-analysis/series#sum"}
+  - {text: Laplacian, before: with the, target: "real-analysis/vector-calculus#laplacian"}
+  - {text: boundary, before: region with, target: "topology/metric-spaces#boundary"}
+  - {text: order, before: of second, target: "differential-equations/ordinary-differential-equations#order"}
+  - {text: flux, before: with, target: "real-analysis/vector-calculus#flux"}
+  - {text: bounded, before: with, target: "real-analysis/continuity#bounded"}
+  - {text: continuous, before: with bounded, target: "topology/metric-spaces#continuous"}
+  - {text: convolution, before: is the, target: "differential-equations/series-and-transform-methods#convolution"}
+  - {text: smooth, before: solution is, target: "real-analysis/derivatives#smooth"}
+  - {text: maximum, before: attains its, target: "real-analysis/real-numbers#maximum"}
+  - {text: minimum, before: maximum and, target: "real-analysis/real-numbers#minimum"}
+  - {text: interval, before: is the, target: "real-analysis/real-numbers#interval"}
+  - {text: harmonic, before: are the, target: "real-analysis/vector-calculus#harmonic"}
+  - {text: potentials, before: and gravitational, target: "real-analysis/vector-calculus#potential"}
+  - {text: set, before: an open, target: "sets/sets#set"}
+  - {text: ball, before: be a, target: "real-analysis/vector-calculus#ball"}
+  - {text: sphere, before: over the, target: "topology/metric-spaces#sphere"}
+  - {text: analytic, before: "smooth, indeed", target: "real-analysis/derivatives#analytic"}
+  - {text: connected, before: on a, target: "topology/connectedness#connected"}
+  - {text: rectangle, before: on a, target: "real-analysis/integrals#rectangle"}
+differential-equations/boundary-value-problems:
+  - {text: function, before: the, target: "sets/functions#function"}
+  - {text: endpoint, before: at each, target: "real-analysis/real-numbers#endpoints"}
+  - {text: bounded, before: on a, target: "real-analysis/real-numbers#bounded"}
+  - {text: interval, before: a bounded, target: "real-analysis/real-numbers#interval"}
+  - {text: solution, before: a non-zero, target: "differential-equations/ordinary-differential-equations#solution"}
+  - {text: set, before: the solution, target: "sets/sets#set"}
+  - {text: subspace, before: equation a, target: "linear-algebra/vector-spaces#subspace"}
+  - {text: eigen-space, before: form the, target: "linear-algebra/eigenvalues-eigenvectors#eigen-space"}
+  - {text: orthogonal, before: eigenvalues are, target: "linear-algebra/inner-product-spaces#orthogonal"}
+  - {text: matrices, before: for symmetric, target: "linear-algebra/matrices#matrix"}
+  - {text: minimum, before: is its, target: "real-analysis/real-numbers#minimum"}
+  - {text: coefficients, before: with these, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: converges, target: "real-analysis/series#converges"}
+  - {text: inhomogeneous, before: let the, target: "differential-equations/ordinary-differential-equations#inhomogeneous"}
+  - {text: homogeneous, before: of the, target: "differential-equations/ordinary-differential-equations#homogeneous"}
+  - {text: integral, before: is the, target: "real-analysis/integrals#integral"}
+  - {text: continuous, before: it is, target: "topology/metric-spaces#continuous"}
+  - {text: derivative, before: its, target: "real-analysis/derivatives#derivative"}
+  - {text: harmonic, before: by a, target: "real-analysis/vector-calculus#harmonic"}
+  - {text: boundary, before: on the, target: "topology/metric-spaces#boundary"}
+optimisation/convexity:
+  - {text: set, before: be a, target: "sets/sets#set"}
+  - {text: vector, before: the, target: "linear-algebra/vector-spaces#vector"}
+  - {text: intersection, before: is an, target: "sets/sets#intersection"}
+  - {text: balls, before: half-spaces and, target: "real-analysis/vector-calculus#ball"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: norm, before: "both. every", target: "topology/metric-spaces#norm"}
+  - {text: subset, before: a convex, target: "sets/sets#subset"}
+  - {text: finite, before: extends from, target: "sets/functions#finite"}
+  - {text: open, before: be an, target: "real-analysis/derivatives#open"}
+  - {text: differentiable, before: be, target: "real-analysis/derivatives#differentiable"}
+  - {text: eigenvalue, before: if every, target: "linear-algebra/eigenvalues-eigenvectors#eigenvalue"}
+  - {text: composition, before: the, target: "sets/functions#composition"}
+  - {text: maximum, before: the pointwise, target: "real-analysis/real-numbers#maximum"}
+  - {text: supremum, before: the pointwise, target: "real-analysis/real-numbers#supremum"}
+  - {text: interval, before: on the, target: "real-analysis/real-numbers#interval"}
+  - {text: continuous, before: convex and, target: "topology/metric-spaces#continuous"}
+  - {text: closed, before: non-empty and, target: "topology/metric-spaces#closed"}
+optimisation/unconstrained-optimisation:
+  - {text: set, before: be a, target: "sets/sets#set"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: infimum, before: is the, target: "real-analysis/real-numbers#infimum"}
+  - {text: open, before: or an, target: "real-analysis/derivatives#open"}
+  - {text: subset, before: an open, target: "sets/sets#subset"}
+  - {text: compact, before: a non-empty, target: "topology/compactness#compact"}
+  - {text: continuous, before: be, target: "topology/metric-spaces#continuous"}
+  - {text: closed, before: is, target: "topology/metric-spaces#closed"}
+  - {text: bounded, before: closed and, target: "topology/metric-spaces#bounded"}
+  - {text: minimum, before: attains its, target: "real-analysis/real-numbers#minimum"}
+  - {text: maximum, before: minimum and, target: "real-analysis/real-numbers#maximum"}
+  - {text: differentiable, before: be, target: "real-analysis/derivatives#differentiable"}
+  - {text: gradient, before: that the, target: "real-analysis/derivatives#gradient"}
+  - {text: necessary, before: the first-order, target: "sets/logic#necessary"}
+  - {text: eigenvalues, before: and negative, target: "linear-algebra/eigenvalues-eigenvectors#eigenvalue"}
+  - {text: singular, before: that is, target: "linear-algebra/matrices#singular"}
+  - {text: sequence, before: generates a, target: "real-analysis/sequences#sequence"}
+  - {text: converge, before: intended to, target: "topology/metric-spaces#converges"}
+  - {text: vector, before: is the, target: "linear-algebra/vector-spaces#vector"}
+  - {text: inverse, before: replaces the, target: "linear-algebra/matrices#inverse"}
+optimisation/constrained-optimisation:
+  - {text: functions, before: be, target: "sets/functions#function"}
+  - {text: intersection, before: then an, target: "sets/sets#intersection"}
+  - {text: hyperplanes, before: and, target: "optimisation/convexity#hyperplane"}
+  - {text: feasible, before: be, target: "optimisation/unconstrained-optimisation#feasible"}
+  - {text: set, before: is the, target: "sets/sets#set"}
+  - {text: constrained, before: replaces the, target: "optimisation/unconstrained-optimisation#constrained"}
+  - {text: unconstrained, before: the equivalent, target: "optimisation/unconstrained-optimisation#unconstrained"}
+  - {text: gradients, before: the constraint, target: "real-analysis/derivatives#gradient"}
+  - {text: span, before: in the, target: "linear-algebra/vector-spaces#spans"}
+  - {text: necessary, before: conditions are, target: "sets/logic#necessary"}
+  - {text: sufficient, before: conditions are, target: "sets/logic#sufficient"}
+  - {text: infimum, before: is the, target: "real-analysis/real-numbers#infimum"}
+  - {text: concave, before: function is, target: "optimisation/convexity#concave"}
+  - {text: rank, before: with, target: "linear-algebra/matrices#rank"}
+  - {text: polyhedron, before: is a, target: "optimisation/convexity#polyhedron"}
+  - {text: matrix, before: the constraint, target: "linear-algebra/matrices#matrix"}
+  - {text: columns, before: that the, target: "linear-algebra/matrices#columns"}
+  - {text: coefficients, before: the objective, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: minimiser, before: approaches a, target: "optimisation/unconstrained-optimisation#minimiser"}
+  - {text: interior, before: through the, target: "topology/metric-spaces#interior"}
+  - {text: boundary, before: along its, target: "topology/metric-spaces#boundary"}
+  - {text: sequence, before: an increasing, target: "real-analysis/sequences#sequence"}
+probability/events:
+  - {text: set, before: is the, target: "sets/sets#set"}
+  - {text: subset, before: is a, target: "sets/sets#subset"}
+  - {text: finite, before: closed under, target: "sets/functions#finite"}
+  - {text: unions, before: under finite, target: "sets/sets#union"}
+  - {text: intersections, before: and finite, target: "sets/sets#intersection"}
+  - {text: countable, before: closed under, target: "sets/functions#countable"}
+  - {text: elements, before: the, target: "sets/sets#element"}
+probability/probability-spaces:
+  - {text: function, before: is a, target: "sets/functions#function"}
+  - {text: events, target: "probability/events#event"}
+  - {text: occurs, target: "probability/events#occurs"}
+  - {text: finite, before: be a, target: "sets/functions#finite"}
+  - {text: intersection, before: of their, target: "sets/sets#intersection"}
+probability/conditional-probability:
+  - {text: events, before: be, target: "probability/events#event"}
+  - {text: occurs, target: "probability/events#occurs"}
+  - {text: function, before: the, target: "sets/functions#function"}
+  - {text: intersection, before: by its, target: "sets/sets#intersection"}
+  - {text: partition, before: be a, target: "sets/sets#partition"}
+probability/random-variables:
+  - {text: function, before: is a, target: "sets/functions#function"}
+  - {text: subset, before: every measurable, target: "sets/sets#subset"}
+  - {text: event, before: is an, target: "probability/events#event"}
+  - {text: set, before: "variable. the", target: "sets/sets#set"}
+  - {text: interval, before: a half-open, target: "real-analysis/real-numbers#interval"}
+  - {text: countable, before: is, target: "sets/functions#countable"}
+  - {text: finite, before: is, target: "sets/functions#finite"}
+  - {text: partition, before: form a, target: "sets/sets#partition"}
+  - {text: continuous, before: is a, target: "real-analysis/continuity#continuous"}
+  - {text: integral, before: is the, target: "real-analysis/integrals#integral"}
+  - {text: differentiable, before: cdf is, target: "real-analysis/derivatives#differentiable"}
+  - {text: endpoints, before: excluding the, target: "real-analysis/real-numbers#endpoints"}
+  - {text: closed, before: the smallest, target: "topology/metric-spaces#closed"}
+  - {text: neighbourhood, before: whose every, target: "topology/topological-spaces#neighbourhood"}
+  - {text: intersection, before: is the, target: "sets/sets#intersection"}
+  - {text: equals, target: "sets/functions#equal"}
+  - {text: derivative, before: by the, target: "real-analysis/derivatives#derivative"}
+  - {text: monotonic, before: is not, target: "real-analysis/continuity#monotonic"}
+  - {text: bijection, before: be a, target: "sets/functions#bijection"}
+  - {text: determinant, before: the jacobian, target: "linear-algebra/determinants#determinant"}
+probability/moments:
+  - {text: real-valued, before: a discrete, target: "probability/random-variables#real-valued"}
+  - {text: sum, before: is the, target: "real-analysis/series#sum"}
+  - {text: integral, before: is the, target: "real-analysis/integrals#integral"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: transformation, before: of the, target: "probability/random-variables#transformation"}
+  - {text: event, before: be an, target: "probability/events#event"}
+  - {text: occurs, target: "probability/events#occurs"}
+  - {text: independent, before: are, target: "probability/random-variables#independent"}
+  - {text: vector, before: is the, target: "linear-algebra/vector-spaces#vector"}
+  - {text: matrix, before: is the, target: "linear-algebra/matrices#matrix"}
+  - {text: coefficients, before: whose, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: interval, before: no such, target: "real-analysis/real-numbers#interval"}
+  - {text: derivative, before: "-th", target: "real-analysis/derivatives#derivative"}
+probability/distributions:
+  - {text: set, before: be a, target: "sets/sets#set"}
+  - {text: scalar, before: by a, target: "linear-algebra/vector-spaces#scalar"}
+  - {text: vector, before: scalar or, target: "linear-algebra/vector-spaces#vector"}
+  - {text: support, before: with its, target: "probability/random-variables#support"}
+  - {text: mean, before: "or pdf,", target: "probability/moments#mean"}
+  - {text: variance, before: "pdf, mean,", target: "probability/moments#variance"}
+  - {text: real-valued, before: be a, target: "probability/random-variables#real-valued"}
+  - {text: function, before: the quantile, target: "sets/functions#function"}
+  - {text: equals, before: quantile function, target: "sets/functions#equal"}
+  - {text: continuous, before: is, target: "real-analysis/continuity#continuous"}
+  - {text: event, before: of an, target: "probability/events#event"}
+  - {text: experiment, before: is an, target: "probability/events#experiment"}
+  - {text: outcomes, before: with two, target: "probability/events#outcome"}
+  - {text: independent, target: "probability/random-variables#independent"}
+  - {text: converges, before: binomial pmf, target: "real-analysis/sequences#converges"}
+  - {text: minimum, before: the, target: "real-analysis/real-numbers#minimum"}
+  - {text: integral, before: is the, target: "real-analysis/integrals#integral"}
+  - {text: skewness, before: so has, target: "probability/moments#skewness"}
+  - {text: standardisation, before: so its, target: "probability/moments#standardisation"}
+  - {text: subset, before: of a, target: "sets/sets#subset"}
+  - {text: uncorrelated, before: they are, target: "probability/moments#uncorrelated"}
+  - {text: derivatives, before: the, target: "real-analysis/derivatives#derivative"}
+probability/concentration-bounds:
+  - {text: mean, before: from its, target: "probability/moments#mean"}
+  - {text: expectations, before: by taking, target: "probability/moments#expectation"}
+  - {text: transformation, before: to a, target: "probability/random-variables#transformation"}
+  - {text: variance, before: and, target: "probability/moments#variance"}
+  - {text: independent, before: sum of, target: "probability/random-variables#independent"}
+  - {text: concave, before: reverses for, target: "optimisation/convexity#concave"}
+  - {text: finite, before: from, target: "sets/functions#finite"}
+  - {text: correlations, before: so that, target: "probability/moments#correlation"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: dimension, before: on the, target: "linear-algebra/vector-spaces#dimension"}
+  - {text: distance, before: a constant, target: "real-analysis/real-numbers#distance"}
+probability/probabilistic-convergence:
+  - {text: sequence, before: the, target: "real-analysis/sequences#sequence"}
+  - {text: outcome, before: for every, target: "probability/events#outcome"}
+  - {text: functions, before: variables as, target: "sets/functions#function"}
+  - {text: set, before: if the, target: "sets/sets#set"}
+  - {text: converge, before: the cdfs, target: "real-analysis/sequences#converges"}
+  - {text: continuous, before: cdf is, target: "real-analysis/continuity#continuous"}
+  - {text: expectations, before: of the, target: "probability/moments#expectation"}
+  - {text: subsequence, before: along some, target: "real-analysis/sequences#subsequence"}
+  - {text: events, before: be, target: "probability/events#event"}
+  - {text: occur, before: the events, target: "probability/events#occurs"}
+  - {text: limits, before: of the, target: "real-analysis/limits#limit"}
+  - {text: differentiable, before: be, target: "real-analysis/derivatives#differentiable"}
+  - {text: variance, before: normal with, target: "probability/moments#variance"}
+  - {text: derivative, before: the squared, target: "real-analysis/derivatives#derivative"}
+  - {text: remainder, before: makes the, target: "real-analysis/derivatives#remainder"}
+  - {text: smooth, before: of a, target: "real-analysis/derivatives#smooth"}
+probability/limit-theorems:
+  - {text: sequence, before: an iid, target: "real-analysis/sequences#sequence"}
+  - {text: mean, before: with, target: "probability/moments#mean"}
+  - {text: variance, before: if the, target: "probability/moments#variance"}
+  - {text: linearity, before: then by, target: "probability/moments#linearity"}
+  - {text: independent, before: holds for, target: "probability/random-variables#independent"}
+  - {text: bounded, before: variances are, target: "real-analysis/sequences#bounded"}
+  - {text: uncorrelated, before: holds for, target: "probability/moments#uncorrelated"}
+  - {text: necessary, before: is both, target: "sets/logic#necessary"}
+  - {text: sufficient, before: necessary and, target: "sets/logic#sufficient"}
+  - {text: outcome, before: almost every, target: "probability/events#outcome"}
+  - {text: distance, before: any fixed, target: "real-analysis/real-numbers#distance"}
+  - {text: event, before: of an, target: "probability/events#event"}
+  - {text: expectations, before: probabilities and, target: "probability/moments#expectation"}
+  - {text: converges, before: standardised average, target: "real-analysis/sequences#converges"}
+  - {text: smooth, before: of any, target: "real-analysis/derivatives#smooth"}
+  - {text: function, before: any smooth, target: "sets/functions#function"}
+  - {text: minimum, before: are the, target: "real-analysis/real-numbers#minimum"}
+  - {text: maximum, before: minimum and, target: "real-analysis/real-numbers#maximum"}
+  - {text: occur, before: that ties, target: "probability/events#occurs"}
+  - {text: continuous, before: is, target: "real-analysis/continuity#continuous"}
+  - {text: median, before: to the, target: "probability/distributions#median"}
+  - {text: supremum, before: to the, target: "real-analysis/real-numbers#supremum"}
+  - {text: support, before: of the, target: "probability/random-variables#support"}
+  - {text: limit, before: a non-degenerate, target: "real-analysis/limits#limit"}
+probability/stochastic-processes:
+  - {text: set, before: be a, target: "sets/sets#set"}
+  - {text: countable, before: is, target: "sets/functions#countable"}
+  - {text: interval, before: is an, target: "real-analysis/real-numbers#interval"}
+  - {text: outcome, before: a fixed, target: "probability/events#outcome"}
+  - {text: function, before: is the, target: "sets/functions#function"}
+  - {text: finite, before: over all, target: "sets/functions#finite"}
+  - {text: subset, before: for a, target: "sets/sets#subset"}
+  - {text: real-valued, before: be a, target: "probability/random-variables#real-valued"}
+  - {text: disjoint, before: increments over, target: "sets/sets#disjoint"}
+  - {text: matrix, before: if the, target: "linear-algebra/matrices#matrix"}
+  - {text: uncorrelated, before: process of, target: "probability/moments#uncorrelated"}
+  - {text: mean, before: variables with, target: "probability/moments#mean"}
+  - {text: variance, before: and constant, target: "probability/moments#variance"}
+  - {text: covariance, before: mean and, target: "probability/moments#covariance"}
+  - {text: correlation, before: quickly the, target: "probability/moments#correlation"}
+  - {text: smooth, before: kernel gives, target: "real-analysis/derivatives#smooth"}
+  - {text: independent, use: 2, target: "probability/random-variables#independent"}
+  - {text: continuous, target: "real-analysis/continuity#continuous"}
+  - {text: differentiable, before: surely nowhere, target: "real-analysis/derivatives#differentiable"}
+  - {text: limit, before: the continuous-time, target: "real-analysis/limits#limit"}
+  - {text: length, before: to the, target: "real-analysis/real-numbers#length"}
+  - {text: rows, before: entries whose, target: "linear-algebra/matrices#rows"}
+  - {text: eigenvector, before: a left, target: "linear-algebra/eigenvalues-eigenvectors#eigenvector"}
+  - {text: eigenvalue, before: with, target: "linear-algebra/eigenvalues-eigenvectors#eigenvalue"}
+  - {text: converges, before: its distribution, target: "real-analysis/sequences#converges"}
+  - {text: expectation, before: with finite, target: "probability/moments#expectation"}
+frequentist-statistics/samples:
+  - {text: vector, before: is a, target: "linear-algebra/vector-spaces#vector"}
+  - {text: scalar, before: by a, target: "linear-algebra/vector-spaces#scalar"}
+  - {text: parameter, before: or vector, target: "probability/distributions#parameter"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: occur, before: then ties, target: "probability/events#occurs"}
+frequentist-statistics/sufficiency:
+  - {text: population, before: from the, target: "frequentist-statistics/samples#population"}
+  - {text: statistic, before: be a, target: "frequentist-statistics/samples#statistic"}
+  - {text: functions, before: there exist, target: "sets/functions#function"}
+  - {text: parameter, before: and the, target: "probability/distributions#parameter"}
+frequentist-statistics/estimators:
+  - {text: population, before: from the, target: "frequentist-statistics/samples#population"}
+  - {text: statistic, before: is a, target: "frequentist-statistics/samples#statistic"}
+  - {text: expectation, before: with finite, target: "probability/moments#expectation"}
+  - {text: parameter, before: of the, target: "probability/distributions#parameter"}
+  - {text: variance, before: with finite, target: "probability/moments#variance"}
+  - {text: functions, before: calculated as, target: "sets/functions#function"}
+  - {text: sequence, before: the, target: "real-analysis/sequences#sequence"}
+  - {text: mean, before: the population, target: "probability/moments#mean"}
+  - {text: continuous, before: is, target: "real-analysis/continuity#continuous"}
+  - {text: smooth, before: normality of, target: "real-analysis/derivatives#smooth"}
+  - {text: scalar, before: and, target: "linear-algebra/vector-spaces#scalar"}
+  - {text: open, before: in an, target: "real-analysis/derivatives#open"}
+  - {text: support, before: the, target: "probability/random-variables#support"}
+  - {text: differentiable, before: is twice, target: "real-analysis/derivatives#differentiable"}
+  - {text: derivative, before: is the, target: "real-analysis/derivatives#derivative"}
+  - {text: vector, before: population with, target: "linear-algebra/vector-spaces#vector"}
+  - {text: gradient, before: is the, target: "real-analysis/derivatives#gradient"}
+  - {text: set, before: a negligible, target: "sets/sets#set"}
+frequentist-statistics/point-estimation:
+  - {text: population, before: from the, target: "frequentist-statistics/samples#population"}
+  - {text: statistic, before: is the, target: "frequentist-statistics/samples#statistic"}
+  - {text: unbiased, before: is an, target: "frequentist-statistics/estimators#unbiased"}
+  - {text: estimator, before: an unbiased, target: "frequentist-statistics/estimators#estimator"}
+  - {text: function, before: as a, target: "sets/functions#function"}
+  - {text: independent, before: observations are, target: "probability/random-variables#independent"}
+  - {text: estimate, before: maximum likelihood, target: "frequentist-statistics/estimators#estimate"}
+  - {text: parametric, before: estimator in, target: "frequentist-statistics/samples#parametric"}
+  - {text: consistent, before: it is, target: "frequentist-statistics/estimators#consistent"}
+  - {text: variance, before: a normal, target: "probability/moments#variance"}
+frequentist-statistics/interval-estimation:
+  - {text: population, before: from the, target: "frequentist-statistics/samples#population"}
+  - {text: statistics, before: be, target: "frequentist-statistics/samples#statistic"}
+  - {text: parameter, before: the true, target: "probability/distributions#parameter"}
+  - {text: interval, before: the realised, target: "real-analysis/real-numbers#interval"}
+  - {text: function, before: is a, target: "sets/functions#function"}
+  - {text: infimum, before: is the, target: "real-analysis/real-numbers#infimum"}
+frequentist-statistics/hypothesis-testing:
+  - {text: population, before: from the, target: "frequentist-statistics/samples#population"}
+  - {text: set, before: in a, target: "sets/sets#set"}
+  - {text: partition, before: be a, target: "sets/sets#partition"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: statistic, before: is a, target: "frequentist-statistics/samples#statistic"}
+  - {text: supremum, before: hypothesis the, target: "real-analysis/real-numbers#supremum"}
+  - {text: parameter, before: the true, target: "probability/distributions#parameter"}
+  - {text: dimension, before: has, target: "linear-algebra/vector-spaces#dimension"}
+  - {text: scalar, before: for a, target: "linear-algebra/vector-spaces#scalar"}
+  - {text: distance, before: the squared, target: "real-analysis/real-numbers#distance"}
+  - {text: estimate, before: the unrestricted, target: "frequentist-statistics/estimators#estimate"}
+  - {text: variance, before: its estimated, target: "probability/moments#variance"}
+  - {text: score, before: be the, target: "frequentist-statistics/estimators#score"}
+  - {text: maximum, before: the unrestricted, target: "real-analysis/real-numbers#maximum"}
+  - {text: vector, before: for a, target: "linear-algebra/vector-spaces#vector"}
+  - {text: independent, before: are, target: "probability/random-variables#independent"}
+  - {text: means, before: "-tests for", target: "probability/moments#mean"}
+  - {text: parametric, before: makes no, target: "frequentist-statistics/samples#parametric"}
+  - {text: union, before: of a, target: "sets/sets#union"}
+  - {text: events, before: union of, target: "probability/events#event"}
+  - {text: expectation, before: is the, target: "probability/moments#expectation"}
+bayesian-statistics/bayesian-inference:
+  - {text: population, before: from the, target: "frequentist-statistics/samples#population"}
+  - {text: parameter, before: and, target: "probability/distributions#parameter"}
+  - {text: function, before: as a, target: "sets/functions#function"}
+  - {text: integral, before: with the, target: "real-analysis/integrals#integral"}
+  - {text: mean, before: is the, target: "probability/moments#mean"}
+  - {text: successes, target: "probability/distributions#success"}
+  - {text: experiments, before: so two, target: "probability/events#experiment"}
+  - {text: estimate, before: at an, target: "frequentist-statistics/estimators#estimate"}
+  - {text: sequence, before: be a, target: "real-analysis/sequences#sequence"}
+  - {text: finite, before: of any, target: "sets/functions#finite"}
+  - {text: independent, before: not be, target: "probability/random-variables#independent"}
+  - {text: limit, before: almost sure, target: "real-analysis/limits#limit"}
+  - {text: real-valued, before: generalises to, target: "probability/random-variables#real-valued"}
+  - {text: parametric, before: assuming a, target: "frequentist-statistics/samples#parametric"}
+bayesian-statistics/priors:
+  - {text: parameter, before: from the, target: "probability/distributions#parameter"}
+  - {text: vector, before: is the, target: "linear-algebra/vector-spaces#vector"}
+  - {text: variance, before: with, target: "probability/moments#variance"}
+  - {text: mean, before: the prior, target: "probability/moments#mean"}
+  - {text: successes, before: prior, target: "probability/distributions#success"}
+  - {text: failures, before: prior, target: "probability/distributions#failure"}
+  - {text: function, before: a non-negative, target: "sets/functions#function"}
+  - {text: sum, before: "is, its", target: "real-analysis/series#sum"}
+  - {text: integral, before: sum or, target: "real-analysis/integrals#integral"}
+  - {text: limits, before: are often, target: "real-analysis/limits#limit"}
+  - {text: population, before: of the, target: "frequentist-statistics/samples#population"}
+  - {text: determinant, before: of the, target: "linear-algebra/determinants#determinant"}
+  - {text: concave, before: to the, target: "optimisation/convexity#concave"}
+  - {text: scalar, before: for a, target: "linear-algebra/vector-spaces#scalar"}
+  - {text: exchangeable, before: parameters are, target: "bayesian-statistics/bayesian-inference#exchangeable"}
+  - {text: estimates, before: that the, target: "frequentist-statistics/estimators#estimate"}
+  - {text: continuous, before: pdf be, target: "real-analysis/continuity#continuous"}
+  - {text: neighbourhood, before: of every, target: "topology/topological-spaces#neighbourhood"}
+  - {text: boundary, before: on the, target: "topology/metric-spaces#boundary"}
+bayesian-statistics/posterior-summaries:
+  - {text: estimate, before: a point, target: "frequentist-statistics/estimators#estimate"}
+  - {text: set, before: ". a", target: "sets/sets#set"}
+  - {text: function, before: is a, target: "sets/functions#function"}
+  - {text: parameter, before: the true, target: "probability/distributions#parameter"}
+  - {text: estimator, before: the bayes, target: "frequentist-statistics/estimators#estimator"}
+  - {text: variance, before: is the, target: "probability/moments#variance"}
+  - {text: median, before: is the, target: "probability/distributions#median"}
+  - {text: limit, before: in the, target: "real-analysis/limits#limit"}
+  - {text: invariant, before: median is, target: "frequentist-statistics/point-estimation#invariant"}
+  - {text: monotonic, before: invariant under, target: "real-analysis/continuity#monotonic"}
+  - {text: maximum, before: moves the, target: "real-analysis/real-numbers#maximum"}
+  - {text: interval, before: is an, target: "real-analysis/real-numbers#interval"}
+  - {text: union, before: be a, target: "sets/sets#union"}
+  - {text: hypotheses, before: be, target: "frequentist-statistics/hypothesis-testing#hypothesis"}
+  - {text: mean, before: is the, target: "probability/moments#mean"}
+bayesian-statistics/computational-inference:
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: expectation, before: a posterior, target: "probability/moments#expectation"}
+  - {text: integrals, before: are intractable, target: "real-analysis/integrals#integral"}
+  - {text: dimension, before: whose, target: "linear-algebra/vector-spaces#dimension"}
+  - {text: estimate, before: monte carlo, target: "frequentist-statistics/estimators#estimate"}
+  - {text: unbiased, before: it is, target: "frequentist-statistics/estimators#unbiased"}
+  - {text: precision, before: the same, target: "bayesian-statistics/priors#precision"}
+  - {text: consistent, before: estimate is, target: "frequentist-statistics/estimators#consistent"}
+  - {text: variance, before: the, target: "probability/moments#variance"}
+  - {text: irreducible, before: constructs an, target: "probability/stochastic-processes#irreducible"}
+  - {text: aperiodic, before: "an irreducible,", target: "probability/stochastic-processes#aperiodic"}
+  - {text: lag, before: autocorrelation at, target: "probability/stochastic-processes#lag"}
+  - {text: sequence, before: of the, target: "real-analysis/sequences#sequence"}
+  - {text: parameter, before: when each, target: "probability/distributions#parameter"}
+  - {text: matrix, before: positive definite, target: "linear-algebra/matrices#matrix"}
+  - {text: vector, before: an auxiliary, target: "linear-algebra/vector-spaces#vector"}
+  - {text: differentiable, before: be a, target: "real-analysis/derivatives#differentiable"}
+  - {text: trajectory, before: the, target: "differential-equations/systems-of-equations#trajectory"}
+  - {text: equals, target: "sets/functions#equal"}
+  - {text: gradient, before: of its, target: "real-analysis/derivatives#gradient"}
+  - {text: correlations, before: represent posterior, target: "probability/moments#correlation"}
+bayesian-statistics/model-choice:
+  - {text: parameter, before: has, target: "probability/distributions#parameter"}
+  - {text: hypotheses, before: two simple, target: "frequentist-statistics/hypothesis-testing#hypothesis"}
+  - {text: improper, before: "parameters, and", target: "bayesian-statistics/priors#improper"}
+  - {text: consistent, before: it is, target: "frequentist-statistics/estimators#consistent"}
+  - {text: expectation, before: is the, target: "probability/moments#expectation"}
+  - {text: population, before: from the, target: "frequentist-statistics/samples#population"}
+  - {text: function, before: is a, target: "sets/functions#function"}
+  - {text: maximum, before: "zeros, the", target: "real-analysis/real-numbers#maximum"}
+  - {text: statistic, before: a goodness-of-fit, target: "frequentist-statistics/samples#statistic"}
+causal-inference/potential-outcomes:
+  - {text: set, before: is the, target: "sets/sets#set"}
+  - {text: element, before: records which, target: "sets/sets#element"}
+  - {text: real-valued, before: is a, target: "probability/random-variables#real-valued"}
+  - {text: conjunction, before: is the, target: "sets/logic#conjunction"}
+  - {text: means, before: with finite, target: "probability/moments#mean"}
+  - {text: finite, before: a fixed, target: "sets/functions#finite"}
+  - {text: independent, before: outcomes are, target: "probability/random-variables#independent"}
+causal-inference/causal-graphs:
+  - {text: finite, before: be a, target: "sets/functions#finite"}
+  - {text: set, before: a finite, target: "sets/sets#set"}
+  - {text: elements, before: "pairs. the", target: "sets/sets#element"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: disjoint, before: be, target: "sets/sets#disjoint"}
+  - {text: independent, before: are marginally, target: "probability/random-variables#independent"}
+  - {text: units, before: selects the, target: "causal-inference/potential-outcomes#unit"}
+  - {text: means, before: the interventional, target: "probability/moments#mean"}
+  - {text: binary, before: for a, target: "causal-inference/potential-outcomes#binary"}
+  - {text: treatment, before: a binary, target: "causal-inference/potential-outcomes#treatment"}
+  - {text: event, before: an observed, target: "probability/events#event"}
+  - {text: outcome, before: and, target: "causal-inference/potential-outcomes#outcome"}
+  - {text: Confounding, target: "causal-inference/potential-outcomes#confounding"}
+causal-inference/identification:
+  - {text: function, before: is a, target: "sets/functions#function"}
+  - {text: treatment, before: be a, target: "causal-inference/potential-outcomes#treatment"}
+  - {text: units, before: on the, target: "causal-inference/potential-outcomes#unit"}
+  - {text: exchangeable, before: treatment is, target: "causal-inference/potential-outcomes#exchangeable"}
+  - {text: consistency, before: so under, target: "causal-inference/potential-outcomes#consistency"}
+  - {text: mean, before: consistency the, target: "probability/moments#mean"}
+  - {text: covariates, before: be, target: "causal-inference/potential-outcomes#covariates"}
+  - {text: outcome, before: be an, target: "causal-inference/potential-outcomes#outcome"}
+  - {text: set, before: be a, target: "sets/sets#set"}
+  - {text: vertices, before: of observed, target: "causal-inference/causal-graphs#vertices"}
+  - {text: descendant, before: is a, target: "causal-inference/causal-graphs#descendant"}
+  - {text: parents, before: that are, target: "causal-inference/causal-graphs#parent"}
+  - {text: mediator, before: as a, target: "causal-inference/causal-graphs#mediator"}
+  - {text: collider, before: or a, target: "causal-inference/causal-graphs#collider"}
+  - {text: confounder, before: for a, target: "causal-inference/causal-graphs#confounder"}
+  - {text: open, before: is no, target: "causal-inference/causal-graphs#open"}
+  - {text: blocked, before: is, target: "causal-inference/causal-graphs#blocked"}
+  - {text: confounding, before: is no, target: "causal-inference/potential-outcomes#confounding"}
+  - {text: disjoint, before: be, target: "sets/sets#disjoint"}
+  - {text: ancestors, before: are not, target: "causal-inference/causal-graphs#ancestor"}
+  - {text: binary, before: be a, target: "causal-inference/potential-outcomes#binary"}
+  - {text: control, before: for the, target: "causal-inference/potential-outcomes#control"}
+causal-inference/estimation-under-ignorability:
+  - {text: treatments, before: of, target: "causal-inference/potential-outcomes#treatment"}
+  - {text: covariates, before: "of treatments,", target: "causal-inference/potential-outcomes#covariates"}
+  - {text: outcomes, before: covariates and, target: "causal-inference/potential-outcomes#outcome"}
+  - {text: consistency, before: outcomes satisfying, target: "causal-inference/potential-outcomes#consistency"}
+  - {text: ignorability, before: "satisfying consistency,", target: "causal-inference/identification#ignorability"}
+  - {text: positivity, before: ignorability and, target: "causal-inference/identification#positivity"}
+  - {text: binary, before: "positivity, with", target: "causal-inference/potential-outcomes#binary"}
+  - {text: estimators, before: "treatment. the", target: "frequentist-statistics/estimators#estimator"}
+  - {text: estimates, before: be, target: "frequentist-statistics/estimators#estimate"}
+  - {text: functions, before: outcome regression, target: "sets/functions#function"}
+  - {text: treated, before: to the, target: "causal-inference/potential-outcomes#treated"}
+  - {text: control, before: treated and, target: "causal-inference/potential-outcomes#control"}
+  - {text: units, before: and control, target: "causal-inference/potential-outcomes#unit"}
+  - {text: consistent, before: it is, target: "frequentist-statistics/estimators#consistent"}
+  - {text: coefficient, before: least squares, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: support, before: in the, target: "probability/random-variables#support"}
+  - {text: scalar, before: given the, target: "linear-algebra/vector-spaces#scalar"}
+  - {text: vector, before: high-dimensional covariate, target: "linear-algebra/vector-spaces#vector"}
+  - {text: partition, before: be a, target: "real-analysis/integrals#partition"}
+  - {text: intervals, before: into, target: "real-analysis/real-numbers#interval"}
+  - {text: bias, before: of the, target: "frequentist-statistics/estimators#bias"}
+  - {text: confounder, before: a continuous, target: "causal-inference/causal-graphs#confounder"}
+  - {text: set, before: is the, target: "sets/sets#set"}
+  - {text: population, before: changing the, target: "causal-inference/potential-outcomes#population"}
+  - {text: variance, before: cost of, target: "probability/moments#variance"}
+  - {text: mean, before: consistency the, target: "probability/moments#mean"}
+  - {text: identified, before: are, target: "causal-inference/identification#identified"}
+  - {text: parameter, before: of a, target: "probability/distributions#parameter"}
+causal-inference/instrumental-variables:
+  - {text: treatment, before: be a, target: "causal-inference/potential-outcomes#treatment"}
+  - {text: outcome, before: be an, target: "causal-inference/potential-outcomes#outcome"}
+  - {text: confounder, before: an unobserved, target: "causal-inference/causal-graphs#confounder"}
+  - {text: covariates, before: the observed, target: "causal-inference/potential-outcomes#covariates"}
+  - {text: independent, before: is, target: "probability/random-variables#independent"}
+  - {text: open, before: and no, target: "causal-inference/causal-graphs#open"}
+  - {text: uncorrelated, before: but, target: "probability/moments#uncorrelated"}
+  - {text: identified, before: effect is, target: "causal-inference/identification#identified"}
+  - {text: covariances, before: ratio of, target: "probability/moments#covariance"}
+  - {text: estimator, before: the wald, target: "frequentist-statistics/estimators#estimator"}
+  - {text: vector, before: be the, target: "linear-algebra/vector-spaces#vector"}
+  - {text: matrix, before: be the, target: "linear-algebra/matrices#matrix"}
+  - {text: consistent, before: it is, target: "frequentist-statistics/estimators#consistent"}
+  - {text: binary, before: be a, use: 3, target: "causal-inference/potential-outcomes#binary"}
+  - {text: unit, before: of a, target: "causal-inference/potential-outcomes#unit"}
+  - {text: hypothesis, before: for the, target: "frequentist-statistics/hypothesis-testing#hypothesis"}
+  - {text: coefficients, before: have zero, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: bias, before: "estimator, with", target: "frequentist-statistics/estimators#bias"}
+  - {text: set, before: a confidence, target: "sets/sets#set"}
+  - {text: statistic, before: "exogenous, with", target: "frequentist-statistics/samples#statistic"}
+  - {text: power, before: has no, target: "frequentist-statistics/hypothesis-testing#power"}
+causal-inference/quasi-experimental-designs:
+  - {text: treatment, before: which the, target: "causal-inference/potential-outcomes#treatment"}
+  - {text: ignorability, before: that replaces, target: "causal-inference/identification#ignorability"}
+  - {text: units, before: index, target: "causal-inference/potential-outcomes#unit"}
+  - {text: outcome, before: and the, target: "causal-inference/potential-outcomes#outcome"}
+  - {text: confounders, before: absorb all, target: "causal-inference/causal-graphs#confounder"}
+  - {text: estimator, before: least squares, target: "frequentist-statistics/estimators#estimator"}
+  - {text: unbiased, before: estimator is, target: "frequentist-statistics/estimators#unbiased"}
+  - {text: treated, before: "groups, a", target: "causal-inference/potential-outcomes#treated"}
+  - {text: control, before: and a, target: "causal-inference/potential-outcomes#control"}
+  - {text: mean, before: "treatment, the", target: "probability/moments#mean"}
+  - {text: transformations, before: to non-linear, target: "probability/random-variables#transformation"}
+  - {text: coefficient, before: least squares, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: correlation, before: allow for, target: "probability/moments#correlation"}
+  - {text: covariates, target: "causal-inference/potential-outcomes#covariates"}
+  - {text: power, before: with low, target: "frequentist-statistics/hypothesis-testing#power"}
+  - {text: identified, before: is, target: "causal-inference/identification#identified"}
+  - {text: real-valued, before: be a, target: "probability/random-variables#real-valued"}
+  - {text: function, before: a deterministic, target: "sets/functions#function"}
+  - {text: continuous, before: outcomes are, target: "real-analysis/continuity#continuous"}
+  - {text: bias, before: trades off, target: "frequentist-statistics/estimators#bias"}
+  - {text: variance, before: mean against, target: "probability/moments#variance"}
+  - {text: instrument, before: is an, target: "causal-inference/instrumental-variables#instrument"}
+  - {text: compliers, before: for the, target: "causal-inference/instrumental-variables#compliers"}
+  - {text: norm, before: a weighted, target: "topology/metric-spaces#norm"}
+causal-inference/mediation-and-time-varying-treatments:
+  - {text: binary, before: be a, target: "causal-inference/potential-outcomes#binary"}
+  - {text: treatment, before: a binary, target: "causal-inference/potential-outcomes#treatment"}
+  - {text: outcome, before: be an, target: "causal-inference/potential-outcomes#outcome"}
+  - {text: mediator, before: be a, target: "causal-inference/causal-graphs#mediator"}
+  - {text: Consistency, target: "causal-inference/potential-outcomes#consistency"}
+  - {text: unit, before: for every, target: "causal-inference/potential-outcomes#unit"}
+  - {text: control, before: take under, target: "causal-inference/potential-outcomes#control"}
+  - {text: treated, before: to its, target: "causal-inference/potential-outcomes#treated"}
+  - {text: covariates, before: be pre-treatment, target: "causal-inference/potential-outcomes#covariates"}
+  - {text: conjunction, before: is the, target: "sets/logic#conjunction"}
+  - {text: confounding, before: unmeasured treatment-outcome, target: "causal-inference/potential-outcomes#confounding"}
+  - {text: confounder, before: no mediator-outcome, target: "causal-inference/causal-graphs#confounder"}
+  - {text: positivity, before: consistency and, target: "causal-inference/identification#positivity"}
+  - {text: mean, before: that the, target: "probability/moments#mean"}
+  - {text: identified, before: outcome is, target: "causal-inference/identification#identified"}
+  - {text: collider, before: on a, target: "causal-inference/causal-graphs#collider"}
+  - {text: parametric, before: be given, target: "frequentist-statistics/samples#parametric"}
+  - {text: function, before: be a, target: "sets/functions#function"}
+  - {text: variance, before: reduces the, target: "probability/moments#variance"}
+  - {text: population, before: the weighted, target: "causal-inference/potential-outcomes#population"}
+  - {text: independent, before: point is, target: "probability/random-variables#independent"}
+causal-inference/heterogeneous-effects-and-sensitivity:
+  - {text: binary, before: be a, target: "causal-inference/potential-outcomes#binary"}
+  - {text: treatment, before: a binary, target: "causal-inference/potential-outcomes#treatment"}
+  - {text: covariates, before: be, target: "causal-inference/potential-outcomes#covariates"}
+  - {text: outcome, before: be an, target: "causal-inference/potential-outcomes#outcome"}
+  - {text: function, target: "sets/functions#function"}
+  - {text: consistency, before: "covariates. under", target: "causal-inference/potential-outcomes#consistency"}
+  - {text: ignorability, before: "under consistency,", target: "causal-inference/identification#ignorability"}
+  - {text: positivity, before: ignorability and, target: "causal-inference/identification#positivity"}
+  - {text: identified, before: it is, target: "causal-inference/identification#identified"}
+  - {text: confounding, before: distinct from, target: "causal-inference/potential-outcomes#confounding"}
+  - {text: subset, before: to any, target: "sets/sets#subset"}
+  - {text: treated, before: on the, target: "causal-inference/potential-outcomes#treated"}
+  - {text: control, before: treated and, target: "causal-inference/potential-outcomes#control"}
+  - {text: units, before: and control, target: "causal-inference/potential-outcomes#unit"}
+  - {text: estimates, before: the two, target: "frequentist-statistics/estimators#estimate"}
+  - {text: coefficient, before: regularises the, target: "linear-algebra/vector-spaces#coefficients"}
+  - {text: variance, before: have high, target: "probability/moments#variance"}
+  - {text: partition, before: a recursive, target: "sets/sets#partition"}
+  - {text: disjoint, before: splits are, target: "sets/sets#disjoint"}
+  - {text: unbiased, before: leaf estimates, target: "frequentist-statistics/estimators#unbiased"}
+  - {text: consistent, before: estimate is, target: "frequentist-statistics/estimators#consistent"}
+  - {text: scores, before: the aipw, target: "causal-inference/estimation-under-ignorability#score"}
+  - {text: set, before: the treatment, target: "sets/sets#set"}
+  - {text: mean, before: is the, target: "probability/moments#mean"}
+  - {text: confounder, before: the unmeasured, target: "causal-inference/causal-graphs#confounder"}
+  - {text: interval, before: a known, target: "real-analysis/real-numbers#interval"}
+  - {text: estimator, before: the weighted, target: "frequentist-statistics/estimators#estimator"}
+  - {text: maximum, before: be the, target: "real-analysis/real-numbers#maximum"}
+  - {text: minimum, before: is the, target: "real-analysis/real-numbers#minimum"}
+causal-inference/causal-discovery:
+  - {text: Markov, before: distribution is, target: "causal-inference/causal-graphs#markov"}
+  - {text: set, before: is the, target: "sets/sets#set"}
+  - {text: paths, before: along different, target: "causal-inference/causal-graphs#path"}
+  - {text: confounders, before: no latent, target: "causal-inference/causal-graphs#confounder"}
+  - {text: identified, before: is, target: "causal-inference/identification#identified"}
+  - {text: vertices, before: of adjacent, target: "causal-inference/causal-graphs#vertices"}
+  - {text: subset, before: for each, target: "sets/sets#subset"}
+  - {text: consistent, before: and a, target: "frequentist-statistics/estimators#consistent"}
+  - {text: function, before: is a, target: "sets/functions#function"}
+  - {text: parents, before: and its, target: "causal-inference/causal-graphs#parent"}
+  - {text: parametric, before: when the, target: "frequentist-statistics/samples#parametric"}
+  - {text: independent, before: exogenous variables, target: "probability/random-variables#independent"}
+  - {text: ancestor, before: is an, target: "causal-inference/causal-graphs#ancestor"}
+  - {text: confounding, before: despite latent, target: "causal-inference/potential-outcomes#confounding"}
+  - {text: interventions, before: dag and, target: "causal-inference/causal-graphs#intervention"}

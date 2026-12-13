@@ -57,9 +57,18 @@ Notes are searched by topic, note and defined term. A note marks each term it de
 
 ## Term links
 
-The first use in a note of a term that an earlier note defines, in reading order, links to its definition, e.g. *Bayesian model* in Computational Inference links to `/notes/bayesian-statistics/bayesian-inference#bayesian-model`. `_plugins/term-links.rb` adds the links when the site is built, so the notes' markdown needs nothing extra. It matches a bold term's text, ignoring case and allowing a plural in *s* or *es*, outside formulae, headings, bold text and other links, and prefers the longest term, so *posterior distribution* wins over *distribution*. A linked term keeps the text colour with a faint dotted underline, and takes the link colour when hovered.
+The first use in a note of a term that an earlier note defines, in reading order, links to its definition, e.g. *Bayesian model* in Computational Inference links to `/notes/bayesian-statistics/bayesian-inference#bayesian-model`. `_plugins/term-links.rb` adds the links when the site is built. A linked term keeps the text colour with a faint dotted underline, and takes the link colour when hovered.
 
-A term is not linked in a note that defines it itself, nor when earlier notes define it more than once, as *bounded* is. A bold term with a formula in it or just before it, such as ε-*close*, is never linked. Terms that are also everyday words, or that later notes use in another sense, such as *sum*, *mean* and *square*, are listed in `UNLINKED` in the plugin; add a term there to stop it being linked.
+Terms of two or more words are found automatically, so the notes' markdown needs nothing extra. The plugin matches a bold term's text, ignoring case and allowing a plural in *s* or *es*, outside formulae, headings, bold text and other links, and prefers the longest term, so *standard normal distribution* wins over *normal distribution*. It skips a term in a note that defines it itself, and one that earlier notes define more than once, as *positive definite* is. A bold term with a formula in it or just before it, such as ε-*close*, is never linked.
+
+A single word such as *set*, *sum* or *mean* is often everyday English or another sense, so it is linked only where `_data/term-links.yml` says, at a use that means the defined term: in a labelled sample, 71% of single-word first uses were the defined sense, against 99% for terms of several words. Each note lists its links as
+
+```yaml
+bayesian-statistics/computational-inference:
+  - {text: function, before: be a, target: "sets/functions#function"}
+```
+
+where `text` is the word as written, `before` the words just before it since the last formula or link, `target` the definition as note and id, and an optional `use` picks the second or later of several uses with the same words before them. The build fails if a listed use or target is not found, so after editing a note's text near a listed word, or renaming a bold term, update its entry. The list was made by judging each use of each single word against its definition; a new note's single words are not linked until they are added.
 
 ## Analytics
 

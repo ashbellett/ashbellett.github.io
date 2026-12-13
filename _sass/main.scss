@@ -1234,6 +1234,10 @@ mark {
   list-style: none;
 }
 
+.project-list + .project-list {
+  margin-top: $spacing-unit;
+}
+
 .project-card {
   position: relative;
   overflow: hidden;
@@ -1296,6 +1300,15 @@ mark {
   height: 0.75em;
   margin-left: 0.2em;
   vertical-align: baseline;
+}
+
+.project-tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0 8px;
+  border: 1px solid $border-color-02;
+  border-radius: 6px;
+  @include relative-font-size(0.8);
 }
 
 .project-description {

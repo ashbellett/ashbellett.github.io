@@ -6,11 +6,17 @@ permalink: /projects
 ---
 
 {%- comment -%}
-A card per project in _data/projects.yml. The title's link covers the whole
-card, so the screenshot is clickable too, and it opens in a new tab.
+A card per project in _data/projects.yml, grouped by tag in the order below.
+Each group is its own grid, so a new group starts a new row. The title's link
+covers the whole card, so the screenshot is clickable too, and it opens in a
+new tab. A project whose tag isn't listed here is not shown.
 {%- endcomment %}
+{%- assign tag_order = "Game,Analysis" | split: "," %}
+{%- for tag in tag_order %}
+{%- assign projects = site.data.projects | where: "tag", tag %}
+{%- if projects.size > 0 %}
 <ul class="project-list">
-  {%- for project in site.data.projects %}
+  {%- for project in projects %}
   <li class="project-card">
     <img src="{{ project.image | relative_url }}" alt="" width="640" height="360">
     <div class="project-body">
@@ -21,8 +27,11 @@ card, so the screenshot is clickable too, and it opens in a new tab.
           {%- include icons/external.svg -%}
         </a>
       </h2>
+      <span class="project-tag">{{ project.tag | escape }}</span>
       <p class="project-description">{{ project.description | escape }}</p>
     </div>
   </li>
   {%- endfor %}
 </ul>
+{%- endif %}
+{%- endfor %}

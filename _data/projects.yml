@@ -1,6 +1,9 @@
-# Projects on /projects, in display order. Each opens in a new tab. The image
-# is a screenshot in assets/img/projects, 640 by 360 pixels (16:9).
+# Projects on /projects, grouped by tag: Game first, then Analysis (the order is
+# in _pages/projects.html), and in this order within each group. Each opens in
+# a new tab. The image is a screenshot in assets/img/projects, 640 by 360
+# pixels (16:9). The tag is the label under the title: Game or Analysis.
 - title: Wand and Wit
   url: /projects/wand-and-wit
+  tag: Game
   description: "A spellcasting, multiplayer duelling game built in Rust"
   image: /assets/img/projects/wand-and-wit.jpg

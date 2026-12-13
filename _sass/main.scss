@@ -1298,6 +1298,15 @@ mark {
   vertical-align: baseline;
 }
 
+.project-tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0 8px;
+  border: 1px solid $border-color-02;
+  border-radius: 6px;
+  @include relative-font-size(0.8);
+}
+
 .project-description {
   margin: 4px 0 0;
 }

@@ -6,12 +6,11 @@ permalink: /projects
 ---
 
 {%- comment -%}
-A card per project in _data/projects.yml, in its order, side by side and
-centred, wrapping to a new row only when the next card does not fit. The tag
-under each title says what kind of project it is. The title's link covers the
-whole card, so the screenshot is clickable too, and it opens in a new tab. A
-project with no image yet shows as text only, and one with an image_dark shows
-it instead of its image in dark mode.
+A card per project in _data/projects.yml, in its order, two to a row and one
+on phones. The tag under each title says what kind of project it is. The
+title's link covers the whole card, so the screenshot is clickable too, and it
+opens in a new tab. A project with no image yet shows as text only, and one
+with an image_dark shows it instead of its image in dark mode.
 {%- endcomment %}
 <ul class="project-list">
   {%- for project in site.data.projects %}

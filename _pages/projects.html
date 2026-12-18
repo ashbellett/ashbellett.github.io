@@ -9,16 +9,19 @@ permalink: /projects
 A card per project in _data/projects.yml, grouped by tag in the order below.
 Each group is its own grid, so a new group starts a new row. The title's link
 covers the whole card, so the screenshot is clickable too, and it opens in a
-new tab. A project whose tag isn't listed here is not shown.
+new tab. A project with no image yet shows as text only. A project whose tag
+isn't listed here is not shown.
 {%- endcomment %}
-{%- assign tag_order = "Game,Analysis" | split: "," %}
+{%- assign tag_order = "Game,Analysis,System" | split: "," %}
 {%- for tag in tag_order %}
 {%- assign projects = site.data.projects | where: "tag", tag %}
 {%- if projects.size > 0 %}
 <ul class="project-list">
   {%- for project in projects %}
   <li class="project-card">
+    {%- if project.image %}
     <img src="{{ project.image | relative_url }}" alt="" width="640" height="360">
+    {%- endif %}
     <div class="project-body">
       <h2 class="project-title">
         <a href="{{ project.url | relative_url }}" target="_blank" rel="noopener">

@@ -1225,9 +1225,10 @@ mark {
   color: $brand-color;
 }
 
-// The cards on /projects, centred, as many to a row as fit: two in the
-// content width, one on phones, where a card narrows to the screen. A row
-// that is not full, such as a group of one, is centred too.
+// The cards on /projects, side by side and centred, starting a new row only
+// when the next card does not fit: three to a row in the content width, two
+// on narrower screens, and on phones one, as wide as the screen. A row that is
+// not full is centred too.
 .project-list {
   display: flex;
   flex-wrap: wrap;
@@ -1237,17 +1238,17 @@ mark {
   list-style: none;
 }
 
-.project-list + .project-list {
-  margin-top: $spacing-unit;
-}
-
 .project-card {
-  flex: 0 1 340px;
+  flex: 0 1 220px;
   min-width: 0;
   position: relative;
   overflow: hidden;
   border: 1px solid $border-color-01;
   border-radius: 8px;
+
+  @include media-query($on-palm) {
+    flex-basis: 100%;
+  }
 
   > img {
     display: block;

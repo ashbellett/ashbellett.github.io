@@ -1225,10 +1225,13 @@ mark {
   color: $brand-color;
 }
 
-// The cards on /projects, as many to a row as fit, one on phones
+// The cards on /projects, centred, as many to a row as fit: two in the
+// content width, one on phones, where a card narrows to the screen. A row
+// that is not full, such as a group of one, is centred too.
 .project-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: $spacing-unit;
   margin: 0;
   list-style: none;
@@ -1239,6 +1242,8 @@ mark {
 }
 
 .project-card {
+  flex: 0 1 340px;
+  min-width: 0;
   position: relative;
   overflow: hidden;
   border: 1px solid $border-color-01;
@@ -1253,6 +1258,16 @@ mark {
 
   &:hover {
     border-color: $border-color-03;
+  }
+
+  // A card with an image_dark shows one image or the other with the scheme
+  > .dark-image {
+    display: none;
+  }
+
+  @include dark-mode {
+    > .light-image { display: none; }
+    > .dark-image { display: block; }
   }
 }
 

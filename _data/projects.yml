@@ -1,8 +1,9 @@
 # Projects on /projects, grouped by tag: Game first, then Analysis, then System
 # (the order is in _pages/projects.html), and in this order within each group.
 # Each opens in a new tab. The image is a screenshot in assets/img/projects, 640
-# by 360 pixels (16:9), and can be left out until there is one. The tag is the
-# label under the title: Game, Analysis or System.
+# by 360 pixels (16:9), and can be left out until there is one. image_dark, if
+# given, is shown instead in dark mode. The tag is the label under the title:
+# Game, Analysis or System.
 - title: Wand and Wit
   url: /projects/wand-and-wit
   tag: Game
@@ -12,6 +13,8 @@
   url: /projects/contextual-bandits
   tag: Analysis
   description: "Thompson sampling with Gaussian processes, for rewards that change without warning"
+  image: /assets/img/projects/contextual-bandits.jpg
+  image_dark: /assets/img/projects/contextual-bandits-dark.jpg
 - title: Product Analytics Agent
   url: /projects/product-analytics-agent
   tag: System

@@ -7,9 +7,10 @@ permalink: /projects
 
 {%- comment -%}
 A card per project in _data/projects.yml, grouped by tag in the order below.
-Each group is its own grid, so a new group starts a new row. The title's link
-covers the whole card, so the screenshot is clickable too, and it opens in a
-new tab. A project with no image yet shows as text only. A project whose tag
+Each group is its own centred list of cards, wrapping as the screen narrows,
+so a new group starts a new row. The title's link covers the whole card, so
+the screenshot is clickable too, and it opens in a new tab. A project with no image yet shows as text only, and one with an
+image_dark shows it instead of its image in dark mode. A project whose tag
 isn't listed here is not shown.
 {%- endcomment %}
 {%- assign tag_order = "Game,Analysis,System" | split: "," %}
@@ -19,7 +20,10 @@ isn't listed here is not shown.
 <ul class="project-list">
   {%- for project in projects %}
   <li class="project-card">
-    {%- if project.image %}
+    {%- if project.image and project.image_dark %}
+    <img class="light-image" src="{{ project.image | relative_url }}" alt="" width="640" height="360">
+    <img class="dark-image" src="{{ project.image_dark | relative_url }}" alt="" width="640" height="360">
+    {%- elsif project.image %}
     <img src="{{ project.image | relative_url }}" alt="" width="640" height="360">
     {%- endif %}
     <div class="project-body">

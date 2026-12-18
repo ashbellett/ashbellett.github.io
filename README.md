@@ -27,6 +27,8 @@ bundle exec jekyll serve
 
 Formulae are written in TeX between `$$` delimiters and converted to HTML when the site is built, using [KaTeX](https://katex.org/). No JavaScript is served. KaTeX is an npm package pinned to an exact version in `package.json`, and Dependabot opens a pull request for each new release. `_plugins/katex.rb` renders every formula in one Node process, and publishes the installed release's stylesheet as `assets/css/katex.css` and its woff2 fonts in `assets/css/fonts`, so they always match the rendered HTML.
 
+Notes load the KaTeX stylesheet. Any other page with formulae needs `math: true` in its front matter, or each formula shows twice.
+
 A formula KaTeX cannot parse is rendered as-is in red with the error in its `title` attribute. CI fails the build if any page contains one; locally, search `_site` for `katex-error`.
 
 ## Fonts
@@ -43,9 +45,11 @@ On phones the header links move into a menu card that drops in at the top of the
 
 ## Projects
 
-`/projects` shows a card for each project in `_data/projects.yml`: its title, a tag (`Game`, `Analysis` or `System`, plain text rather than a link), description and a screenshot. Screenshots are 640 by 360 pixel JPEGs in `assets/img/projects`. A project without one yet, like Product Analytics Agent, has a text-only card. The cards are grouped by tag, Game first, then Analysis, then System, each group starting a new row with no heading; the order is set in `_pages/projects.html`, and a project with any other tag is not shown. The whole card is the link, and it opens the project in a new tab.
+`/projects` shows a card for each project in `_data/projects.yml`: its title, a tag (`Game`, `Analysis` or `System`, plain text rather than a link), description and a screenshot. Screenshots are 640 by 360 pixel JPEGs in `assets/img/projects`. A project without one yet, like Product Analytics Agent and Contextual Bandits, has a text-only card. The cards are grouped by tag, Game first, then Analysis, then System, each group starting a new row with no heading; the order is set in `_pages/projects.html`, and a project with any other tag is not shown. The whole card is the link, and it opens the project in a new tab.
 
 Wand and Wit's card links to its page on this site, `/projects/wand-and-wit` (`_pages/wand-and-wit.html`), until wandandwit.com is up; then point its `url` there. Its screenshots are JPEGs in `assets/img/projects/wand-and-wit`, rendered headless by the game's native client on the biome maps with the ultra preset, at 1920 by 1080. Whole frames are scaled to 1280 by 720; the spell shots are the middle 1280 by 720 of the frame, and each cast animation is an eight-frame strip in two rows of four.
+
+Contextual Bandits' page, `/projects/contextual-bandits` (`_pages/contextual-bandits.md`), is the report from the [contextual-bandits](https://github.com/ashbellett/contextual-bandits) repository written like a note. Its figures are the report's Matplotlib SVGs, drawn inline from `_includes/contextual-bandits` in `<figure class="chart">` so their text takes the page's font and their neutral colours are the site's CSS variables, following the light/dark setting. Each figure's `<metadata>`, `<style>` and `font-family` are removed, and an embedded PNG, which the Content Security Policy blocks as a `data:` URL, is a file in `assets/img/projects/contextual-bandits`.
 
 A page's screenshots sit in `<div class="shot-gallery">` grids of `<figure>`s, and any of them opens full size over the darkened page when clicked. The page layout adds the viewer, a modal `<dialog>` in `_includes/lightbox.html`, to a page with a gallery, and `assets/js/lightbox.js` makes each screenshot a button that opens it there with its caption. A click anywhere or Escape closes it. Without JavaScript the screenshots are plain images.
 

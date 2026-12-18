@@ -12,10 +12,10 @@
 - title: Contextual Bandits
   url: /projects/contextual-bandits
   tag: Analysis
-  description: "Thompson sampling with Gaussian processes, for rewards that change without warning"
+  description: "Contextual bandits with Gaussian processes for time-varying reward signals"
   image: /assets/img/projects/contextual-bandits.jpg
   image_dark: /assets/img/projects/contextual-bandits-dark.jpg
 - title: Product Analytics Agent
   url: /projects/product-analytics-agent
   tag: System
-  description: "An agent for product analytics"
+  description: "An agent system for product analytics using an NVIDIA model and infrastructure stack"

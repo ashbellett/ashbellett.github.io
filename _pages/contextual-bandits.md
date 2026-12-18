@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Contextual Bandits
-description: "Thompson sampling with Gaussian processes for a contextual bandit whose rewards change without warning."
+description: "Contextual bandits with Gaussian processes for time-varying reward signals."
 permalink: /projects/contextual-bandits
 math: true
 ---

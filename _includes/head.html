@@ -61,7 +61,8 @@
   <script src="{{ '/assets/js/lightbox.js' | relative_url }}?v={{ build }}" defer></script>
   {%- comment -%} The index is tagged like the assets, so it always matches the notes' ids {%- endcomment %}
   <script src="{{ '/assets/js/search.js' | relative_url }}?v={{ build }}" data-index="{{ '/notes/search.json' | relative_url }}?v={{ build }}" defer></script>
-  {%- if page.layout == 'post' %}
+  {%- comment -%} Notes, and any other page with math: true in its front matter {%- endcomment %}
+  {%- if page.layout == 'post' or page.math %}
   <link rel="stylesheet" href="{{ '/assets/css/katex.css' | relative_url }}?v={{ build }}">
   {%- endif %}
   {%- if jekyll.environment == 'production' and site.analytics %}

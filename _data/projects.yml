@@ -8,6 +8,10 @@
   tag: Game
   description: "A spellcasting, multiplayer duelling game built in Rust"
   image: /assets/img/projects/wand-and-wit.jpg
+- title: Contextual Bandits
+  url: /projects/contextual-bandits
+  tag: Analysis
+  description: "Thompson sampling with Gaussian processes, for rewards that change without warning"
 - title: Product Analytics Agent
   url: /projects/product-analytics-agent
   tag: System

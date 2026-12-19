@@ -61,6 +61,8 @@ A page's screenshots sit in `<div class="shot-gallery">` grids of `<figure>`s, a
 
 A project page sets a few sentences apart as a callout, written `{% callout key %}` ... `{% endcallout %}`, where the kind is `key`, `result`, `method` or `limitation`. `_plugins/callout.rb` writes the `<aside>` with the kind's label and its icon from `_includes/icons`, so every page names a kind the same way, and an unknown kind fails the build. The rule down the left and the tint take the kind's colour from the series colours, blue for a key idea, aqua for a result and orange for a limitation, while the label and the text keep the text colour. A method note is outlined, untinted and in smaller text.
 
+A project's page has `project: true` in its front matter, and the page layout does two things for it. It lists the page's sections before the first one, each a link, when there are three or more; `_plugins/contents.rb` builds the list from the page's `<h2>` headings and gives an id to any heading without one, as on a page written in HTML. It also ends the page with a link back to `/projects`. The same front matter sets the page's `image` to the project's card image and its `twitter.card` to `summary_large_image`, so a link to the page shared elsewhere previews with the project's picture. Every other page previews with the profile photo on the small card, as `_config.yml` sets.
+
 ## Conventions
 
 Project pages are written to [docs/writing.md](docs/writing.md), and their callouts, diagrams and charts are drawn to [docs/figures.md](docs/figures.md). The `docs` folder is excluded from the built site.
@@ -93,6 +95,8 @@ where `text` is the word as written, `before` the words just before it since the
 ## Analytics
 
 Production builds load two analytics services; local builds load neither. [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) counts page views, its site token being `analytics` in `_config.yml`. [PostHog](https://posthog.com/) records page views, clicks, time on page and Core Web Vitals, configured under `posthog` in `_config.yml`. PostHog's library comes from its CDN, always at the latest release, and `assets/js/analytics.js` starts it, because the Content Security Policy blocks PostHog's usual inline snippet. It runs in cookieless mode, so it stores nothing in the browser and needs no consent banner. PostHog's servers tell visitors apart with a daily hash, which requires *Cookieless server hash mode* in the project's settings; without it, PostHog drops every event. Session replay does not work without cookies. The Content Security Policy reads PostHog's hosts from `_config.yml`, so moving to another region needs no other change.
+
+`/privacy` (`_pages/privacy.md`), linked from the footer, tells visitors what the two services collect and what the site stores in the browser. Update it when a service, its settings in `assets/js/analytics.js` or anything a script stores changes.
 
 ## Topics
 

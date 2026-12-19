@@ -3,6 +3,14 @@ layout: page
 title: Product Analytics Agent
 description: "An agent that answers product questions from event data and documents, on NVIDIA NIM, NeMo Retriever and RAPIDS cuDF."
 permalink: /projects/product-analytics-agent
+project: true
+image:
+  path: /assets/img/projects/product-analytics-agent.jpg
+  width: 640
+  height: 360
+  alt: "A reference architecture for deploying the Product Analytics Agent"
+twitter:
+  card: summary_large_image
 ---
 
 {%- comment -%}

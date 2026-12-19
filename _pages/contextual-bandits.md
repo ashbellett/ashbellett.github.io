@@ -3,6 +3,14 @@ layout: page
 title: Contextual Bandits
 description: "Contextual bandits with Gaussian processes for time-varying reward signals."
 permalink: /projects/contextual-bandits
+project: true
+image:
+  path: /assets/img/projects/contextual-bandits.jpg
+  width: 640
+  height: 360
+  alt: "The posterior reward curve of two arms against their true curves"
+twitter:
+  card: summary_large_image
 math: true
 ---
 

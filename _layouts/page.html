@@ -2,10 +2,27 @@
 layout: default
 ---
 
+{%- comment -%}
+A project page (project: true in its front matter) is long, so it gets a list
+of its sections before the first one, from _plugins/contents.rb, and a link
+back to the projects at its end, where the header's link is out of sight.
+{%- endcomment %}
 <article class="post">
   <div class="post-content">
+    {%- if page.project %}
+    {{ content | with_contents }}
+    {%- else %}
     {{ content }}
+    {%- endif %}
   </div>
+  {%- if page.project %}
+  <nav class="note-nav" aria-label="Projects">
+    <a class="note-nav-prev" href="{{ '/projects' | relative_url }}">
+      <span class="note-nav-label">← Back to</span>
+      <span class="note-nav-title">Projects</span>
+    </a>
+  </nav>
+  {%- endif %}
 </article>
 {%- if content contains 'shot-gallery' %}
 {% include lightbox.html %}

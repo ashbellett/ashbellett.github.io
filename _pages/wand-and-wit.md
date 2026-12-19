@@ -3,6 +3,14 @@ layout: page
 title: Wand and Wit
 description: "A spellcasting, multiplayer duelling game built in Rust."
 permalink: /projects/wand-and-wit
+project: true
+image:
+  path: /assets/img/projects/wand-and-wit.jpg
+  width: 640
+  height: 360
+  alt: "A magic duel on a forest path in Wand and Wit"
+twitter:
+  card: summary_large_image
 ---
 
 {%- comment -%}

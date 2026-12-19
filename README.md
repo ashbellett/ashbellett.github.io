@@ -55,6 +55,10 @@ Product Analytics Agent has two pages: a short post, `/projects/product-analytic
 
 A page's screenshots sit in `<div class="shot-gallery">` grids of `<figure>`s, and any of them opens full size over the darkened page when clicked. The page layout adds the viewer, a modal `<dialog>` in `_includes/lightbox.html`, to a page with a gallery, and `assets/js/lightbox.js` makes each screenshot a button that opens it there with its caption. A click anywhere or Escape closes it. Without JavaScript the screenshots are plain images.
 
+## Conventions
+
+Project pages are written to [docs/writing.md](docs/writing.md), and their callouts, diagrams and charts are drawn to [docs/figures.md](docs/figures.md). The `docs` folder is excluded from the built site.
+
 ## Search
 
 Notes are searched by topic, note and defined term. A note marks each term it defines in bold, and `_plugins/search.rb` gives every bold term an id from its text, e.g. `/notes/probability/moments#variance`, so a result opens at the definition, which is highlighted. A term defined twice in one note, as `expectation` is in Moments, keeps its first id and the repeat takes the next number, `expectation-2`. Renaming a bold term changes its id, which breaks links to the old one. The plugin publishes the topics, notes and terms as `/notes/search.json`, about 20 KB compressed.

@@ -4,7 +4,8 @@ lang: en-AU
 author:
   name: Ash Bellett
 include: [_pages]
-exclude: [README.md, LICENSE, package.json, package-lock.json]
+# Spreadsheets are working files, such as a labelled sample, never pages
+exclude: [README.md, LICENSE, package.json, package-lock.json, "*.xlsx"]
 collections_dir: _posts
 baseurl: ""
 url: "https://ashbellett.com"

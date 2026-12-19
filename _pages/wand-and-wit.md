@@ -12,26 +12,17 @@ on the ultra preset at 1920 by 1080. Whole frames are scaled to 1280 by 720;
 the spell shots are the middle 1280 by 720 of the frame, so the spell reads
 larger. Each cast animation is eight frames of a strip in two rows of four.
 Each JPEG is at most 200 kB: a busy frame is encoded with cjpeg at the
-highest quality that fits.
+highest quality that fits. The galleries are HTML blocks, which kramdown
+leaves as they are, so a caption's apostrophe or quotation mark is written
+as an entity. The timing figure's numbers are fire bolt's in the game's
+docs/design/SPEC.md.
 {%- endcomment %}
-<h1>Wand and Wit</h1>
 
-<p>
-  Wand and Wit is a spell duelling game I'm building: a third-person magic
-  duel for 2 to 10 players in a bright, ink-outlined fantasy world. You pick a
-  character and five spells, lock on to an opponent and trade spells with
-  them, one duel at a time. Every spell has a wind-up you can see and a flight
-  you can follow, so the duel is a game of reading your opponent and answering
-  with a block or a dodge. The last player or team standing wins.
-</p>
+# Wand and Wit
 
-<p>
-  It's written from scratch in Rust on a game engine of my own. It plays in
-  the browser at <a href="https://wandandwit.com">wandandwit.com</a>, in Chrome
-  on a computer, and a native build for Windows, macOS, Linux and SteamOS is
-  on its way to Steam, playing on the same servers as the browser. It's still
-  in development.
-</p>
+Wand and Wit is a spell duelling game I'm building for 2 to 10 players, played in third person in a bright fantasy world drawn with ink outlines. You pick a character and five spells, lock on to an opponent and trade spells with them, one duel at a time. Every spell has a wind-up you can see and a flight you can follow, so a duel is won by reading your opponent and answering with a block or a dodge. The last player or team standing wins.
+
+It's written from scratch in Rust on a game engine of my own. It plays in the browser at [wandandwit.com](https://wandandwit.com), in Chrome on a computer. A native build for Windows, macOS, Linux and SteamOS is on its way to Steam and plays on the same servers as the browser. The game is still in development.
 
 <div class="shot-gallery">
   <figure>
@@ -44,44 +35,89 @@ highest quality that fits.
   </figure>
 </div>
 
-<h2>Playing a match</h2>
+## The duel
 
-<h3>Rooms</h3>
+### One duel at a time
 
-<p>
-  Rooms are private. Host one, send the code or the invite link to your
-  friends, and everyone works through three steps on the room's stage: a
-  character and a wand, then their spells, then the room. The host picks the
-  world from picture cards, a forest, the plains or the mountains, and the
-  hour and the weather it starts in, and the map grows with the number of
-  players. The host can start whenever they like, and is asked first if
-  someone is still choosing. The menus are dark glass edged in gold.
-</p>
+Look at an enemy who isn't already fighting and the lock-on starts a duel between the two of you. Until one of you falls or walks away, your spells reach only each other and nobody else can join in. Outlines and arrows show who's free to fight and where your opponent is.
 
-<h3>Modes and bots</h3>
+Both of you are rooted for the duel's opening. The camera cranes up and circles in on your opponent, then cuts with a flash to an impact frame of them, frozen over a backdrop drawn for their wand, as their name slams in. A woodcut print and an inferno sunburst are two of the backdrops. The camera cuts back and eases home behind you a moment before "Duel!" flashes up and casting opens.
 
-<p>
-  A match is a free-for-all or two teams, Frost and Flame. It's played in
-  rounds with one life each, or against the clock, where the fallen come back
-  and the most kills wins. A round runs for two minutes, then a wall of
-  shimmering air closes in on the high ground at the middle of the map and
-  hurts anyone caught outside it. A free-for-all plays a set number of rounds
-  and the most round wins takes it; a team match is first to a number of
-  rounds. Empty places can be filled with bots, each at one of three
-  difficulties: easy bots are forgiving to someone in their first
-  matches, and hard ones follow up their hits, use cover and play for their
-  team. Bots play by exactly the same rules as everyone else.
-</p>
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/duel-in.jpg' | relative_url }}" alt="The duel's impact frame: the wizard frozen in a calm pose over a purple backdrop drawn for his wand, speed lines rushing in" width="1280" height="720" loading="lazy">
+    <figcaption>The opening: an impact frame of your opponent</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/duel-go.jpg' | relative_url }}" alt="Back behind the wizard on a forest path as the word Duel! appears over the witch" width="1280" height="720" loading="lazy">
+    <figcaption>&ldquo;Duel!&rdquo;</figcaption>
+  </figure>
+</div>
 
-<h3>A match</h3>
+### Read and answer
 
-<p>
-  Everyone spawns apart and goes looking for a fight. The fallen watch their
-  own fall, then spectate the duels still going. At the end, everyone sees
-  each player's kills and damage and can save clips of their kills, their
-  deaths, their highlights or the whole match before heading back to the room
-  for a rematch.
-</p>
+Every spell gives itself away. It shows a pose and a glow as it winds up, then a flight or a gathering over its target. Dodge while it's on its way and it lands where you stood. Raise your guard as it lands and it breaks on a disc of clear light. Do neither and it hits. The figure shows when each answer works against a fire bolt.
+
+<figure class="chart">
+{% include wand-and-wit/duel-timing.svg %}
+<figcaption>A fire bolt from the cast to the hit, with the two answers to it.</figcaption>
+</figure>
+
+Blocking and dodging draw on one shared stamina, and a spell that empties it shatters the guard and staggers you. Someone who has just been knocked down, lifted or frozen can't be put under more straight away, so control doesn't chain. Only a black hole and a signature's freeze get through.
+
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/tell.jpg' | relative_url }}" alt="Seen by the wizard, the witch glows gold in the stream as she winds up a spell at him" width="1280" height="720" loading="lazy">
+    <figcaption>The tell: she&rsquo;s winding up at you</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/block.jpg' | relative_url }}" alt="Ice shards burst against a disc of clear light held up by the wizard" width="1280" height="720" loading="lazy">
+    <figcaption>Block</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/dodge.jpg' | relative_url }}" alt="The wizard darts aside in a blur of speed lines" width="1280" height="720" loading="lazy">
+    <figcaption>Dodge</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/hit.jpg' | relative_url }}" alt="The screen washes red as the spell lands on the wizard" width="1280" height="720" loading="lazy">
+    <figcaption>Or take the hit</figcaption>
+  </figure>
+</div>
+
+### Rhythm
+
+Cast again the moment you're able and the next spell comes sooner. Your wand runs hotter with every cast in the chain: sparks fly from the tip, its light burns whiter and a coal glows on it between casts, so your opponent can see the pressure building. Each wand keeps the colour of its last spell for a beat, so one spell runs into the next.
+
+### Flying
+
+Double tap jump to take off and fly anywhere over the map. Boost and the camera rushes back as the world streams past in speed lines and wind. Nobody can cast or block in flight, and any spell that catches a flyer drops them helpless to the ground.
+
+<div class="shot-gallery">
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/take-off.jpg' | relative_url }}" alt="A blurred rush of trees and sunlight as the wizard boosts low over the forest" width="1280" height="720" loading="lazy">
+    <figcaption>A boost through the trees</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/projects/wand-and-wit/air-mountains.jpg' | relative_url }}" alt="The wizard flies over pine woods toward a sunlit mountain wall" width="1280" height="720" loading="lazy">
+    <figcaption>Over the mountains</figcaption>
+  </figure>
+</div>
+
+## Playing a match
+
+### Rooms
+
+Rooms are private. Host one, send the code or the invite link to your friends, and everyone works through three steps on the room's stage: a character and a wand, then their spells, then the room. The host picks the world from picture cards (a forest, the plains or the mountains) and the hour and the weather it starts in. The map grows with the number of players. The host can start whenever they like, and is asked first if someone is still choosing. The menus are dark glass edged in gold.
+
+### Modes and bots
+
+A match is a free-for-all or two teams, Frost and Flame. It's played in rounds with one life each, or against the clock, where the fallen come back and the most kills wins. A round runs for two minutes, then a wall of shimmering air closes in on the high ground at the middle of the map and hurts anyone caught outside it. A free-for-all plays a set number of rounds and the most round wins takes it. A team match goes to the first team to win a set number of rounds.
+
+Empty places can be filled with bots, each at one of three difficulties. Easy bots are forgiving to someone in their first matches, and hard ones follow up their hits, use cover and play for their team. Bots play by the same rules as everyone else.
+
+### A match
+
+Everyone spawns apart and goes looking for a fight. The fallen watch their own fall, then spectate the duels still going. At the end everyone sees each player's kills and damage and can save clips of their kills, their deaths, their highlights or the whole match before heading back to the room for a rematch.
 
 <div class="shot-gallery">
   <figure>
@@ -102,129 +138,26 @@ highest quality that fits.
   </figure>
 </div>
 
-<h2>The duel</h2>
+## Spells
 
-<h3>One duel at a time</h3>
+There are 31 spells in four classes. Before the match each player picks three primaries, a secondary and a signature, and keeps them for the match.
 
-<p>
-  Look at an enemy who isn't already fighting and the lock-on starts a duel
-  between the two of you. Both of you are rooted for its opening: the camera
-  cranes up and circles in on your opponent, then cuts with a flash to an
-  impact frame of them, frozen over a backdrop drawn for their wand, from a
-  woodcut print to an inferno sunburst, as their name slams in. It cuts back
-  and eases home behind you a moment before "Duel!" flashes up and casting
-  opens. Until one of you falls or walks away,
-  your spells reach only each other, and nobody else can join in. Outlines
-  and arrows show who's free to fight and where your opponent is.
-</p>
+Every spell is of one of eleven elements, fire, ice, lightning, the void, life and steel among them, and gives off its element from the wind-up to the aftermath. Where it lands it explodes in its element's own way: a billowing cloud of flame, steam, dust or mist, a flash that lights the world, chunks of rock or ice bouncing away and a shockwave rolling over the ground. A spell that comes to nothing dies its element's way too. Fire gutters out in smoke, ice turns to glittering dust and the arcane breaks like glass.
 
-<div class="shot-gallery">
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/duel-in.jpg' | relative_url }}" alt="The duel's impact frame: the wizard frozen in a calm pose over a purple backdrop drawn for his wand, speed lines rushing in" width="1280" height="720" loading="lazy">
-    <figcaption>The opening: an impact frame of your opponent</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/duel-go.jpg' | relative_url }}" alt="Back behind the wizard on a forest path as the word Duel! appears over the witch" width="1280" height="720" loading="lazy">
-    <figcaption>"Duel!"</figcaption>
-  </figure>
-</div>
+### Primaries
 
-<h3>Read and answer</h3>
-
-<p>
-  Every spell gives itself away: a pose and a glow as it winds up, then a
-  flight or a gathering over its target. Dodge while it's on its way and it
-  lands where you stood. Raise your guard as it lands and it breaks on a disc
-  of clear light. Do neither and it hits. Blocking and dodging draw on one
-  shared stamina, and a spell that empties it shatters the guard and staggers
-  you. Someone who has just been knocked down, lifted or frozen can't be put
-  under more straight away, so control doesn't chain; only a black hole and a
-  signature's freeze get through.
-</p>
-
-<div class="shot-gallery">
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/tell.jpg' | relative_url }}" alt="Seen by the wizard, the witch glows gold in the stream as she winds up a spell at him" width="1280" height="720" loading="lazy">
-    <figcaption>The tell: she's winding up at you</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/block.jpg' | relative_url }}" alt="Ice shards burst against a disc of clear light held up by the wizard" width="1280" height="720" loading="lazy">
-    <figcaption>Block</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/dodge.jpg' | relative_url }}" alt="The wizard darts aside in a blur of speed lines" width="1280" height="720" loading="lazy">
-    <figcaption>Dodge</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/hit.jpg' | relative_url }}" alt="The screen washes red as the spell lands on the wizard" width="1280" height="720" loading="lazy">
-    <figcaption>Or take the hit</figcaption>
-  </figure>
-</div>
-
-<h3>Rhythm</h3>
-
-<p>
-  Spells come in a rhythm. Cast again the moment you're able and the next
-  spell comes sooner, and your wand runs hotter with every cast in the chain:
-  sparks fly from the tip, its light burns whiter, and a coal glows on it
-  between casts, so your opponent can see the pressure building. Each wand
-  keeps the colour of its last spell for a beat, so one spell runs into the
-  next.
-</p>
-
-<h3>Flying</h3>
-
-<p>
-  Double tap jump to take off and fly anywhere over the map. Boost and the
-  camera rushes back as the world streams past in speed lines and wind. The
-  air is no refuge, though: nobody can cast or block in flight, and any spell
-  that catches a flyer drops them helpless to the ground.
-</p>
-
-<div class="shot-gallery">
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/take-off.jpg' | relative_url }}" alt="A blurred rush of trees and sunlight as the wizard boosts low over the forest" width="1280" height="720" loading="lazy">
-    <figcaption>A boost through the trees</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ '/assets/img/projects/wand-and-wit/air-mountains.jpg' | relative_url }}" alt="The wizard flies over pine woods toward a sunlit mountain wall" width="1280" height="720" loading="lazy">
-    <figcaption>Over the mountains</figcaption>
-  </figure>
-</div>
-
-<h2>Spells</h2>
-
-<p>
-  There are 31 spells in four classes. Before the match, each player picks
-  three primaries, a secondary and a signature, and keeps them for the match.
-</p>
-
-<p>
-  Every spell is of one of eleven elements, from fire, ice and lightning to
-  the void, life and steel, and gives off its element from the wind-up to the
-  aftermath. Where it lands it explodes in its element's own way: a billowing
-  cloud of flame, steam, dust or mist, a flash that lights the world, chunks
-  of rock or ice bouncing away and a shockwave rolling over the ground. A
-  spell that comes to nothing dies its element's way too: fire gutters out in
-  smoke, ice turns to glittering dust and the arcane breaks like glass.
-</p>
-
-<h3>Primaries</h3>
-
-<ul>
-  <li><strong>Fire bolt:</strong> a quick bolt of flame trailing black smoke.</li>
-  <li><strong>Ice shard:</strong> a crack of frost races along the ground, and shards of clear ice erupt round the target.</li>
-  <li><strong>Lightning strike:</strong> a charge gathers over the target's head, then the bolt comes down.</li>
-  <li><strong>Boulder throw:</strong> rocks tear out of the ground round the caster and slam into the target.</li>
-  <li><strong>Light beam:</strong> a ball of light grows at the wand, a disc of light pulses under the target, then a shaft of light breaks through the clouds onto them.</li>
-  <li><strong>Shoot arrow:</strong> an arrow of light from a bow of light hurls the target backwards.</li>
-  <li><strong>Tornado:</strong> a dark funnel comes down from a storm cloud, throwing debris, whirls the target up and drops them.</li>
-  <li><strong>Drain life:</strong> black tendrils grip the target and drink their life back to the caster.</li>
-  <li><strong>Barrage:</strong> long jade crystals gather over the caster's shoulders and stream at the target.</li>
-  <li><strong>Black hole:</strong> a void grows from a dot in curling fog, lifting nearby enemies into it, and the sky goes black for everyone it holds.</li>
-  <li><strong>Raise dead:</strong> a skeleton claws out of the ground, hunts down an enemy and bursts into bones.</li>
-  <li><strong>Brandish weapon:</strong> a greatsword for a three-swing combo, with a leap to close the gap.</li>
-</ul>
+- **Fire bolt:** a quick bolt of flame that trails black smoke.
+- **Ice shard:** a crack of frost races along the ground, and shards of clear ice erupt round the target.
+- **Lightning strike:** a charge gathers over the target's head, then the bolt comes down.
+- **Boulder throw:** rocks tear out of the ground round the caster and slam into the target.
+- **Light beam:** a ball of light grows at the wand, a disc of light pulses under the target, then a shaft of light breaks through the clouds onto them.
+- **Shoot arrow:** an arrow of light from a bow of light hurls the target backwards.
+- **Tornado:** a dark funnel full of debris comes down from a storm cloud, whirls the target up and drops them.
+- **Drain life:** black tendrils grip the target and drink their life back to the caster.
+- **Barrage:** long jade crystals gather over the caster's shoulders and stream at the target.
+- **Black hole:** a void grows from a dot in curling fog and lifts nearby enemies into it, and the sky goes black for everyone it holds.
+- **Raise dead:** a skeleton claws out of the ground, hunts down an enemy and bursts into bones.
+- **Brandish weapon:** a greatsword for a three-swing combo, with a leap to close the gap.
 
 <div class="shot-gallery">
   <figure>
@@ -273,18 +206,16 @@ highest quality that fits.
   </figure>
 </div>
 
-<h3>Secondaries</h3>
+### Secondaries
 
-<ul>
-  <li><strong>Teleport behind:</strong> appear at the target's back, always out of their sight.</li>
-  <li><strong>Go invisible:</strong> fade to a shimmer that nobody can lock on to.</li>
-  <li><strong>Heal:</strong> mend yourself, or every hurt team-mate nearby on a thread of light.</li>
-  <li><strong>Blind:</strong> darkness closes over the target's view until only a dim spot is left.</li>
-  <li><strong>Fling:</strong> a black tentacle rises beside the target and hurls them across the map.</li>
-  <li><strong>Disable spell:</strong> an orb of void that turns the target's next spell into a harmless firework.</li>
-  <li><strong>Mirror spell:</strong> a shell of clear glass that sends spells back at whoever cast them.</li>
-  <li><strong>Transform:</strong> turns the target into a chicken.</li>
-</ul>
+- **Teleport behind:** appear at the target's back, always out of their sight.
+- **Go invisible:** fade to a shimmer that nobody can lock on to.
+- **Heal:** mend yourself, or every hurt team-mate nearby on a thread of light.
+- **Blind:** darkness closes over the target's view until only a dim spot is left.
+- **Fling:** a black tentacle rises beside the target and hurls them across the map.
+- **Disable spell:** an orb of void that turns the target's next spell into a harmless firework.
+- **Mirror spell:** a shell of clear glass that sends spells back at whoever cast them.
+- **Transform:** turns the target into a chicken.
 
 <div class="shot-gallery">
   <figure>
@@ -297,7 +228,7 @@ highest quality that fits.
   </figure>
   <figure>
     <img src="{{ '/assets/img/projects/wand-and-wit/spell-blind.jpg' | relative_url }}" alt="The blinded player's view: darkness everywhere but a small ragged window onto the witch" width="1280" height="720" loading="lazy">
-    <figcaption>Blind, from the target's eyes</figcaption>
+    <figcaption>Blind, from the target&rsquo;s eyes</figcaption>
   </figure>
   <figure>
     <img src="{{ '/assets/img/projects/wand-and-wit/spell-fling.jpg' | relative_url }}" alt="A dark tentacle rises out of the stream and throws the witch high into the air" width="1280" height="720" loading="lazy">
@@ -313,30 +244,23 @@ highest quality that fits.
   </figure>
 </div>
 
-<h3>Signatures</h3>
+### Signatures
 
-<p>
-  A signature is cast from a meter that fills as you deal damage, take it and
-  make kills, and it reaches across the whole map. As you cast one, your
-  camera swings round to face you between letterbox bars, and only one
-  signature can be loose on the map at a time.
-</p>
+A signature is cast from a meter that fills as you deal damage, take it and make kills, and it reaches across the whole map. As you cast one, your camera swings round to face you between letterbox bars. Only one signature can be loose on the map at a time.
 
-<ul>
-  <li><strong>Summon meteor:</strong> a meteor falls on every enemy at once and leaves a rainbow hanging in the air.</li>
-  <li><strong>Thunderstorm:</strong> the sky breaks into a storm and lightning hunts down every enemy.</li>
-  <li><strong>Earthquake:</strong> rocks knock flyers out of the sky, then the whole map shakes.</li>
-  <li><strong>Volcanic eruption:</strong> a volcano bursts out of the ground and rains lava bombs under a hellish red sky.</li>
-  <li><strong>Divine call:</strong> a beam of light falls on the caster, who rampages as an untouchable giant.</li>
-  <li><strong>Blizzard:</strong> a white-out that slows every enemy to a crawl, then freezes them solid.</li>
-  <li><strong>Tidal wave:</strong> a towering wave rolls across the whole map and carries off everyone it catches.</li>
-  <li><strong>Stop time:</strong> every enemy freezes for four seconds in a grey world, while the caster's side moves on and its spells land on them.</li>
-</ul>
+- **Summon meteor:** a meteor falls on every enemy at once and leaves a rainbow hanging in the air.
+- **Thunderstorm:** the sky breaks into a storm and lightning hunts down every enemy.
+- **Earthquake:** rocks knock flyers out of the sky, then the whole map shakes.
+- **Volcanic eruption:** a volcano bursts out of the ground and rains lava bombs under a hellish red sky.
+- **Divine call:** a beam of light falls on the caster, who rampages as an untouchable giant.
+- **Blizzard:** a white-out that slows every enemy to a crawl, then freezes them solid.
+- **Tidal wave:** a towering wave rolls across the whole map and carries off everyone it catches.
+- **Stop time:** every enemy freezes for four seconds in a grey world, while the caster's side moves on and its spells land on them.
 
 <div class="shot-gallery">
   <figure>
     <img src="{{ '/assets/img/projects/wand-and-wit/sigcam-volcano.jpg' | relative_url }}" alt="Between letterbox bars the camera faces the wizard as embers swirl round him, winding up a volcanic eruption among the pines" width="1280" height="720" loading="lazy">
-    <figcaption>A signature's wind-up</figcaption>
+    <figcaption>A signature&rsquo;s wind-up</figcaption>
   </figure>
   <figure>
     <img src="{{ '/assets/img/projects/wand-and-wit/spell-summon-meteor.jpg' | relative_url }}" alt="A rainbow pours down over the plains where the meteor landed" width="1280" height="720" loading="lazy">
@@ -364,19 +288,13 @@ highest quality that fits.
   </figure>
 </div>
 
-<h3>Cosmetic spells</h3>
+### Cosmetic spells
 
-<p>
-  Every 30 seconds, a random player who isn't in a duel is granted a cosmetic
-  spell, held down to
-  reshape the world for everyone. They change nothing about the fight.
-</p>
+Every 30 seconds a random player who isn't in a duel is granted a cosmetic spell, which they hold down to reshape the world for everyone. Cosmetic spells change nothing about the fight.
 
-<ul>
-  <li><strong>Change time:</strong> spins the clock forward, from afternoon to night and back to morning.</li>
-  <li><strong>Change light:</strong> swings the sun and moon nearer and farther, flooding and dimming the world.</li>
-  <li><strong>Change weather:</strong> steps the sky from sun through rain to storm and back.</li>
-</ul>
+- **Change time:** spins the clock forward, from afternoon to night and back to morning.
+- **Change light:** swings the sun and moon nearer and farther, which floods and dims the world.
+- **Change weather:** steps the sky from sun through rain to storm and back.
 
 <div class="shot-gallery">
   <figure>
@@ -389,21 +307,11 @@ highest quality that fits.
   </figure>
 </div>
 
-<h2>The moment of the hit</h2>
+## The moment of the hit
 
-<p>
-  The killing hit lands with an impact frame on the caster's screen, and a
-  signature's every hit does: the world drops for an instant into a stark
-  two-tone picture or a burst of colour, every spell its own, with speed
-  lines rushing in on the point of impact and the camera punching in. A
-  setting turns them on for every hit, or off. The duel never pauses for it;
-  the frame is gone before the next move. The player who was hit sees a red
-  flash of their own, and an arc round the crosshair shows where a hit came
-  from when they couldn't see the caster. Bodies react with weight: thrown
-  by an arrow, whirled by a tornado, flung by a tentacle or lifted helplessly
-  into a black hole, and a big hit throws the whole body, which lands
-  heavily.
-</p>
+The killing hit lands with an impact frame on the caster's screen, and so does every hit of a signature. The world drops for an instant into a stark two-tone picture or a burst of colour, every spell its own, as speed lines rush in on the point of impact and the camera punches in. A setting turns impact frames on for every hit, or off. The duel never pauses for one, and the frame is gone before the next move.
+
+The player who was hit sees a red flash of their own, and an arc round the crosshair shows where a hit came from when they couldn't see the caster. Bodies react with weight. An arrow throws them, a tornado whirls them, a tentacle flings them and a black hole lifts them helpless into it. A big hit throws the whole body, which lands heavily.
 
 <div class="shot-gallery">
   <figure>
@@ -440,25 +348,11 @@ highest quality that fits.
   </figure>
 </div>
 
-<h2>Characters</h2>
+## Characters
 
-<p>
-  There are ten characters to choose from, wizard, witch, monk, mystic,
-  scholar, alchemist, warlock, fairy, necromancer and goddess, and six wands
-  to carry. They're purely cosmetic and never change how a spell reads: every
-  character casts with the same tells. Casts play over the legs, so you can
-  cast on the run, robes and hair swing as you move, and hits and falls play
-  out from the side they came from.
-</p>
+There are ten characters to choose from (wizard, witch, monk, mystic, scholar, alchemist, warlock, fairy, necromancer and goddess) and six wands to carry. They're cosmetic, and every character casts with the same tells, so a spell reads the same whoever casts it. Casts play over the legs, so you can cast on the run. Robes and hair swing as you move, and hits and falls play out from the side they came from.
 
-<p>
-  Each wand gives off its element from its tip: the ember wand a small flame
-  and rising embers, the frost wand white vapour that falls and lies at your
-  feet, the black wand thin smoke that sinks like ink, the twisted wand loose
-  leaves and petals. The wizard, the witch and two of the wands are free; the
-  rest come in a single pack. Every spell is free to everyone, and nothing
-  bought changes a duel.
-</p>
+Each wand gives off its element from its tip: the ember wand a small flame and rising embers, the frost wand white vapour that falls and lies at your feet, the black wand thin smoke that sinks like ink, the twisted wand loose leaves and petals. The wizard, the witch and two of the wands are free, and the rest come in a single pack. Every spell is free to everyone, and nothing bought changes a duel.
 
 <div class="shot-gallery">
   <figure>
@@ -479,20 +373,11 @@ highest quality that fits.
   </figure>
 </div>
 
-<h2>The world</h2>
+## The world
 
-<h3>Three biomes</h3>
+### Three biomes
 
-<p>
-  Matches are fought in one of three worlds, each in three sizes: a forest
-  with a winding river, fords and the ocean along one side; the plains, open
-  rolling fields with a hill at the middle, hedges, copses and a pond; and
-  the mountains, a valley climbing to two sunlit walls of ridges, ledges and
-  cliffs, from pine woods and alpine meadows to a snowfield and a boulder
-  field, with mist on the peaks. Every spawn has the same cover, bushes hide
-  whoever stands in them, and nobody ever sees the edge of the map: it fades into
-  mountain walls, the sea or fields that go on into the haze.
-</p>
+Matches are fought in one of three worlds, each in three sizes. The forest has a winding river, fords and the ocean along one side. The plains are open rolling fields with a hill at the middle, hedges, copses and a pond. The mountains are a valley that climbs to two sunlit walls of ridges, ledges and cliffs, through pine woods and alpine meadows up to a snowfield and a boulder field, with mist on the peaks. Every spawn has the same cover, and bushes hide whoever stands in them. Nobody ever sees the edge of the map, which fades into mountain walls, the sea or fields that go on into the haze.
 
 <div class="shot-gallery">
   <figure>
@@ -513,16 +398,9 @@ highest quality that fits.
   </figure>
 </div>
 
-<h3>A living ground</h3>
+### A living ground
 
-<p>
-  Dense grass grows in patches of different kinds, short lawn, tall meadow
-  grass with seed heads and pale dry tufts, with drifts of daisies, poppies
-  and lupins among them. Every plant parts round a player's feet, leaves
-  rustle as bodies pass through them, and grass and flowers lie flat round
-  every tell on the ground, so they never hide a spell. Mist lies low on the
-  water and deep in the valleys.
-</p>
+Dense grass grows in patches of different kinds (short lawn, tall meadow grass with seed heads and pale dry tufts) with drifts of daisies, poppies and lupins among them. Every plant parts round a player's feet, and leaves rustle as bodies pass through them. Grass and flowers lie flat round every tell on the ground, so they never hide a spell. Mist lies low on the water and deep in the valleys.
 
 <div class="shot-gallery">
   <figure>
@@ -535,16 +413,9 @@ highest quality that fits.
   </figure>
 </div>
 
-<h3>Time of day</h3>
+### Time of day
 
-<p>
-  A match starts in the late afternoon unless the host picks another hour,
-  and the clock runs on through it, an hour every three minutes, so a long
-  match runs on into dusk and the night. The sky, the
-  light, the fog and the colour of the whole picture follow the hour. As the
-  sun sets, a painted night sky fades in, with twinkling stars and the violet
-  band of the galaxy, and it shows in the water.
-</p>
+A match starts in the late afternoon unless the host picks another hour. The clock runs at an hour every three minutes, so a long match goes on into dusk and the night. The sky, the light, the fog and the colour of the whole picture follow the hour. As the sun sets a painted night sky fades in, with twinkling stars and the violet band of the galaxy, and it shows in the water.
 
 <div class="shot-gallery">
   <figure>
@@ -565,16 +436,9 @@ highest quality that fits.
   </figure>
 </div>
 
-<h3>Weather</h3>
+### Weather
 
-<p>
-  The weather drifts on its own between sun, cloud, rain and storm, and
-  everyone sees the same sky. Rain falls in depth, wets the ground and gathers
-  in puddles; a storm brings gusting wind that bends the trees and lightning
-  on the horizon. The blizzard belongs to its spell alone: a pale white-out of
-  driving snow. Like the time of day, the weather never changes the rules and
-  never gets so dark that a spell can't be read.
-</p>
+The weather drifts on its own between sun, cloud, rain and storm, and everyone sees the same sky. Rain falls in depth, wets the ground and gathers in puddles. A storm brings gusting wind that bends the trees and lightning on the horizon. The blizzard, a pale white-out of driving snow, belongs to its spell alone. Like the time of day, the weather never changes the rules and never gets so dark that a spell can't be read.
 
 <div class="shot-gallery">
   <figure>
@@ -595,16 +459,6 @@ highest quality that fits.
   </figure>
 </div>
 
-<h2>Sound</h2>
+## Sound
 
-<p>
-  There's no music: the sound is the fight and the world. Every character
-  speaks their incantations in a voice of their own, timed so the last word
-  lands as the spell leaves the wand, and groans in it as they fall. A spell
-  aimed at you has its own warning, while everyone else's are heard where
-  they happen, fading with
-  distance and behind cover. Footsteps change with the ground underfoot,
-  thunder follows its lightning, and the wind, the rain, the leaves and the
-  water follow the weather. An impact frame holds the world's sound along
-  with its picture.
-</p>
+There's no music, and the sound is the fight and the world. Every character speaks their incantations in a voice of their own, timed so the last word lands as the spell leaves the wand, and groans in it as they fall. A spell aimed at you has its own warning. Everyone else's spells are heard where they happen, quieter with distance and behind cover. Footsteps change with the ground underfoot, thunder follows its lightning, and the wind, the rain, the leaves and the water follow the weather. An impact frame holds the world's sound along with its picture.

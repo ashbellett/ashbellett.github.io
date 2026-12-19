@@ -18,3 +18,5 @@
   url: /projects/product-analytics-agent
   tag: System
   description: "An agent system for product analytics using an NVIDIA model and infrastructure stack"
+  image: /assets/img/projects/product-analytics-agent.jpg
+  image_dark: /assets/img/projects/product-analytics-agent-dark.jpg

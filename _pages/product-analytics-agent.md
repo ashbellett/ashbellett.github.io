@@ -14,7 +14,7 @@ twitter:
 ---
 
 {%- comment -%}
-The short post. Its charts are SVG files written in the project's private
+The short post. Its charts are SVG files written in the project's
 repository and copied to _includes/product-analytics-agent. The trace replay
 is a bundle built there and copied to assets/js/product-analytics-agent, with
 its data in assets/data/product-analytics-agent; assets/js/lazy-module.js
@@ -27,7 +27,7 @@ until then and without JavaScript. README.md says how to update them.
 
 # Product Analytics Agent
 
-Product Analytics Agent answers a product team's questions in plain English from the product's event data and its documents. Every number in an answer traces to a query and every claim to a source. It runs on NVIDIA NIM models, NeMo Retriever and RAPIDS cuDF. On 13 diagnostic questions with planted causes it named the cause first in 95% of runs, against 74% for retrieval over the documents alone and 31% for text-to-SQL alone. An answer uses about 21,000 tokens, against 3,300 to 4,500 for the baselines, and took a median of 137 seconds. The repository is private, and the [technical deep dive]({{ '/projects/product-analytics-agent/deep-dive' | relative_url }}) has the details.
+Product Analytics Agent answers a product team's questions in plain English from the product's event data and its documents. Every number in an answer traces to a query and every claim to a source. It runs on NVIDIA NIM models, NeMo Retriever and RAPIDS cuDF. On 13 diagnostic questions with planted causes it named the cause first in 95% of runs, against 74% for retrieval over the documents alone and 31% for text-to-SQL alone. An answer uses about 21&nbsp;000 tokens, against 3&nbsp;300 to 4&nbsp;500 for the baselines, and took a median of 137 seconds. The [technical notes]({{ '/projects/product-analytics-agent/technical-notes' | relative_url }}) give more details.
 
 ## The problem
 
@@ -42,6 +42,8 @@ So the person with the question waits, or guesses from the dashboard. A tool tha
 ## A worked example
 
 The figure below replays a recorded run on the export question, one step at a time. The agent classifies the question, resolves which feature, metric and dates it means, then plans in rounds. In the first round it finds the day the rate changed, lists the releases and incidents around that day and searches the documents. The verifier then notices that nothing has split the drop by segment and sends the planner back. In the second round the agent drills down by platform and by app version, and searches again for what the version changed.
+
+The result of each tool call is a piece of evidence, numbered E1 to E6 in the order the calls were made. The answer cites the evidence behind each claim by its number, and in the replay a citation such as E1 opens that result.
 
 <div class="paa" data-paa="trace" data-src="{{ data }}trace.json?v={{ build }}" data-module="{{ js }}trace.js?v={{ build }}" markdown="1">
 1. **Router:** a diagnostic question.
@@ -99,7 +101,7 @@ The figure compares the agent with the baselines and the ablations on each measu
 <figcaption>Each system on each measure. The agent is in blue, the baselines in orange and the ablations in aqua. A lower value is better for over-refusal, cost and latency.</figcaption>
 </figure>
 
-| System | Correct | Root cause first | Faithful | Over-refusal | Cost per 1,000 answers | Median latency |
+| System | Correct | Root cause first | Faithful | Over-refusal | Cost per 1&nbsp;000 answers | Median latency |
 | --- | --- | --- | --- | --- | --- | --- |
 | Full agent | 90% | 95% | 84% | 0% | $17 | 137 s |
 | RAG baseline | 67% | 74% | 92% | 18% | $3.50 | 29 s |
@@ -115,9 +117,9 @@ The agent named the planted cause first in 37 of 39 diagnostic runs (95%), again
 
 Each baseline has half of what a diagnosis needs. RAG has the release notes but no numbers to localise a change, and text-to-SQL has the numbers but none of the documents that explain them. The agent also refused none of the 34 answerable questions, where RAG refused 18% of the time and text-to-SQL 22%. RAG scores highest on faithfulness because it quotes its documents back, so its claims are supported, but it is right less often.
 
-The agent's accuracy costs tokens and time. An answer uses about 21,000 tokens, against 3,300 for RAG and 4,500 for text-to-SQL. At list prices that is about $17 per 1,000 answers, against $3.50 and $5.50. Its median answer took 137 seconds, against 29 seconds for RAG and 50 seconds for text-to-SQL. The rate-limited trial API shaped these times, and a dedicated deployment was not measured.
+The agent's accuracy costs tokens and time. An answer uses about 21&nbsp;000 tokens, against 3&nbsp;300 for RAG and 4&nbsp;500 for text-to-SQL. At list prices that is about $17 per 1&nbsp;000 answers, against $3.50 and $5.50. Its median answer took 137 seconds, against 29 seconds for RAG and 50 seconds for text-to-SQL. The rate-limited trial API shaped these times, and a dedicated deployment was not measured.
 
-The verifier is the most expensive single part. Without it an answer used about 9,600 tokens and took 48 seconds. Document recall fell from 88% to 79%, and correctness from 90% to 86%, which is one question in 21 on a single run.
+The verifier is the most expensive single part. Without it an answer used about 9&nbsp;600 tokens and took 48 seconds. Document recall fell from 88% to 79%, and correctness from 90% to 86%, which is one question in 21 on a single run.
 
 The other three ablations replace the semantic layer with free SQL, remove the reranker, and remove keyword search. Each scored within one question of the full agent on correctness, and two of them scored 95% against the agent's 90%. With one run each, the evaluation doesn't show that any of those three parts improves correctness.
 
@@ -150,7 +152,7 @@ The data step is the part of the system that a GPU can speed up. I benchmarked e
 | 100M | 2.37 s | 1.23 s | 2.58 s | 0.60 s |
 | 514M | 6.23 s | 3.71 s | 4.87 s | 1.80 s |
 
-With the table resident in GPU memory, cuDF is about twice as fast as DuckDB in memory at every size, and 3.5 times as fast as DuckDB reading Parquet at 514 million events. The gain is uneven across workloads. Against DuckDB in memory at 514 million events, cohort retention is 5.8 times faster on the GPU, while the drill-downs are slower there, at 0.34 seconds against 0.15 seconds. At December 2026 hourly prices and 514 million events, 1,000 queries cost about $0.20 on one H100 and $0.17 on a 32-vCPU machine running DuckDB in memory.
+With the table resident in GPU memory, cuDF is about twice as fast as DuckDB in memory at every size, and 3.5 times as fast as DuckDB reading Parquet at 514 million events. The gain is uneven across workloads. Against DuckDB in memory at 514 million events, cohort retention is 5.8 times faster on the GPU, while the drill-downs are slower there, at 0.34 seconds against 0.15 seconds. At December 2026 hourly prices and 514 million events, 1&nbsp;000 queries cost about $0.20 on one H100 and $0.17 on a 32-vCPU machine running DuckDB in memory.
 
 For this agent answering one question at a time, the data step is not the bottleneck. Across 123 completed answers on the 5-million-event warehouse, its queries took a median of 35 ms per answer, about 0.03% of the 137-second median. The models account for nearly all of the wait. The GPU matters where the data work is heavier or more frequent: larger tenants, many analysts at once, or a scheduled scan of every metric and segment for changes worth explaining.
 
@@ -177,13 +179,13 @@ At every size I'd build the answer key first, a set of questions the team alread
 
 ## Next steps
 
-These four address the failures above, and the deep dive lists three more.
+These four address the failures above, and the technical notes list three more.
 
 1. Route an ambiguous question to one clarifying question back to the user, and score it.
 2. Resolve relative dates such as "last month" in code, which removes the January error.
 3. Use guided decoding on a self-hosted NIM, so a model reply can't fail to parse. Three of the agent's 126 runs failed that way.
 4. Tune the guardrail input rail so that it passes the questions the agent should clarify or decline itself.
 
-The [technical deep dive]({{ '/projects/product-analytics-agent/deep-dive' | relative_url }}) covers the data model, the simulator, retrieval, the agent graph, the evaluation method, the full benchmarks, the failure cases and the deployment.
+The [technical notes]({{ '/projects/product-analytics-agent/technical-notes' | relative_url }}) give more details on the data model, the simulator, retrieval, the agent graph, the evaluation method, the full benchmarks, the failure cases and the deployment.
 
 <script src="{{ '/assets/js/lazy-module.js' | relative_url }}?v={{ build }}" defer></script>

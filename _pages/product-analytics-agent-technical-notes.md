@@ -1,8 +1,8 @@
 ---
 layout: page
-title: "Product Analytics Agent: technical deep dive"
+title: "Product Analytics Agent: technical notes"
 description: "How the Product Analytics Agent is built, evaluated and deployed: data model, simulator, retrieval, agent graph, results, GPU benchmarks, failure cases and Kubernetes."
-permalink: /projects/product-analytics-agent/deep-dive
+permalink: /projects/product-analytics-agent/technical-notes
 project: true
 image:
   path: /assets/img/projects/product-analytics-agent.jpg
@@ -14,12 +14,12 @@ twitter:
 ---
 
 {%- comment -%}
-The technical deep dive. Its figures are SVG files in
+The technical notes. Its figures are SVG files in
 _includes/product-analytics-agent, some shared with the short post; see
 _pages/product-analytics-agent.md. The page loads no script of its own.
 {%- endcomment %}
 
-# Product Analytics Agent: technical deep dive
+# Product Analytics Agent: technical notes
 
 This is the long version of [the Product Analytics Agent]({{ '/projects/product-analytics-agent' | relative_url }}): how the system is put together, from the simulated data to the Kubernetes deployment, how it was scored, and where it fails. It follows the system in the order data flows through it.
 
@@ -121,7 +121,7 @@ A planner turns the configuration, scenarios and real aggregates into one brief 
 
 Every document carries front matter (type, date, author role, status, and the jobs, features, metrics, experiments, platforms and app versions it concerns), and the same IDs appear in the warehouse. That shared vocabulary is what lets the agent move from a drop on Android 5.5.0 to the release notes for 5.5.0 and back.
 
-**Ingestion** splits each document by heading into chunks of at most 300 words, 523 in all, each keeping its document's metadata. Chunks are embedded with Nemotron 3.5 Embed 8B through NeMo Retriever (4,096 dimensions) and stored in Milvus with the metadata as filterable fields.
+**Ingestion** splits each document by heading into chunks of at most 300 words, 523 in all, each keeping its document's metadata. Chunks are embedded with Nemotron 3.5 Embed 8B through NeMo Retriever (4&nbsp;096 dimensions) and stored in Milvus with the metadata as filterable fields.
 
 **Search is hybrid.** Version numbers and experiment IDs match better on exact text than on meaning, so each chunk is also indexed for BM25 keyword search in Milvus. Milvus's built-in analyzers split "5.5.0" into three tokens and "exp_014" into two, so text is tokenised in Python first, keeping identifiers whole, and queries go through the same step. At query time, 40 candidates come from each of the dense and keyword searches, fused by reciprocal rank, filtered by metadata, and reranked with Nemotron 3.5 Rerank 8B; the top eight go to the agent. Filter values are passed to Milvus as parameters, never spliced into the expression.
 
@@ -165,7 +165,7 @@ The agent is a LangGraph state machine. Its state carries the question and its t
 | Faithfulness | Each cited claim graded supported, partial or unsupported against what it cites, by an LLM judge |
 | Abstention | Declines unanswerable questions, asks about ambiguous ones, and doesn't decline answerable ones |
 | Latency | Median end to end, and with rate-limit queueing removed |
-| Cost | Tokens per answer, and dollars per 1,000 answers at list prices |
+| Cost | Tokens per answer, and dollars per 1&nbsp;000 answers at list prices |
 
 **Systems.** The full agent and two baselines, three repeats each: RAG over the documents alone (the same index and reranker, the question as the query, one Ultra call to answer from the top eight chunks) and text-to-SQL over the warehouse alone (Ultra writes one query from the schema and catalogue, runs it through the agent's read-only SQL tool with one retry on error, and answers from the result). Four ablations, one repeat each, switch off one part of the agent: the verifier, the semantic layer (free SQL instead), the reranker, and keyword search.
 
@@ -184,7 +184,7 @@ The figure compares the seven systems on each measure, and the table gives the s
 <figcaption>Each system on each measure. The agent is in blue, the baselines in orange and the ablations in aqua. A lower value is better for over-refusal, cost and latency.</figcaption>
 </figure>
 
-| System | Correct | Root cause first | Faithful | Over-refusal | Cost per 1,000 | Median latency, no queueing |
+| System | Correct | Root cause first | Faithful | Over-refusal | Cost per 1&nbsp;000 | Median latency, no queueing |
 | --- | --- | --- | --- | --- | --- | --- |
 | Full agent | 90% | 95% | 84% | 0% | $17 | 137 s |
 | RAG baseline | 67% | 74% | 92% | 18% | $3.50 | 29 s |
@@ -203,7 +203,7 @@ Correctness covers the 21 questions with gold numbers or facts; root cause, the 
 - **Free SQL scored as well as the semantic layer on one repeat.** Ultra writes good SQL against a small, clean schema. The semantic layer's value shows less in this score than in every number having one known, versioned definition, which is what lets the answer checker and a human reviewer trust it. On a messier warehouse, or with a smaller planning model, I would expect the gap to open.
 - **Repeat runs are stable:** the agent's correctness was identical across its three repeats, and its root-cause rate varied with a standard deviation of 4 points.
 
-**Cost.** At list prices for the same models (Ultra $0.50 and $2.20, Lightning $0.05 and $0.20 per million input and output tokens), the agent costs about $17 per 1,000 answers, using about 21,000 tokens an answer against 3,300 for RAG. Embedding and reranking are not included.
+**Cost.** At list prices for the same models (Ultra $0.50 and $2.20, Lightning $0.05 and $0.20 per million input and output tokens), the agent costs about $17 per 1&nbsp;000 answers, using about 21&nbsp;000 tokens an answer against 3&nbsp;300 for RAG. Embedding and reranking are not included.
 
 **Guardrails, on a sample** of 14 legitimate questions (two of each type) and 16 probes:
 
@@ -246,7 +246,7 @@ The figure shows each workload's median time at 514 million events on the two en
 - **The win is uneven by workload.** Cohort retention is 5.8 times faster on the GPU, and the experiment readout 10 times. The drill-downs are the exception: in-memory DuckDB beats resident cuDF at 0.15 against 0.34 seconds, probably because a drill-down is a few small group-bys, where the GPU's fixed cost per operation outweighs its throughput.
 - **Threads matter less than memory.** DuckDB on 32 threads matched 128 threads in memory up to 100 million events and was slower at 514 million.
 
-**Cost per 1,000 queries**, running back to back, at December 2026 hourly prices: DuckDB in memory on 32 vCPUs ($1.07 an hour) $0.17, on 128 vCPUs ($4.28) $0.55, and cuDF resident on one H100 ($3.24) $0.20, all at 514 million events. The GPU halves query time at roughly the cost per query of a right-sized CPU machine.
+**Cost per 1&nbsp;000 queries**, running back to back, at December 2026 hourly prices: DuckDB in memory on 32 vCPUs ($1.07 an hour) $0.17, on 128 vCPUs ($4.28) $0.55, and cuDF resident on one H100 ($3.24) $0.20, all at 514 million events. The GPU halves query time at roughly the cost per query of a right-sized CPU machine.
 
 **The data step's share of an answer.** Across the agent's 123 completed answers, its data tools took a median of 35 milliseconds per answer (95th percentile 0.5 seconds), about 0.01% of the answer's time. On a 5-million-event warehouse, one question at a time, the GPU does not change what the user waits for: the models do. It changes the picture when the data work grows: 514-million-event tenants where a retention question takes seconds on CPU, many analysts at once, or a scheduled scan of every metric and segment for changes worth explaining, where thousands of queries run back to back and a 2x speed-up at equal cost halves the scan.
 

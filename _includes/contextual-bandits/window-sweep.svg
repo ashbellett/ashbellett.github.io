@@ -41,7 +41,7 @@
 <text x="32.0" y="136.0" text-anchor="end">300</text>
 <text x="32.0" y="92.0" text-anchor="end">400</text>
 <text x="32.0" y="48.0" text-anchor="end">500</text>
-<text x="40.0" y="14.0" font-size="13">Curves change twice, 3,000 rounds</text>
+<text x="40.0" y="14.0" font-size="13">Curves change twice, 3 000 rounds</text>
 <text x="8.0" y="34.0">Cumulative regret</text>
 <text x="69.6" y="106.2" text-anchor="middle">336</text>
 <text x="69.6" y="281.0" text-anchor="middle">25</text>
@@ -62,7 +62,7 @@
 <text x="431.0" y="194.7" text-anchor="end">50</text>
 <text x="431.0" y="121.3" text-anchor="end">100</text>
 <text x="431.0" y="48.0" text-anchor="end">150</text>
-<text x="439.0" y="14.0" font-size="13">Curves never change, 1,000 rounds</text>
+<text x="439.0" y="14.0" font-size="13">Curves never change, 1 000 rounds</text>
 <text x="407.0" y="34.0">Cumulative regret</text>
 <text x="468.6" y="95.0" text-anchor="middle">107</text>
 <text x="468.6" y="281.0" text-anchor="middle">25</text>

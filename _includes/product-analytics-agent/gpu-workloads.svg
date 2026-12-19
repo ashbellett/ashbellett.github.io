@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 318" role="img" font-size="11.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>Median time for each workload at 514 million events on DuckDB in memory and cuDF in GPU memory. Retention by channel takes 1.73 s and 0.30 s.</title>
+<path d="M170.0 2.0V316.0" style="stroke:var(--brand-color,#828282)" stroke-width="1"/>
+<rect x="170.0" y="6.0" width="77.5" height="12" rx="2" style="fill:var(--series-color-2,#f47230)"/>
+<rect x="170.0" y="20.0" width="42.6" height="12" rx="2" style="fill:var(--series-color-1,#257de0)"/>
+<rect x="170.0" y="46.0" width="37.3" height="12" rx="2" style="fill:var(--series-color-2,#f47230)"/>
+<rect x="170.0" y="60.0" width="86.8" height="12" rx="2" style="fill:var(--series-color-1,#257de0)"/>
+<rect x="170.0" y="86.0" width="35.9" height="12" rx="2" style="fill:var(--series-color-2,#f47230)"/>
+<rect x="170.0" y="100.0" width="86.8" height="12" rx="2" style="fill:var(--series-color-1,#257de0)"/>
+<rect x="170.0" y="126.0" width="203.4" height="12" rx="2" style="fill:var(--series-color-2,#f47230)"/>
+<rect x="170.0" y="140.0" width="99.2" height="12" rx="2" style="fill:var(--series-color-1,#257de0)"/>
+<rect x="170.0" y="166.0" width="41.3" height="12" rx="2" style="fill:var(--series-color-2,#f47230)"/>
+<rect x="170.0" y="180.0" width="31.6" height="12" rx="2" style="fill:var(--series-color-1,#257de0)"/>
+<rect x="170.0" y="206.0" width="440.0" height="12" rx="2" style="fill:var(--series-color-2,#f47230)"/>
+<rect x="170.0" y="220.0" width="75.9" height="12" rx="2" style="fill:var(--series-color-1,#257de0)"/>
+<rect x="170.0" y="246.0" width="47.9" height="12" rx="2" style="fill:var(--series-color-2,#f47230)"/>
+<rect x="170.0" y="260.0" width="4.5" height="12" rx="2" style="fill:var(--series-color-1,#257de0)"/>
+<rect x="170.0" y="286.0" width="58.4" height="12" rx="2" style="fill:var(--series-color-2,#f47230)"/>
+<rect x="170.0" y="300.0" width="30.0" height="12" rx="2" style="fill:var(--series-color-1,#257de0)"/>
+<g style="fill:var(--text-color,#111)">
+<text x="160.0" y="23.0" text-anchor="end">Daily success rate</text>
+<text x="253.5" y="16.0">0.31 s on DuckDB in memory</text>
+<text x="218.6" y="30.0">0.17 s on cuDF in GPU memory</text>
+<text x="160.0" y="63.0" text-anchor="end">Drill-down by platform</text>
+<text x="213.3" y="56.0">0.15 s</text>
+<text x="262.8" y="70.0">0.34 s</text>
+<text x="160.0" y="103.0" text-anchor="end">Drill-down by version</text>
+<text x="211.9" y="96.0">0.14 s</text>
+<text x="262.8" y="110.0">0.34 s</text>
+<text x="160.0" y="143.0" text-anchor="end">Daily active users</text>
+<text x="379.4" y="136.0">0.80 s</text>
+<text x="275.2" y="150.0">0.39 s</text>
+<text x="160.0" y="183.0" text-anchor="end">Weekly feature users</text>
+<text x="217.3" y="176.0">0.16 s</text>
+<text x="207.6" y="190.0">0.12 s</text>
+<text x="160.0" y="223.0" text-anchor="end">Retention by channel</text>
+<text x="616.0" y="216.0">1.73 s</text>
+<text x="251.9" y="230.0">0.30 s</text>
+<text x="160.0" y="263.0" text-anchor="end">Experiment readout</text>
+<text x="223.9" y="256.0">0.19 s</text>
+<text x="180.5" y="270.0">0.02 s</text>
+<text x="160.0" y="303.0" text-anchor="end">Events by version</text>
+<text x="234.4" y="296.0">0.23 s</text>
+<text x="206.0" y="310.0">0.12 s</text>
+</g>
+</svg>

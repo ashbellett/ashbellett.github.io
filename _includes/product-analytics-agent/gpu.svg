@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 124" role="img" font-size="11.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>Total time for eight workloads on each engine. At 10 million events, cuDF in GPU memory takes 0.31 s. At 100 million events, cuDF in GPU memory takes 0.60 s. At 514 million events, cuDF in GPU memory takes 1.80 s.</title>
+<path d="M150.0 28.0V114.0" style="stroke:var(--brand-color,#828282)" stroke-width="1"/>
+<rect x="150.0" y="32.0" width="150.0" height="12" rx="2" style="fill:var(--series-color-2,#f47230)" fill-opacity="0.45"/>
+<rect x="150.0" y="54.0" width="76.0" height="12" rx="2" style="fill:var(--series-color-2,#f47230)"/>
+<rect x="150.0" y="76.0" width="147.6" height="12" rx="2" style="fill:var(--series-color-1,#257de0)" fill-opacity="0.45"/>
+<rect x="150.0" y="98.0" width="36.8" height="12" rx="2" style="fill:var(--series-color-1,#257de0)"/>
+<path d="M366.7 28.0V114.0" style="stroke:var(--brand-color,#828282)" stroke-width="1"/>
+<rect x="366.7" y="32.0" width="138.2" height="12" rx="2" style="fill:var(--series-color-2,#f47230)" fill-opacity="0.45"/>
+<rect x="366.7" y="54.0" width="71.7" height="12" rx="2" style="fill:var(--series-color-2,#f47230)"/>
+<rect x="366.7" y="76.0" width="150.0" height="12" rx="2" style="fill:var(--series-color-1,#257de0)" fill-opacity="0.45"/>
+<rect x="366.7" y="98.0" width="34.8" height="12" rx="2" style="fill:var(--series-color-1,#257de0)"/>
+<path d="M583.3 28.0V114.0" style="stroke:var(--brand-color,#828282)" stroke-width="1"/>
+<rect x="583.3" y="32.0" width="150.0" height="12" rx="2" style="fill:var(--series-color-2,#f47230)" fill-opacity="0.45"/>
+<rect x="583.3" y="54.0" width="89.3" height="12" rx="2" style="fill:var(--series-color-2,#f47230)"/>
+<rect x="583.3" y="76.0" width="117.3" height="12" rx="2" style="fill:var(--series-color-1,#257de0)" fill-opacity="0.45"/>
+<rect x="583.3" y="98.0" width="43.4" height="12" rx="2" style="fill:var(--series-color-1,#257de0)"/>
+<g style="fill:var(--text-color,#111)">
+<text x="150.0" y="18.0" font-size="13">10 million events</text>
+<text x="140.0" y="42.0" text-anchor="end">DuckDB on Parquet</text>
+<text x="306.0" y="42.0">1.24 s</text>
+<text x="140.0" y="64.0" text-anchor="end">DuckDB in memory</text>
+<text x="232.0" y="64.0">0.63 s</text>
+<text x="140.0" y="86.0" text-anchor="end">cuDF on Parquet</text>
+<text x="303.6" y="86.0">1.22 s</text>
+<text x="140.0" y="108.0" text-anchor="end">cuDF in GPU memory</text>
+<text x="192.8" y="108.0">0.31 s</text>
+<text x="366.7" y="18.0" font-size="13">100 million events</text>
+<text x="510.9" y="42.0">2.37 s</text>
+<text x="444.3" y="64.0">1.23 s</text>
+<text x="522.7" y="86.0">2.58 s</text>
+<text x="407.5" y="108.0">0.60 s</text>
+<text x="583.3" y="18.0" font-size="13">514 million events</text>
+<text x="739.3" y="42.0">6.23 s</text>
+<text x="678.7" y="64.0">3.71 s</text>
+<text x="706.6" y="86.0">4.87 s</text>
+<text x="632.7" y="108.0">1.80 s</text>
+</g>
+</svg>

@@ -1455,6 +1455,27 @@ mark {
   }
 }
 
+// On a phone a page's chart keeps a width of 640px and scrolls sideways in
+// its figure. Scaled to the column, its 11.5-unit text would be about 5px
+// tall. The figure is a one-column grid as wide as the chart, which gives the
+// caption room to stay at the reader's left while the chart scrolls, and the
+// caption is as wide as the figure on screen (100cqi). Only a figure of the
+// page itself: a chart that a script draws inside another figure sizes itself.
+.post-content > .chart {
+  @media screen and (max-width: $on-palm) {
+    display: grid;
+    grid-template-columns: minmax(640px, 1fr);
+    overflow-x: auto;
+    container-type: inline-size;
+
+    figcaption {
+      position: sticky;
+      left: 0;
+      max-width: 100cqi;
+    }
+  }
+}
+
 // A screenshot, made a button by assets/js/lightbox.js, that opens in the
 // viewer
 .shot-open {

@@ -21,6 +21,7 @@ A callout sets apart a few sentences that a reader skimming the page should stil
 ## Diagrams and charts
 
 - A figure is an inline SVG in `<figure class="chart">`, drawn 800 units wide, the width of the content, so a unit is a pixel on a desktop.
+- On a phone a figure keeps a width of 640 pixels and scrolls sideways in its place, with its caption held still, so its text stays readable. A figure puts what a reader needs first at its left.
 - Strokes come in three weights: 1 for gridlines, axes and outlines, 1.5 for connectors, arrows and reference lines, and 2 for data lines and the one box a diagram emphasises. Joins and caps are round.
 - Nothing is framed: no box round the plot, the legend or the figure. A chart keeps its baseline and hairline horizontal gridlines, with no vertical gridlines on a time axis and no tick marks.
 - Labels sit on the data: a series is named at the end of its line, a bar carries its value, a region is named inside it. A legend is for more than four series or labels that would collide, and then it sits above the plot with no box.

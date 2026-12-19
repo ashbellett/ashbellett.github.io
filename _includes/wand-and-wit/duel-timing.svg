@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 232" role="img" font-size="11.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>A fire bolt winds up for 0.4 seconds, is released over 0.15 and flies for 0.6. A dodge at any time in the flight makes it miss, and a guard raised as it lands blocks it.</title>
+<path d="M385.5 104h372.5v30h-372.5z" style="fill:var(--series-color-1,#257de0)" fill-opacity="0.2"/>
+<g style="stroke:var(--brand-color,#828282)">
+<rect x="40.5" y="26.5" width="248" height="44" rx="6"/>
+<rect x="291.5" y="26.5" width="91" height="44" rx="6"/>
+<rect x="385.5" y="26.5" width="372.5" height="44" rx="6"/>
+<path d="M40 206H760"/>
+<path d="M760 22V206" stroke-width="1.5" stroke-dasharray="4 4"/>
+</g>
+<circle cx="760" cy="158" r="5" style="fill:var(--series-color-3,#00b894)"/>
+<circle cx="760" cy="184" r="5" style="fill:var(--series-color-2,#f47230)"/>
+<g style="fill:var(--text-color,#111)">
+<text x="40" y="16" font-size="13">The fire bolt</text>
+<text x="752" y="16" text-anchor="end">Impact</text>
+<g text-anchor="middle">
+<text x="164.5" y="45" font-size="13">Wind-up</text>
+<text x="164.5" y="62">0.4 s</text>
+<text x="337" y="45" font-size="13">Release</text>
+<text x="337" y="62">0.15 s</text>
+<text x="571.5" y="45" font-size="13">Flight</text>
+<text x="571.5" y="62">0.6 s</text>
+<text x="164.5" y="88">A pose and a glow at the wand</text>
+<text x="571.5" y="88">The bolt flies at you</text>
+<text x="571.5" y="123.5" font-size="13">Dodge here and it lands where you stood</text>
+<text x="290.4" y="223">0.4 s</text>
+<text x="384.3" y="223">0.55 s</text>
+</g>
+<text x="40" y="123.5" font-size="13">Your answer</text>
+<text x="746" y="162.5" text-anchor="end" font-size="13">Raise your guard as it lands and it is blocked</text>
+<text x="746" y="188.5" text-anchor="end" font-size="13">Do neither and it hits</text>
+<text x="40" y="223">0 s</text>
+<text x="760" y="223" text-anchor="end">1.15 s</text>
+</g>
+</svg>

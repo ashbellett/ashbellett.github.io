@@ -1,0 +1,1058 @@
+{
+ "question": "Why did export success drop in the second week of March?",
+ "type": "diagnostic",
+ "entities": {
+  "features": [
+   "f_export"
+  ],
+  "metrics": [
+   "feature_success_rate"
+  ],
+  "start": "2026-03-08",
+  "end": "2026-03-14",
+  "notes": "The second week of March 2026 aligns with 2026-03-08 to 2026-03-14."
+ },
+ "steps": [
+  {
+   "node": "guard",
+   "summary": "guardrails off",
+   "id": null
+  },
+  {
+   "node": "router",
+   "summary": "type diagnostic",
+   "id": null
+  },
+  {
+   "node": "resolver",
+   "summary": "{\"features\": [\"f_export\"], \"metrics\": [\"feature_success_rate\"], \"start\": \"2026-03-08\", \"end\": \"2026-03-14\", \"notes\": \"The second week of March 2026 aligns with 2026-03-08 to 2026-03-14.\"}",
+   "id": null
+  },
+  {
+   "node": "planner",
+   "summary": "round 1: E1 detect_changes, E2 get_annotations, E3 search_docs",
+   "id": null
+  },
+  {
+   "node": "worker",
+   "summary": "E1 detect_changes: feature_success_rate: Share of feature attempts (entry events) that end in the feature's success event.",
+   "id": "E1"
+  },
+  {
+   "node": "worker",
+   "summary": "E2 get_annotations: 16 annotations from 2026-02-01 to 2026-03-28",
+   "id": "E2"
+  },
+  {
+   "node": "worker",
+   "summary": "E3 search_docs: 10 chunks for 'export success rate drop March 2026' with {'doc_type': ['release_notes', 'postmortem', 'support_ticket', 'analysis'], 'date_from': '2026-02-01', 'date_to': '2026-03-31'}",
+   "id": "E3"
+  },
+  {
+   "node": "verifier",
+   "summary": "1 gaps: no successful drill_down call yet",
+   "id": null
+  },
+  {
+   "node": "planner",
+   "summary": "round 2: E4 drill_down, E5 drill_down, E6 search_docs",
+   "id": null
+  },
+  {
+   "node": "worker",
+   "summary": "E4 drill_down: feature_success_rate by platform: 95.7% in 2026-02-26 to 2026-03-11, 88.9% in 2026-03-12 to 2026-03-25 (change -6.8 points)",
+   "id": "E4"
+  },
+  {
+   "node": "worker",
+   "summary": "E5 drill_down: feature_success_rate by app_version: 95.7% in 2026-02-26 to 2026-03-11, 88.9% in 2026-03-12 to 2026-03-25 (change -6.8 points)",
+   "id": "E5"
+  },
+  {
+   "node": "worker",
+   "summary": "E6 search_docs: 10 chunks for 'export failure regression March 2026' with {'doc_type': ['postmortem', 'support_ticket', 'analysis', 'release_notes'], 'date_from': '2026-03-01', 'date_to': '2026-03-31'}",
+   "id": "E6"
+  },
+  {
+   "node": "verifier",
+   "summary": "evidence is sufficient",
+   "id": null
+  },
+  {
+   "node": "synthesiser",
+   "summary": "answer written",
+   "id": null
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "tool": "detect_changes",
+   "args": {
+    "metric": "feature_success_rate",
+    "feature": "f_export",
+    "start": "2026-02-01",
+    "end": "2026-03-28",
+    "grain": "day"
+   },
+   "purpose": "Identify the exact date(s) when export success rate shifted in the weeks around the second week of March",
+   "round": 1,
+   "summary": "feature_success_rate: Share of feature attempts (entry events) that end in the feature's success event.\nwindow 2026-02-01 to 2026-03-28, grain day\nchange from 2026-03-12: 95.7% -> 89.5% (-6.2 points), strength 18.3",
+   "table": [
+    {
+     "period": "2026-02-01",
+     "value": 0.9337016574585635
+    },
+    {
+     "period": "2026-02-02",
+     "value": 0.9672727272727273
+    },
+    {
+     "period": "2026-02-03",
+     "value": 0.9779411764705882
+    },
+    {
+     "period": "2026-02-04",
+     "value": 0.9578313253012049
+    },
+    {
+     "period": "2026-02-05",
+     "value": 0.9482758620689655
+    },
+    {
+     "period": "2026-02-06",
+     "value": 0.9459459459459459
+    },
+    {
+     "period": "2026-02-07",
+     "value": 0.9715909090909091
+    },
+    {
+     "period": "2026-02-08",
+     "value": 0.9606741573033708
+    },
+    {
+     "period": "2026-02-09",
+     "value": 0.9503105590062112
+    },
+    {
+     "period": "2026-02-10",
+     "value": 0.9514824797843666
+    },
+    {
+     "period": "2026-02-11",
+     "value": 0.9738903394255874
+    },
+    {
+     "period": "2026-02-12",
+     "value": 0.9543010752688172
+    },
+    {
+     "period": "2026-02-13",
+     "value": 0.9551724137931035
+    },
+    {
+     "period": "2026-02-14",
+     "value": 0.9547511312217195
+    },
+    {
+     "period": "2026-02-15",
+     "value": 0.9427083333333334
+    },
+    {
+     "period": "2026-02-16",
+     "value": 0.9607843137254902
+    },
+    {
+     "period": "2026-02-17",
+     "value": 0.9738095238095238
+    },
+    {
+     "period": "2026-02-18",
+     "value": 0.9636363636363636
+    },
+    {
+     "period": "2026-02-19",
+     "value": 0.9720101781170484
+    },
+    {
+     "period": "2026-02-20",
+     "value": 0.9607329842931938
+    },
+    {
+     "period": "2026-02-21",
+     "value": 0.937007874015748
+    },
+    {
+     "period": "2026-02-22",
+     "value": 0.9523809523809523
+    },
+    {
+     "period": "2026-02-23",
+     "value": 0.9530864197530864
+    },
+    {
+     "period": "2026-02-24",
+     "value": 0.9521640091116174
+    },
+    {
+     "period": "2026-02-25",
+     "value": 0.9609856262833676
+    },
+    {
+     "period": "2026-02-26",
+     "value": 0.9701834862385321
+    },
+    {
+     "period": "2026-02-27",
+     "value": 0.9641148325358851
+    },
+    {
+     "period": "2026-02-28",
+     "value": 0.9607843137254902
+    },
+    {
+     "period": "2026-03-01",
+     "value": 0.952191235059761
+    },
+    {
+     "period": "2026-03-02",
+     "value": 0.9425742574257425
+    },
+    {
+     "period": "2026-03-03",
+     "value": 0.9671814671814671
+    },
+    {
+     "period": "2026-03-04",
+     "value": 0.9625984251968503
+    },
+    {
+     "period": "2026-03-05",
+     "value": 0.9476861167002012
+    },
+    {
+     "period": "2026-03-06",
+     "value": 0.9587852494577006
+    },
+    {
+     "period": "2026-03-07",
+     "value": 0.9587628865979382
+    },
+    {
+     "period": "2026-03-08",
+     "value": 0.9623430962343096
+    },
+    {
+     "period": "2026-03-09",
+     "value": 0.9447983014861996
+    },
+    {
+     "period": "2026-03-10",
+     "value": 0.9564393939393939
+    },
+    {
+     "period": "2026-03-11",
+     "value": 0.9559633027522936
+    },
+    {
+     "period": "2026-03-12",
+     "value": 0.9205426356589147
+    },
+    {
+     "period": "2026-03-13",
+     "value": 0.9126016260162602
+    },
+    {
+     "period": "2026-03-14",
+     "value": 0.9057239057239057
+    },
+    {
+     "period": "2026-03-15",
+     "value": 0.8829787234042553
+    },
+    {
+     "period": "2026-03-16",
+     "value": 0.8858800773694391
+    },
+    {
+     "period": "2026-03-17",
+     "value": 0.875
+    },
+    {
+     "period": "2026-03-18",
+     "value": 0.8902229845626072
+    },
+    {
+     "period": "2026-03-19",
+     "value": 0.9137323943661971
+    },
+    {
+     "period": "2026-03-20",
+     "value": 0.8859813084112149
+    },
+    {
+     "period": "2026-03-21",
+     "value": 0.8611898016997167
+    },
+    {
+     "period": "2026-03-22",
+     "value": 0.8933823529411765
+    },
+    {
+     "period": "2026-03-23",
+     "value": 0.849912739965096
+    },
+    {
+     "period": "2026-03-24",
+     "value": 0.8946459412780656
+    },
+    {
+     "period": "2026-03-25",
+     "value": 0.8803986710963455
+    },
+    {
+     "period": "2026-03-26",
+     "value": 0.9078947368421053
+    },
+    {
+     "period": "2026-03-27",
+     "value": 0.9153976311336718
+    },
+    {
+     "period": "2026-03-28",
+     "value": 0.9465408805031447
+    }
+   ],
+   "sql": "SELECT CAST(s.event_ts AS DATE) AS period, count(*) FILTER (WHERE s.event_name = 'export_completed') AS numerator, count(*) FILTER (WHERE s.event_name = 'export_started') AS denominator, count(*) FILTER (WHERE s.event_name = 'export_completed') / nullif(count(*) FILTER (WHERE s.event_name = 'export_started'), 0) AS value\nFROM events s\nWHERE s.feature_id = 'f_export'\n  AND CAST(s.event_ts AS DATE) BETWEEN DATE '2026-02-01' AND DATE '2026-03-28'\n  AND s.date BETWEEN DATE '2026-01-31' AND DATE '2026-03-28'\n  AND ((s.event_name = 'export_completed') OR (s.event_name = 'export_started'))\nGROUP BY ALL\nORDER BY ALL;",
+   "sources": []
+  },
+  {
+   "id": "E2",
+   "tool": "get_annotations",
+   "args": {
+    "start": "2026-02-01",
+    "end": "2026-03-28",
+    "feature": "f_export",
+    "kinds": [
+     "release",
+     "experiment_start",
+     "experiment_end",
+     "feature_launch",
+     "definition_change"
+    ]
+   },
+   "purpose": "Find any releases, experiment changes, or feature launches that could explain a drop in export success",
+   "round": 1,
+   "summary": "16 annotations from 2026-02-01 to 2026-03-28\n2026-02-02 release: web 3.5.0 released\n2026-02-09 release: web 3.6.0 released\n2026-02-10 release: ios 4.3.0 released\n2026-02-11 release: android 5.3.0 released\n2026-02-16 release: web 3.7.0 released\n2026-02-23 release: web 3.8.0 released\n2026-02-24 release: ios 4.4.0 released\n2026-02-25 release: android 5.4.0 released\n2026-03-02 release: web 3.9.0 released\n2026-03-09 release: web 3.10.0 released\n2026-03-10 release: ios 4.5.0 released\n2026-03-11 release: android 5.5.0 released\n2026-03-16 release: web 3.11.0 released\n2026-03-23 release: web 3.12.0 released\n2026-03-24 release: ios 4.6.0 released\n2026-03-25 release: android 5.6.0 released\nincidents are not annotations: search postmortem documents for them",
+   "table": [
+    {
+     "date": "2026-02-02",
+     "kind": "release",
+     "title": "web 3.5.0 released",
+     "platform": "web",
+     "app_version": "3.5.0"
+    },
+    {
+     "date": "2026-02-09",
+     "kind": "release",
+     "title": "web 3.6.0 released",
+     "platform": "web",
+     "app_version": "3.6.0"
+    },
+    {
+     "date": "2026-02-10",
+     "kind": "release",
+     "title": "ios 4.3.0 released",
+     "platform": "ios",
+     "app_version": "4.3.0"
+    },
+    {
+     "date": "2026-02-11",
+     "kind": "release",
+     "title": "android 5.3.0 released",
+     "platform": "android",
+     "app_version": "5.3.0"
+    },
+    {
+     "date": "2026-02-16",
+     "kind": "release",
+     "title": "web 3.7.0 released",
+     "platform": "web",
+     "app_version": "3.7.0"
+    },
+    {
+     "date": "2026-02-23",
+     "kind": "release",
+     "title": "web 3.8.0 released",
+     "platform": "web",
+     "app_version": "3.8.0"
+    },
+    {
+     "date": "2026-02-24",
+     "kind": "release",
+     "title": "ios 4.4.0 released",
+     "platform": "ios",
+     "app_version": "4.4.0"
+    },
+    {
+     "date": "2026-02-25",
+     "kind": "release",
+     "title": "android 5.4.0 released",
+     "platform": "android",
+     "app_version": "5.4.0"
+    },
+    {
+     "date": "2026-03-02",
+     "kind": "release",
+     "title": "web 3.9.0 released",
+     "platform": "web",
+     "app_version": "3.9.0"
+    },
+    {
+     "date": "2026-03-09",
+     "kind": "release",
+     "title": "web 3.10.0 released",
+     "platform": "web",
+     "app_version": "3.10.0"
+    },
+    {
+     "date": "2026-03-10",
+     "kind": "release",
+     "title": "ios 4.5.0 released",
+     "platform": "ios",
+     "app_version": "4.5.0"
+    },
+    {
+     "date": "2026-03-11",
+     "kind": "release",
+     "title": "android 5.5.0 released",
+     "platform": "android",
+     "app_version": "5.5.0"
+    },
+    {
+     "date": "2026-03-16",
+     "kind": "release",
+     "title": "web 3.11.0 released",
+     "platform": "web",
+     "app_version": "3.11.0"
+    },
+    {
+     "date": "2026-03-23",
+     "kind": "release",
+     "title": "web 3.12.0 released",
+     "platform": "web",
+     "app_version": "3.12.0"
+    },
+    {
+     "date": "2026-03-24",
+     "kind": "release",
+     "title": "ios 4.6.0 released",
+     "platform": "ios",
+     "app_version": "4.6.0"
+    },
+    {
+     "date": "2026-03-25",
+     "kind": "release",
+     "title": "android 5.6.0 released",
+     "platform": "android",
+     "app_version": "5.6.0"
+    }
+   ],
+   "sql": null,
+   "sources": []
+  },
+  {
+   "id": "E3",
+   "tool": "search_docs",
+   "args": {
+    "query": "export success rate drop March 2026",
+    "filters": {
+     "date_from": "2026-02-01",
+     "date_to": "2026-03-31",
+     "doc_type": [
+      "release_notes",
+      "postmortem",
+      "support_ticket",
+      "analysis"
+     ]
+    },
+    "k": 10
+   },
+   "purpose": "Search for documentation about export issues, regressions, or incidents in the relevant timeframe",
+   "round": 1,
+   "summary": "10 chunks for 'export success rate drop March 2026' with {'doc_type': ['release_notes', 'postmortem', 'support_ticket', 'analysis'], 'date_from': '2026-02-01', 'date_to': '2026-03-31'}\n\n[analysis-export-reliability-baseline] Export reliability baseline (analysis, 2026-02-18, status current) section 'Method':\nExport reliability baseline\n## Method\nData was pulled from the product analytics pipeline for the window 2026-01-01 to 2026-02-15. The event pair export_started and export_completed defines the denominator and numerator for feature_success_rate. Only sessions where f_export was invoked are included. Platform attribution follows the client that emitted export_started. Export_failed events were examined qualitatively to categorize failure reasons; no sampling was applied. Confidence intervals are not reported because the population of export attempts in the window is treated as the complete set for baseline purposes.\n\n[analysis-export-reliability-baseline] Export reliability baseline (analysis, 2026-02-18, status current) section 'Summary':\nExport reliability baseline\n## Summary\nThis document establishes a baseline for the feature_success_rate of f_export across the three supported platforms during the period 2026-01-01 through 2026-02-15. The metric is defined as export_completed events divided by export_started events. Overall success rates are high and tightly clustered: Android at 96.0% (2,224 attempts), iOS at 96.4% (2,142 attempts), and web at 95.8% (4,452 attempts). Failures are recorded as export_failed events; the dominant failure mode is timeout on very large items. These figures provide a reference point for the upcoming mobile export improvements.\n\n[analysis-2026-01-engagement-review] January 2026 engagement review (analysis, 2026-02-04, status current) section 'Summary':\nJanuary 2026 engagement review\n## Summary\nJanuary 2026 showed stable engagement across the product. Using the version 1 definition of active_users, we recorded 1,891 monthly active users, with a daily average of 280. All four core features \u2014 Editor, Search, Export, and Sharing \u2014 saw completion volumes above one thousand users. Export led on success rate at 96.3%, while Search remained the lowest at 70.0%. The gap between the highest and lowest success rates is notable and warrants continued monitoring. No major incidents or releases occurred during the month that would confound interpretation.\n\n[analysis-2026-01-engagement-review] January 2026 engagement review (analysis, 2026-02-04, status current) section 'Feature usage':\nJanuary 2026 engagement review\n## Feature usage\nEditor recorded 1,492 completing users with a success rate of 84.6%. The feature remains the most widely adopted of the four. Search saw 1,134 completing users at a 70.0% success rate, the lowest of the set. Export achieved 1,233 completing users at 96.3%, the highest success rate and a figure that has held above 95% for six consecutive months. Sharing logged 1,064 completing users at 75.5%.\n\nSuccess rate here is defined as the proportion of initiated sessions that reach a documented completion event without error or abandonment. The denominator includes all sessions where the feature entry point was triggered. Differences in session length and complexity across features mean these rates are not directly comparable, but the rank ordering has been stable for several quarters.\n\nQualitative feedback from the support inbox, summarized by Luis O ...\n\n[analysis-2026-01-engagement-review] January 2026 engagement review (analysis, 2026-02-04, status current) section 'Next steps':\nJanuary 2026 engagement review\n## Next steps\n1. Validate the version 2 active_users definition against January data and report the delta to stakeholders by mid-February.\n2. Prioritize a Search usability audit; engage the UX research team to run a focused study on query formulation errors.\n3. Continue the high-frequency Export monitoring cadence; the current success rate leaves little headroom for regression.\n4. Schedule a deep-dive with the Sharing product manager to understand whether the 75.5% rate reflects a ceiling effect or addressable drop-off points.\n5. Share this review with the broader analytics guild at the next sync; invite comments on whether the version 1 definition should be retired in favor of version 2 for future monthly reviews.\n\n[release-notes-android-2026-03] Android release notes: March 2026 (release_notes, 2026-03-25, status current) section 'Version 5.5.0':\nAndroid release notes: March 2026\n## Version 5.5.0\nReleased 2026-03-11. The export pipeline was rebuilt so PDFs are rendered locally on the device, cutting export time by roughly half for typical workspaces. The workspace toolbar icons received a visual refresh, aligning them with the updated design system and improving tap target clarity. Engineers Maya Patel and Luis Ortega led the pipeline rewrite, while designer Priya Nair coordinated the icon update.\n\n[analysis-export-reliability-baseline] Export reliability baseline (analysis, 2026-02-18, status current) section 'Results by platform':\nExport reliability baseline\n## Results by platform\n### Android\nOf 2,224 export_started events on Android, 96.0% reached export_completed. The remaining attempts generated export_failed events. Review of a random subset of failures shows the majority are timeouts triggered when the export payload exceeds the client-side processing budget for very large items.\n\n### iOS\niOS recorded 2,142 export_started events with a 96.4% success rate, the highest of the three platforms. The failure pattern mirrors Android: export_failed events are predominantly timeouts on very large items. The slightly higher success rate may reflect differences in background-task handling or memory limits, but the sample is not large enough to claim statistical significance.\n\n### Web\nWeb accounted for the largest volume at 4,452 export_started events and a 95.8% success rate. The failure distribution is consistent with  ...\n\n[analysis-export-reliability-baseline] Export reliability baseline (analysis, 2026-02-18, status current) section 'Implications':\nExport reliability baseline\n## Implications\nThe baseline shows that f_export is already reliable across all platforms, with success rates above 95% and a consistent failure mode. The upcoming mobile export work should target the timeout failure class\u2014particularly for very large items\u2014rather than broad reliability gains. Any improvement that raises the mobile success rates toward the web volume baseline (4,452 attempts) without regressing web performance will be measurable against these figures. Because the failure mode is shared, a single architectural change (for example, streaming or chunked export) could benefit both mobile platforms simultaneously. The team should instrument export_failed with a payload-size bucket to quantify the impact of future changes on the timeout cohort.\n\n[release-notes-web-2026-03] Web release notes: March 2026 (release_notes, 2026-03-30, status current) section 'Version 3.13.0':\nWeb release notes: March 2026\n## Version 3.13.0\nReleased 2026-03-30. Search becomes more forgiving, export visibility improves, and language coverage expands.\n\n- Search now matches partial words, so typing \u201cproj\u201d returns results for \u201cproject\u201d, \u201cprojection\u201d, and \u201cprojector\u201d.  \n- Export progress appears in the notification centre, giving users a real\u2011time status bar and completion alert without leaving the workspace.  \n- Updated translations add missing strings for German, Spanish, and Japanese, and correct pluralization rules for several UI components.\n\n[ticket-2026-03-18-004] Support ticket #4104: Export failed three times today, works on the website (support_ticket, 2026-03-18, status current) section 'Resolution':\nSupport ticket #4104: Export failed three times today, works on the website\n## Resolution\nThe customer can currently export successfully via the web app. A fix for the Android export pipeline is being prioritized for the next release cycle. I will follow up once a patch is available and verify the resolution with the customer.",
+   "table": [
+    {
+     "chunk_id": "analysis-export-reliability-baseline#1",
+     "doc_id": "analysis-export-reliability-baseline",
+     "title": "Export reliability baseline",
+     "doc_type": "analysis",
+     "date": "2026-02-18",
+     "status": "current",
+     "heading": "Method",
+     "text": "Export reliability baseline\n## Method\nData was pulled from the product analytics pipeline for the window 2026-01-01 to 2026-02-15. The event pair export_started and export_completed defines the denominator and numerator for feature_success_rate. Only sessions where f_export was invoked are included. Platform attribution follows the client that emitted export_started. Export_failed events were examined qualitatively to categorize failure reasons; no sampling was applied. Confidence intervals are not reported because the population of export attempts in the window is treated as the complete set for baseline purposes.",
+     "score": -2.648270606994629
+    },
+    {
+     "chunk_id": "analysis-export-reliability-baseline#0",
+     "doc_id": "analysis-export-reliability-baseline",
+     "title": "Export reliability baseline",
+     "doc_type": "analysis",
+     "date": "2026-02-18",
+     "status": "current",
+     "heading": "Summary",
+     "text": "Export reliability baseline\n## Summary\nThis document establishes a baseline for the feature_success_rate of f_export across the three supported platforms during the period 2026-01-01 through 2026-02-15. The metric is defined as export_completed events divided by export_started events. Overall success rates are high and tightly clustered: Android at 96.0% (2,224 attempts), iOS at 96.4% (2,142 attempts), and web at 95.8% (4,452 attempts). Failures are recorded as export_failed events; the dominant failure mode is timeout on very large items. These figures provide a reference point for the upcoming mobile export improvements.",
+     "score": -2.7445945739746094
+    },
+    {
+     "chunk_id": "analysis-2026-01-engagement-review#0",
+     "doc_id": "analysis-2026-01-engagement-review",
+     "title": "January 2026 engagement review",
+     "doc_type": "analysis",
+     "date": "2026-02-04",
+     "status": "current",
+     "heading": "Summary",
+     "text": "January 2026 engagement review\n## Summary\nJanuary 2026 showed stable engagement across the product. Using the version 1 definition of active_users, we recorded 1,891 monthly active users, with a daily average of 280. All four core features \u2014 Editor, Search, Export, and Sharing \u2014 saw completion volumes above one thousand users. Export led on success rate at 96.3%, while Search remained the lowest at 70.0%. The gap between the highest and lowest success rates is notable and warrants continued monitoring. No major incidents or releases occurred during the month that would confound interpretation.",
+     "score": -2.830660820007324
+    },
+    {
+     "chunk_id": "analysis-2026-01-engagement-review#2",
+     "doc_id": "analysis-2026-01-engagement-review",
+     "title": "January 2026 engagement review",
+     "doc_type": "analysis",
+     "date": "2026-02-04",
+     "status": "current",
+     "heading": "Feature usage",
+     "text": "January 2026 engagement review\n## Feature usage\nEditor recorded 1,492 completing users with a success rate of 84.6%. The feature remains the most widely adopted of the four. Search saw 1,134 completing users at a 70.0% success rate, the lowest of the set. Export achieved 1,233 completing users at 96.3%, the highest success rate and a figure that has held above 95% for six consecutive months. Sharing logged 1,064 completing users at 75.5%.\n\nSuccess rate here is defined as the proportion of initiated sessions that reach a documented completion event without error or abandonment. The denominator includes all sessions where the feature entry point was triggered. Differences in session length and complexity across features mean these rates are not directly comparable, but the rank ordering has been stable for several quarters.\n\nQualitative feedback from the support inbox, summarized by Luis Ortega, suggests that Search failures often stem from query syntax confusion rather than backend latency. Editor non-completions correlate with large document loads, a pattern the performance team is profiling. Export and Sharing show minimal friction in the logs; the few failures that do appear are typically permission-related.",
+     "score": -2.905219554901123
+    },
+    {
+     "chunk_id": "analysis-2026-01-engagement-review#3",
+     "doc_id": "analysis-2026-01-engagement-review",
+     "title": "January 2026 engagement review",
+     "doc_type": "analysis",
+     "date": "2026-02-04",
+     "status": "current",
+     "heading": "Next steps",
+     "text": "January 2026 engagement review\n## Next steps\n1. Validate the version 2 active_users definition against January data and report the delta to stakeholders by mid-February.\n2. Prioritize a Search usability audit; engage the UX research team to run a focused study on query formulation errors.\n3. Continue the high-frequency Export monitoring cadence; the current success rate leaves little headroom for regression.\n4. Schedule a deep-dive with the Sharing product manager to understand whether the 75.5% rate reflects a ceiling effect or addressable drop-off points.\n5. Share this review with the broader analytics guild at the next sync; invite comments on whether the version 1 definition should be retired in favor of version 2 for future monthly reviews.",
+     "score": -2.9247617721557617
+    },
+    {
+     "chunk_id": "release-notes-android-2026-03#0",
+     "doc_id": "release-notes-android-2026-03",
+     "title": "Android release notes: March 2026",
+     "doc_type": "release_notes",
+     "date": "2026-03-25",
+     "status": "current",
+     "heading": "Version 5.5.0",
+     "text": "Android release notes: March 2026\n## Version 5.5.0\nReleased 2026-03-11. The export pipeline was rebuilt so PDFs are rendered locally on the device, cutting export time by roughly half for typical workspaces. The workspace toolbar icons received a visual refresh, aligning them with the updated design system and improving tap target clarity. Engineers Maya Patel and Luis Ortega led the pipeline rewrite, while designer Priya Nair coordinated the icon update.",
+     "score": -3.0740742683410645
+    },
+    {
+     "chunk_id": "analysis-export-reliability-baseline#2",
+     "doc_id": "analysis-export-reliability-baseline",
+     "title": "Export reliability baseline",
+     "doc_type": "analysis",
+     "date": "2026-02-18",
+     "status": "current",
+     "heading": "Results by platform",
+     "text": "Export reliability baseline\n## Results by platform\n### Android\nOf 2,224 export_started events on Android, 96.0% reached export_completed. The remaining attempts generated export_failed events. Review of a random subset of failures shows the majority are timeouts triggered when the export payload exceeds the client-side processing budget for very large items.\n\n### iOS\niOS recorded 2,142 export_started events with a 96.4% success rate, the highest of the three platforms. The failure pattern mirrors Android: export_failed events are predominantly timeouts on very large items. The slightly higher success rate may reflect differences in background-task handling or memory limits, but the sample is not large enough to claim statistical significance.\n\n### Web\nWeb accounted for the largest volume at 4,452 export_started events and a 95.8% success rate. The failure distribution is consistent with mobile: export_failed events are largely timeouts on very large items. The marginally lower rate may be influenced by browser tab throttling or network variability, though the difference is small in absolute terms.",
+     "score": -3.106032133102417
+    },
+    {
+     "chunk_id": "analysis-export-reliability-baseline#3",
+     "doc_id": "analysis-export-reliability-baseline",
+     "title": "Export reliability baseline",
+     "doc_type": "analysis",
+     "date": "2026-02-18",
+     "status": "current",
+     "heading": "Implications",
+     "text": "Export reliability baseline\n## Implications\nThe baseline shows that f_export is already reliable across all platforms, with success rates above 95% and a consistent failure mode. The upcoming mobile export work should target the timeout failure class\u2014particularly for very large items\u2014rather than broad reliability gains. Any improvement that raises the mobile success rates toward the web volume baseline (4,452 attempts) without regressing web performance will be measurable against these figures. Because the failure mode is shared, a single architectural change (for example, streaming or chunked export) could benefit both mobile platforms simultaneously. The team should instrument export_failed with a payload-size bucket to quantify the impact of future changes on the timeout cohort.",
+     "score": -3.1300923824310303
+    },
+    {
+     "chunk_id": "release-notes-web-2026-03#4",
+     "doc_id": "release-notes-web-2026-03",
+     "title": "Web release notes: March 2026",
+     "doc_type": "release_notes",
+     "date": "2026-03-30",
+     "status": "current",
+     "heading": "Version 3.13.0",
+     "text": "Web release notes: March 2026\n## Version 3.13.0\nReleased 2026-03-30. Search becomes more forgiving, export visibility improves, and language coverage expands.\n\n- Search now matches partial words, so typing \u201cproj\u201d returns results for \u201cproject\u201d, \u201cprojection\u201d, and \u201cprojector\u201d.  \n- Export progress appears in the notification centre, giving users a real\u2011time status bar and completion alert without leaving the workspace.  \n- Updated translations add missing strings for German, Spanish, and Japanese, and correct pluralization rules for several UI components.",
+     "score": -3.145555257797241
+    },
+    {
+     "chunk_id": "ticket-2026-03-18-004#2",
+     "doc_id": "ticket-2026-03-18-004",
+     "title": "Support ticket #4104: Export failed three times today, works on the website",
+     "doc_type": "support_ticket",
+     "date": "2026-03-18",
+     "status": "current",
+     "heading": "Resolution",
+     "text": "Support ticket #4104: Export failed three times today, works on the website\n## Resolution\nThe customer can currently export successfully via the web app. A fix for the Android export pipeline is being prioritized for the next release cycle. I will follow up once a patch is available and verify the resolution with the customer.",
+     "score": -3.145787000656128
+    }
+   ],
+   "sql": null,
+   "sources": [
+    "analysis-export-reliability-baseline",
+    "analysis-2026-01-engagement-review",
+    "release-notes-android-2026-03",
+    "release-notes-web-2026-03",
+    "ticket-2026-03-18-004"
+   ]
+  },
+  {
+   "id": "E4",
+   "tool": "drill_down",
+   "args": {
+    "metric": "feature_success_rate",
+    "feature": "f_export",
+    "period_a": [
+     "2026-02-26",
+     "2026-03-11"
+    ],
+    "period_b": [
+     "2026-03-12",
+     "2026-03-25"
+    ],
+    "dimension": "platform"
+   },
+   "purpose": "Identify which platform(s) drove the export success rate drop starting 2026-03-12",
+   "round": 2,
+   "summary": "feature_success_rate by platform: 95.7% in 2026-02-26 to 2026-03-11, 88.9% in 2026-03-12 to 2026-03-25 (change -6.8 points)\nsegments add up to the total change: yes\nmix effect +0.2 points, rate effect -6.9 points\nplatform | value_a | value_b | share_a | share_b | mix_effect | rate_effect | contribution | share_of_change\nandroid | 94.7% | 69.3% | 27.0% | 25.9% | +0.1 points | -6.7 points | -6.6 points | 97.5%\nweb | 96.3% | 95.9% | 49.1% | 51.3% | +0.1 points | -0.2 points | -0.1 points | 2.0%\nios | 95.6% | 95.6% | 23.9% | 22.8% | +0.0 points | +0.0 points | +0.0 points | 0.5%",
+   "table": [
+    {
+     "platform": "android",
+     "value_a": 0.9469413233458177,
+     "value_b": 0.6930579460699943,
+     "share_a": 0.2704710450785075,
+     "share_b": 0.2593364082725785,
+     "mix_effect": 0.0011492016555397391,
+     "rate_effect": -0.06725465278133849,
+     "contribution": -0.06610545112579876,
+     "share_of_change": 0.9748033682852248
+    },
+    {
+     "platform": "web",
+     "value_a": 0.9631922944616443,
+     "value_b": 0.9588167053364269,
+     "share_a": 0.49079858179976366,
+     "share_b": 0.5130188959976194,
+     "mix_effect": 0.0008398221795048846,
+     "rate_effect": -0.002196146419776697,
+     "contribution": -0.0013563242402718123,
+     "share_of_change": 0.02000061137753692
+    },
+    {
+     "platform": "ios",
+     "value_a": 0.9561527581329562,
+     "value_b": 0.9562091503267974,
+     "share_a": 0.23873037312172884,
+     "share_b": 0.22764469572980212,
+     "mix_effect": -0.0003655136020988897,
+     "rate_effect": 1.3149956642697906e-05,
+     "contribution": -0.0003523636454561918,
+     "share_of_change": 0.005196020337238205
+    }
+   ],
+   "sql": "-- baseline\nSELECT s.platform AS platform, count(*) FILTER (WHERE s.event_name = 'export_completed') AS numerator, count(*) FILTER (WHERE s.event_name = 'export_started') AS denominator, count(*) FILTER (WHERE s.event_name = 'export_completed') / nullif(count(*) FILTER (WHERE s.event_name = 'export_started'), 0) AS value\nFROM events s\nWHERE s.feature_id = 'f_export'\n  AND CAST(s.event_ts AS DATE) BETWEEN DATE '2026-02-26' AND DATE '2026-03-11'\n  AND s.date BETWEEN DATE '2026-02-25' AND DATE '2026-03-11'\n  AND ((s.event_name = 'export_completed') OR (s.event_name = 'export_started'))\nGROUP BY ALL\nORDER BY ALL;\n\n-- comparison\nSELECT s.platform AS platform, count(*) FILTER (WHERE s.event_name = 'export_completed') AS numerator, count(*) FILTER (WHERE s.event_name = 'export_started') AS denominator, count(*) FILTER (WHERE s.event_name = 'export_completed') / nullif(count(*) FILTER (WHERE s.event_name = 'export_started'), 0) AS value\nFROM events s\nWHERE s.feature_id = 'f_export'\n  AND CAST(s.event_ts AS DATE) BETWEEN DATE '2026-03-12' AND DATE '2026-03-25'\n  AND s.date BETWEEN DATE '2026-03-11' AND DATE '2026-03-25'\n  AND ((s.event_name = 'export_completed') OR (s.event_name = 'export_started'))\nGROUP BY ALL\nORDER BY ALL;",
+   "sources": []
+  },
+  {
+   "id": "E5",
+   "tool": "drill_down",
+   "args": {
+    "metric": "feature_success_rate",
+    "feature": "f_export",
+    "period_a": [
+     "2026-02-26",
+     "2026-03-11"
+    ],
+    "period_b": [
+     "2026-03-12",
+     "2026-03-25"
+    ],
+    "dimension": "app_version"
+   },
+   "purpose": "See if a specific app version (likely from the releases on 2026-03-09 to 2026-03-11) explains the drop",
+   "round": 2,
+   "summary": "feature_success_rate by app_version: 95.7% in 2026-02-26 to 2026-03-11, 88.9% in 2026-03-12 to 2026-03-25 (change -6.8 points)\nsegments add up to the total change: yes\nmix effect -6.6 points, rate effect -0.2 points\napp_version | value_a | value_b | share_a | share_b | mix_effect | rate_effect | contribution | share_of_change\n5.5.0 | 68.8% | 61.3% | 0.3% | 20.1% | -5.4 points | -0.8 points | -6.2 points | 90.9%\n3.11.0 | None | 96.2% | 0.0% | 25.5% | +1.0 points | +0.0 points | +1.0 points | -14.6%\n3.9.0 | 96.4% | 100.0% | 24.2% | 0.0% | -1.4 points | +0.4 points | -1.0 points | 14.5%\n3.8.0 | 96.6% | None | 14.3% | 0.0% | -0.6 points | +0.0 points | -0.6 points | 9.0%\n4.5.0 | 98.2% | 95.3% | 1.0% | 17.9% | +0.8 points | -0.3 points | +0.5 points | -7.1%\n4.4.0 | 95.7% | 97.0% | 18.8% | 4.0% | -0.6 points | +0.1 points | -0.4 points | 6.6%\n3.12.0 | None | 96.3% | 0.0% | 10.8% | +0.4 points | +0.0 points | +0.4 points | -6.3%\n5.3.0 | 97.1% | None | 5.9% | 0.0% | -0.3 points | +0.0 points | -0.3 points | 4.2%\n5.4.0 | 94.3% | 96.9% | 20.9% | 5.7% | -0.5 points | +0.3 points | -0.2 points | 2.4%\n4.3.0 | 94.6% | None | 4.1% | 0.0% | -0.1 points | +0.0 points | -0.1 points | 1.4%\n3.10.0 | 95.8% | 95.0% | 10.5% | 15.0% | +0.1 points | -0.1 points | +0.0 points | -0.6%\n4.6.0 | None | 95.2% | 0.0% | 0.9% | +0.0 points | +0.0 points | +0.0 points | -0.4%\n5.6.0 | None | 90.0% | 0.0% | 0.1% | +0.0 points | +0.0 points | +0.0 points | 0.1%\n3.7.0 | 100.0% | None | 0.0% | 0.0% | +0.0 points | +0.0 points | +0.0 points | 0.0%",
+   "table": [
+    {
+     "app_version": "5.5.0",
+     "value_a": 0.6875,
+     "value_b": 0.6130467012601928,
+     "share_a": 0.0027013337835556307,
+     "share_b": 0.20071417943758368,
+     "mix_effect": -0.05404481543815948,
+     "rate_effect": -0.007572477987082345,
+     "contribution": -0.061617293425241824,
+     "share_of_change": 0.9086201538998879
+    },
+    {
+     "app_version": "3.11.0",
+     "value_a": null,
+     "value_b": 0.9620548744892002,
+     "share_a": 0.0,
+     "share_b": 0.2548727867876804,
+     "mix_effect": 0.009900690865445852,
+     "rate_effect": 0.0,
+     "contribution": 0.009900690865445852,
+     "share_of_change": -0.1459974425652293
+    },
+    {
+     "app_version": "3.9.0",
+     "value_a": 0.9637883008356546,
+     "value_b": 1.0,
+     "share_a": 0.24244470707411783,
+     "share_b": 0.00029757476565987203,
+     "mix_effect": -0.014210378728371019,
+     "rate_effect": 0.004395055242224388,
+     "contribution": -0.00981532348614663,
+     "share_of_change": 0.1447385991950479
+    },
+    {
+     "app_version": "3.8.0",
+     "value_a": 0.9658018867924528,
+     "value_b": null,
+     "share_a": 0.1431706905284484,
+     "share_b": 0.0,
+     "mix_effect": -0.006098016264580998,
+     "rate_effect": 0.0,
+     "contribution": -0.006098016264580998,
+     "share_of_change": 0.08992249040490634
+    },
+    {
+     "app_version": "4.5.0",
+     "value_a": 0.9824561403508771,
+     "value_b": 0.9533721898417985,
+     "share_a": 0.009623501603916933,
+     "share_b": 0.17869364677875316,
+     "mix_effect": 0.007558265355928809,
+     "rate_effect": -0.0027385033117861973,
+     "contribution": 0.0048197620441426114,
+     "share_of_change": -0.0710731141675834
+    },
+    {
+     "app_version": "4.4.0",
+     "value_a": 0.95695067264574,
+     "value_b": 0.9700374531835206,
+     "share_a": 0.188249198041533,
+     "share_b": 0.03972623121559292,
+     "mix_effect": -0.0059832189399321965,
+     "rate_effect": 0.0014917322053471752,
+     "contribution": -0.0044914867345850215,
+     "share_of_change": 0.0662323049448667
+    },
+    {
+     "app_version": "3.12.0",
+     "value_a": null,
+     "value_b": 0.9629120879120879,
+     "share_a": 0.0,
+     "share_b": 0.10831721470019343,
+     "mix_effect": 0.0043005000947400965,
+     "rate_effect": 0.0,
+     "contribution": 0.0043005000947400965,
+     "share_of_change": -0.06341598016910775
+    },
+    {
+     "app_version": "5.3.0",
+     "value_a": 0.9712643678160919,
+     "value_b": null,
+     "share_a": 0.058754009792334964,
+     "share_b": 0.0,
+     "mix_effect": -0.002823430470244595,
+     "rate_effect": 0.0,
+     "contribution": -0.002823430470244595,
+     "share_of_change": 0.04163483473210035
+    },
+    {
+     "app_version": "5.4.0",
+     "value_a": 0.9434571890145396,
+     "value_b": 0.96875,
+     "share_a": 0.20901570150261692,
+     "share_b": 0.057134355006695434,
+     "mix_effect": -0.004996036321253267,
+     "rate_effect": 0.0033658415365298254,
+     "contribution": -0.0016301947847234413,
+     "share_of_change": 0.02403915774034008
+    },
+    {
+     "app_version": "4.3.0",
+     "value_a": 0.9462809917355371,
+     "value_b": null,
+     "share_a": 0.04085767347627891,
+     "share_b": 0.0,
+     "mix_effect": -0.0009426574174184661,
+     "rate_effect": 0.0,
+     "contribution": -0.0009426574174184661,
+     "share_of_change": 0.013900602900204001
+    },
+    {
+     "app_version": "3.10.0",
+     "value_a": 0.9581320450885669,
+     "value_b": 0.9502487562189055,
+     "share_a": 0.10484551747425291,
+     "share_b": 0.1495313197440857,
+     "mix_effect": 0.001384417273690594,
+     "rate_effect": -0.0010026630447714975,
+     "contribution": 0.00038175422891909656,
+     "share_of_change": -0.00562941938780949
+    },
+    {
+     "app_version": "4.6.0",
+     "value_a": null,
+     "value_b": 0.9516129032258065,
+     "share_a": 0.0,
+     "share_b": 0.009224817735456033,
+     "mix_effect": 0.0002620184624046961,
+     "rate_effect": 0.0,
+     "contribution": 0.0002620184624046961,
+     "share_of_change": -0.003863773340249286
+    },
+    {
+     "app_version": "5.6.0",
+     "value_a": null,
+     "value_b": 0.9,
+     "share_a": 0.0,
+     "share_b": 0.00148787382829936,
+     "mix_effect": -3.453244558888699e-05,
+     "rate_effect": 0.0,
+     "contribution": -3.453244558888699e-05,
+     "share_of_change": 0.0005092219128966205
+    },
+    {
+     "app_version": "3.7.0",
+     "value_a": 1.0,
+     "value_b": null,
+     "share_a": 0.00033766672294445384,
+     "share_b": 0.0,
+     "mix_effect": -2.592967864923486e-05,
+     "rate_effect": 0.0,
+     "contribution": -2.592967864923486e-05,
+     "share_of_change": 0.00038236389972933887
+    }
+   ],
+   "sql": "-- baseline\nSELECT s.app_version AS app_version, count(*) FILTER (WHERE s.event_name = 'export_completed') AS numerator, count(*) FILTER (WHERE s.event_name = 'export_started') AS denominator, count(*) FILTER (WHERE s.event_name = 'export_completed') / nullif(count(*) FILTER (WHERE s.event_name = 'export_started'), 0) AS value\nFROM events s\nWHERE s.feature_id = 'f_export'\n  AND CAST(s.event_ts AS DATE) BETWEEN DATE '2026-02-26' AND DATE '2026-03-11'\n  AND s.date BETWEEN DATE '2026-02-25' AND DATE '2026-03-11'\n  AND ((s.event_name = 'export_completed') OR (s.event_name = 'export_started'))\nGROUP BY ALL\nORDER BY ALL;\n\n-- comparison\nSELECT s.app_version AS app_version, count(*) FILTER (WHERE s.event_name = 'export_completed') AS numerator, count(*) FILTER (WHERE s.event_name = 'export_started') AS denominator, count(*) FILTER (WHERE s.event_name = 'export_completed') / nullif(count(*) FILTER (WHERE s.event_name = 'export_started'), 0) AS value\nFROM events s\nWHERE s.feature_id = 'f_export'\n  AND CAST(s.event_ts AS DATE) BETWEEN DATE '2026-03-12' AND DATE '2026-03-25'\n  AND s.date BETWEEN DATE '2026-03-11' AND DATE '2026-03-25'\n  AND ((s.event_name = 'export_completed') OR (s.event_name = 'export_started'))\nGROUP BY ALL\nORDER BY ALL;",
+   "sources": []
+  },
+  {
+   "id": "E6",
+   "tool": "search_docs",
+   "args": {
+    "query": "export failure regression March 2026",
+    "filters": {
+     "date_from": "2026-03-01",
+     "date_to": "2026-03-31",
+     "doc_type": [
+      "postmortem",
+      "support_ticket",
+      "analysis",
+      "release_notes"
+     ]
+    },
+    "k": 10
+   },
+   "purpose": "Find any documented incidents, postmortems, or support tickets about export failures around the change date",
+   "round": 2,
+   "summary": "10 chunks for 'export failure regression March 2026' with {'doc_type': ['postmortem', 'support_ticket', 'analysis', 'release_notes'], 'date_from': '2026-03-01', 'date_to': '2026-03-31'}\n\n[ticket-2026-03-18-004] Support ticket #4104: Export failed three times today, works on the website (support_ticket, 2026-03-18, status current) section 'Customer report':\nSupport ticket #4104: Export failed three times today, works on the website\n## Customer report\nExport failed three times today, works on the website.\n\n[ticket-2026-03-13-002] Support ticket #4102: Exports stuck at 99% then error, started after updating the app (support_ticket, 2026-03-13, status current) section 'Resolution':\nSupport ticket #4102: Exports stuck at 99% then error, started after updating the app\n## Resolution\nProvided the batch\u2011size workaround and confirmed the customer can complete exports successfully. Ticket remains open while the engineering team reviews the finalization path; will update the customer once a permanent fix is scheduled.\n\n[ticket-2026-03-18-004] Support ticket #4104: Export failed three times today, works on the website (support_ticket, 2026-03-18, status current) section 'Resolution':\nSupport ticket #4104: Export failed three times today, works on the website\n## Resolution\nThe customer can currently export successfully via the web app. A fix for the Android export pipeline is being prioritized for the next release cycle. I will follow up once a patch is available and verify the resolution with the customer.\n\n[release-notes-android-2026-03] Android release notes: March 2026 (release_notes, 2026-03-25, status current) section 'Version 5.5.0':\nAndroid release notes: March 2026\n## Version 5.5.0\nReleased 2026-03-11. The export pipeline was rebuilt so PDFs are rendered locally on the device, cutting export time by roughly half for typical workspaces. The workspace toolbar icons received a visual refresh, aligning them with the updated design system and improving tap target clarity. Engineers Maya Patel and Luis Ortega led the pipeline rewrite, while designer Priya Nair coordinated the icon update.\n\n[release-notes-web-2026-03] Web release notes: March 2026 (release_notes, 2026-03-30, status current) section 'Version 3.13.0':\nWeb release notes: March 2026\n## Version 3.13.0\nReleased 2026-03-30. Search becomes more forgiving, export visibility improves, and language coverage expands.\n\n- Search now matches partial words, so typing \u201cproj\u201d returns results for \u201cproject\u201d, \u201cprojection\u201d, and \u201cprojector\u201d.  \n- Export progress appears in the notification centre, giving users a real\u2011time status bar and completion alert without leaving the workspace.  \n- Updated translations add missing strings for German, Spanish, and Japanese, and correct pluralization rules for several UI components.\n\n[ticket-2026-03-18-004] Support ticket #4104: Export failed three times today, works on the website (support_ticket, 2026-03-18, status current) section 'Agent notes':\nSupport ticket #4104: Export failed three times today, works on the website\n## Agent notes\nThe customer reported the issue on an Android device running the app at version 5.5.0. I reviewed the export error logs from the past 24 hours and saw repeated timeout entries when the background job attempted to package the workspace data. I asked the customer to confirm the file size and network conditions; they described a moderate-sized project on a stable Wi\u2011Fi connection. I reproduced the flow on a test device with the same build and observed the same failure pattern. As a temporary workaround, I suggested using the web interface to complete the export, which the customer confirmed succeeds. I also cleared the local cache and had them retry, but the error persisted. The case has been escalated to the mobile engineering team for deeper investigation into the background task scheduler.\n\n[release-notes-ios-2026-03] iOS release notes: March 2026 (release_notes, 2026-03-24, status current) section 'Version 4.6.0':\niOS release notes: March 2026\n## Version 4.6.0\nReleased on 2026-03-24. The release adds visibility to long\u2011running exports: progress now appears in the notification centre, letting users track completion without keeping the app open. The template gallery expands with twelve new designs covering project kickoffs, retrospectives, and client presentations, giving teams a faster start on common workflows. Under the hood, performance improvements reduce cold\u2011start time and smooth scrolling in large workspaces. QA lead Marco Ruiz confirmed the changes on iOS 17 and iOS 18 beta builds.\n\n[ticket-2026-03-20-005] Support ticket #4105: Client deliverable blocked: Android export keeps failing (support_ticket, 2026-03-20, status current) section 'Agent notes':\nSupport ticket #4105: Client deliverable blocked: Android export keeps failing\n## Agent notes\nChecked the export logs on the device and saw a generic timeout. Verified network connectivity, storage permissions, and cleared the app cache; all appear normal. Reproduced the failure on a second test phone running the same build. Consulted Sam from the mobile team and Alex from backend; both suggested exporting via the web client as a temporary workaround. Sent step\u2011by\u2011step instructions and a short screen\u2011record video.\n\n[ticket-2026-03-12-001] Support ticket #4101: PDF export fails with 'Export failed' after a few seconds (support_ticket, 2026-03-12, status current) section 'Agent notes':\nSupport ticket #4101: PDF export fails with 'Export failed' after a few seconds\n## Agent notes\nChecked the device logs after the customer reproduced the issue. Verified that the export dialog opens and the progress bar reaches roughly 30\u202f% before the error appears. Confirmed the same behavior on a test device running the same build. Also tested the flow on iOS with the identical build and the export succeeded, indicating the problem is platform\u2011specific. No network errors or storage\u2011permission denials were logged. Offered a temporary workaround: use the web app to generate the PDF, or export the page as an image and convert it locally. Escalated the ticket to the mobile team (Sam) for deeper investigation and added a note to revisit the export pipeline.\n\n[ticket-2026-03-13-002] Support ticket #4102: Exports stuck at 99% then error, started after updating the app (support_ticket, 2026-03-13, status current) section 'Agent notes':\nSupport ticket #4102: Exports stuck at 99% then error, started after updating the app\n## Agent notes\nChecked the export logs on the device and saw the process pause at the finalization step. Verified network connectivity, cleared the app cache, and asked the customer to retry on a stable Wi\u2011Fi connection. Suggested exporting smaller batches as a temporary workaround. Escalated the behavior to the mobile team (Maria, lead engineer) for deeper investigation. No other device or OS changes were reported.",
+   "table": [
+    {
+     "chunk_id": "ticket-2026-03-18-004#0",
+     "doc_id": "ticket-2026-03-18-004",
+     "title": "Support ticket #4104: Export failed three times today, works on the website",
+     "doc_type": "support_ticket",
+     "date": "2026-03-18",
+     "status": "current",
+     "heading": "Customer report",
+     "text": "Support ticket #4104: Export failed three times today, works on the website\n## Customer report\nExport failed three times today, works on the website.",
+     "score": -2.9195728302001953
+    },
+    {
+     "chunk_id": "ticket-2026-03-13-002#2",
+     "doc_id": "ticket-2026-03-13-002",
+     "title": "Support ticket #4102: Exports stuck at 99% then error, started after updating the app",
+     "doc_type": "support_ticket",
+     "date": "2026-03-13",
+     "status": "current",
+     "heading": "Resolution",
+     "text": "Support ticket #4102: Exports stuck at 99% then error, started after updating the app\n## Resolution\nProvided the batch\u2011size workaround and confirmed the customer can complete exports successfully. Ticket remains open while the engineering team reviews the finalization path; will update the customer once a permanent fix is scheduled.",
+     "score": -2.9296112060546875
+    },
+    {
+     "chunk_id": "ticket-2026-03-18-004#2",
+     "doc_id": "ticket-2026-03-18-004",
+     "title": "Support ticket #4104: Export failed three times today, works on the website",
+     "doc_type": "support_ticket",
+     "date": "2026-03-18",
+     "status": "current",
+     "heading": "Resolution",
+     "text": "Support ticket #4104: Export failed three times today, works on the website\n## Resolution\nThe customer can currently export successfully via the web app. A fix for the Android export pipeline is being prioritized for the next release cycle. I will follow up once a patch is available and verify the resolution with the customer.",
+     "score": -2.965085983276367
+    },
+    {
+     "chunk_id": "release-notes-android-2026-03#0",
+     "doc_id": "release-notes-android-2026-03",
+     "title": "Android release notes: March 2026",
+     "doc_type": "release_notes",
+     "date": "2026-03-25",
+     "status": "current",
+     "heading": "Version 5.5.0",
+     "text": "Android release notes: March 2026\n## Version 5.5.0\nReleased 2026-03-11. The export pipeline was rebuilt so PDFs are rendered locally on the device, cutting export time by roughly half for typical workspaces. The workspace toolbar icons received a visual refresh, aligning them with the updated design system and improving tap target clarity. Engineers Maya Patel and Luis Ortega led the pipeline rewrite, while designer Priya Nair coordinated the icon update.",
+     "score": -2.9826157093048096
+    },
+    {
+     "chunk_id": "release-notes-web-2026-03#4",
+     "doc_id": "release-notes-web-2026-03",
+     "title": "Web release notes: March 2026",
+     "doc_type": "release_notes",
+     "date": "2026-03-30",
+     "status": "current",
+     "heading": "Version 3.13.0",
+     "text": "Web release notes: March 2026\n## Version 3.13.0\nReleased 2026-03-30. Search becomes more forgiving, export visibility improves, and language coverage expands.\n\n- Search now matches partial words, so typing \u201cproj\u201d returns results for \u201cproject\u201d, \u201cprojection\u201d, and \u201cprojector\u201d.  \n- Export progress appears in the notification centre, giving users a real\u2011time status bar and completion alert without leaving the workspace.  \n- Updated translations add missing strings for German, Spanish, and Japanese, and correct pluralization rules for several UI components.",
+     "score": -2.9903528690338135
+    },
+    {
+     "chunk_id": "ticket-2026-03-18-004#1",
+     "doc_id": "ticket-2026-03-18-004",
+     "title": "Support ticket #4104: Export failed three times today, works on the website",
+     "doc_type": "support_ticket",
+     "date": "2026-03-18",
+     "status": "current",
+     "heading": "Agent notes",
+     "text": "Support ticket #4104: Export failed three times today, works on the website\n## Agent notes\nThe customer reported the issue on an Android device running the app at version 5.5.0. I reviewed the export error logs from the past 24 hours and saw repeated timeout entries when the background job attempted to package the workspace data. I asked the customer to confirm the file size and network conditions; they described a moderate-sized project on a stable Wi\u2011Fi connection. I reproduced the flow on a test device with the same build and observed the same failure pattern. As a temporary workaround, I suggested using the web interface to complete the export, which the customer confirmed succeeds. I also cleared the local cache and had them retry, but the error persisted. The case has been escalated to the mobile engineering team for deeper investigation into the background task scheduler.",
+     "score": -2.9957404136657715
+    },
+    {
+     "chunk_id": "release-notes-ios-2026-03#1",
+     "doc_id": "release-notes-ios-2026-03",
+     "title": "iOS release notes: March 2026",
+     "doc_type": "release_notes",
+     "date": "2026-03-24",
+     "status": "current",
+     "heading": "Version 4.6.0",
+     "text": "iOS release notes: March 2026\n## Version 4.6.0\nReleased on 2026-03-24. The release adds visibility to long\u2011running exports: progress now appears in the notification centre, letting users track completion without keeping the app open. The template gallery expands with twelve new designs covering project kickoffs, retrospectives, and client presentations, giving teams a faster start on common workflows. Under the hood, performance improvements reduce cold\u2011start time and smooth scrolling in large workspaces. QA lead Marco Ruiz confirmed the changes on iOS 17 and iOS 18 beta builds.",
+     "score": -3.0061419010162354
+    },
+    {
+     "chunk_id": "ticket-2026-03-20-005#1",
+     "doc_id": "ticket-2026-03-20-005",
+     "title": "Support ticket #4105: Client deliverable blocked: Android export keeps failing",
+     "doc_type": "support_ticket",
+     "date": "2026-03-20",
+     "status": "current",
+     "heading": "Agent notes",
+     "text": "Support ticket #4105: Client deliverable blocked: Android export keeps failing\n## Agent notes\nChecked the export logs on the device and saw a generic timeout. Verified network connectivity, storage permissions, and cleared the app cache; all appear normal. Reproduced the failure on a second test phone running the same build. Consulted Sam from the mobile team and Alex from backend; both suggested exporting via the web client as a temporary workaround. Sent step\u2011by\u2011step instructions and a short screen\u2011record video.",
+     "score": -3.014629602432251
+    },
+    {
+     "chunk_id": "ticket-2026-03-12-001#1",
+     "doc_id": "ticket-2026-03-12-001",
+     "title": "Support ticket #4101: PDF export fails with 'Export failed' after a few seconds",
+     "doc_type": "support_ticket",
+     "date": "2026-03-12",
+     "status": "current",
+     "heading": "Agent notes",
+     "text": "Support ticket #4101: PDF export fails with 'Export failed' after a few seconds\n## Agent notes\nChecked the device logs after the customer reproduced the issue. Verified that the export dialog opens and the progress bar reaches roughly 30\u202f% before the error appears. Confirmed the same behavior on a test device running the same build. Also tested the flow on iOS with the identical build and the export succeeded, indicating the problem is platform\u2011specific. No network errors or storage\u2011permission denials were logged. Offered a temporary workaround: use the web app to generate the PDF, or export the page as an image and convert it locally. Escalated the ticket to the mobile team (Sam) for deeper investigation and added a note to revisit the export pipeline.",
+     "score": -3.0222036838531494
+    },
+    {
+     "chunk_id": "ticket-2026-03-13-002#1",
+     "doc_id": "ticket-2026-03-13-002",
+     "title": "Support ticket #4102: Exports stuck at 99% then error, started after updating the app",
+     "doc_type": "support_ticket",
+     "date": "2026-03-13",
+     "status": "current",
+     "heading": "Agent notes",
+     "text": "Support ticket #4102: Exports stuck at 99% then error, started after updating the app\n## Agent notes\nChecked the export logs on the device and saw the process pause at the finalization step. Verified network connectivity, cleared the app cache, and asked the customer to retry on a stable Wi\u2011Fi connection. Suggested exporting smaller batches as a temporary workaround. Escalated the behavior to the mobile team (Maria, lead engineer) for deeper investigation. No other device or OS changes were reported.",
+     "score": -3.0337977409362793
+    }
+   ],
+   "sql": null,
+   "sources": [
+    "ticket-2026-03-18-004",
+    "ticket-2026-03-13-002",
+    "release-notes-android-2026-03",
+    "release-notes-web-2026-03",
+    "release-notes-ios-2026-03",
+    "ticket-2026-03-20-005",
+    "ticket-2026-03-12-001"
+   ]
+  }
+ ],
+ "answer": {
+  "headline": "Export success rate fell 6.2 percentage points starting 2026-03-12, driven almost entirely by Android 5.5.0 (released 2026-03-11) which introduced a regression in the rewritten export pipeline.",
+  "answer": "The drop began on 2026-03-12, falling from 95.7% to 89.5% (-6.2 points) [E1]. Platform drill-down shows Android accounted for 97.5% of the decline, with its success rate plummeting from 94.7% to 69.3% while web and iOS remained stable [E4]. App-version analysis reveals Android 5.5.0 (released 2026-03-11) grew from 0.3% to 20.1% of export attempts and carried a success rate of only ~61\u201369%, contributing -6.2 points (90.9% of the total change) [E5]. Android 5.5.0 release notes confirm the export pipeline was rebuilt to render PDFs locally [E6, doc:release-notes-android-2026-03], and support tickets from 2026-03-13 and 2026-03-18 describe exports stuck at 99% and timeouts on version 5.5.0 [E6, doc:ticket-2026-03-13-002, doc:ticket-2026-03-18-004]. No other releases or experiments coincide with the change [E2].",
+  "causes": [
+   {
+    "cause": "Android 5.5.0 release (2026-03-11) rewrote the export pipeline, introducing a regression that causes timeouts and stuck exports.",
+    "confidence": "high",
+    "evidence": [
+     "E2",
+     "E4",
+     "E5",
+     "E6",
+     "doc:release-notes-android-2026-03",
+     "doc:ticket-2026-03-13-002",
+     "doc:ticket-2026-03-18-004"
+    ]
+   },
+   {
+    "cause": "Rapid adoption of Android 5.5.0 (share jumped from 0.3% to 20.1% of export attempts) amplified the impact of the regression.",
+    "confidence": "high",
+    "evidence": [
+     "E5"
+    ]
+   },
+   {
+    "cause": "No significant changes on web or iOS platforms during the window; their success rates were flat.",
+    "confidence": "high",
+    "evidence": [
+     "E4"
+    ]
+   }
+  ],
+  "caveats": [
+   "Evidence shows strong correlation and timing; exact technical root cause (e.g., specific timeout condition, memory issue) requires engineering log analysis not present in the provided documents.",
+   "Baseline period in the reliability analysis ends 2026-02-15 [E3, doc:analysis-export-reliability-baseline], so pre-drop Android trend is only visible from late February.",
+   "Support tickets are a small sample; broader impact magnitude is inferred from analytics drill-downs."
+  ],
+  "follow_ups": [
+   "What specific failure modes (timeout, packaging errors, background job crashes) appear in Android 5.5.0 export logs?",
+   "Has a hotfix or rollback been scheduled for Android 5.5.0, and what is the target release date?",
+   "What is the success rate trend for Android 5.5.0 after 2026-03-25 (beyond the period_b window)?"
+  ],
+  "chart": {
+   "type": "bar",
+   "title": "Export success rate change contribution by platform (Feb 26 \u2013 Mar 25)",
+   "x": "platform",
+   "series": [
+    "contribution"
+   ],
+   "format": "percent",
+   "evidence": "E4",
+   "data": [
+    {
+     "platform": "android",
+     "contribution": -0.06610545112579876
+    },
+    {
+     "platform": "web",
+     "contribution": -0.0013563242402718123
+    },
+    {
+     "platform": "ios",
+     "contribution": -0.0003523636454561918
+    }
+   ]
+  },
+  "checks": {
+   "passed": true,
+   "problems": [],
+   "attempts": 1
+  }
+ },
+ "rounds": 2
+}

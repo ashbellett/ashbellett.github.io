@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 274" role="img" font-size="11.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>The agent's graph. A question passes the guardrails, the router and the resolver to the planner. The planner calls tools, their evidence goes to the verifier, and the verifier either sends the planner back for another round or passes to the synthesiser, which writes the checked answer. Six tools run on the query engine and document search runs on Milvus.</title>
+<g style="stroke:var(--brand-color,#828282)" stroke-width="1">
+<rect x="1.5" y="40.5" width="83" height="43" rx="6"/>
+<rect x="103.5" y="40.5" width="83" height="43" rx="6"/>
+<rect x="205.5" y="40.5" width="83" height="43" rx="6"/>
+<rect x="307.5" y="40.5" width="83" height="43" rx="6"/>
+<rect x="409.5" y="40.5" width="83" height="43" rx="6"/>
+<rect x="511.5" y="40.5" width="83" height="43" rx="6"/>
+<rect x="613.5" y="40.5" width="83" height="43" rx="6"/>
+<rect x="715.5" y="40.5" width="83" height="43" rx="6"/>
+<rect x="11.5" y="146.5" width="99" height="39" rx="6"/>
+<rect x="124.5" y="146.5" width="99" height="39" rx="6"/>
+<rect x="237.5" y="146.5" width="99" height="39" rx="6"/>
+<rect x="350.5" y="146.5" width="99" height="39" rx="6"/>
+<rect x="463.5" y="146.5" width="99" height="39" rx="6"/>
+<rect x="576.5" y="146.5" width="99" height="39" rx="6"/>
+<rect x="689.5" y="146.5" width="99" height="39" rx="6"/>
+<rect x="11.5" y="228.5" width="664" height="43" rx="6"/>
+<rect x="689.5" y="228.5" width="99" height="43" rx="6"/>
+<rect x="1.5" y="120.5" width="797" height="77" rx="6" stroke-dasharray="4 4"/>
+</g>
+<path d="M88 62H94M190 62H196M292 62H298M394 62H400M598 62H604M700 62H706M451 87V111M553 117V93M61 189V219M174 189V219M287 189V219M400 189V219M513 189V219M626 189V219M739 189V219" style="stroke:var(--brand-color,#828282)" stroke-width="1.5"/>
+<path d="M553 37V18H451V31" style="stroke:var(--brand-color,#828282)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M100 62l-7 -3.5v7zM202 62l-7 -3.5v7zM304 62l-7 -3.5v7zM406 62l-7 -3.5v7zM610 62l-7 -3.5v7zM712 62l-7 -3.5v7zM451 117l-3.5 -7h7zM553 87l-3.5 7h7zM451 37l-3.5 -7h7zM61 225l-3.5 -7h7zM174 225l-3.5 -7h7zM287 225l-3.5 -7h7zM400 225l-3.5 -7h7zM513 225l-3.5 -7h7zM626 225l-3.5 -7h7zM739 225l-3.5 -7h7z" style="fill:var(--brand-color,#828282)"/>
+<g style="fill:var(--text-color,#111)" text-anchor="middle">
+<text x="43" y="66.5" font-size="13">Question</text>
+<text x="145" y="59" font-size="13">Guardrails</text>
+<text x="145" y="75">Lightning</text>
+<text x="247" y="59" font-size="13">Router</text>
+<text x="247" y="75">Lightning</text>
+<text x="349" y="59" font-size="13">Resolver</text>
+<text x="349" y="75">Lightning</text>
+<text x="451" y="59" font-size="13">Planner</text>
+<text x="451" y="75">Ultra</text>
+<text x="553" y="59" font-size="13">Verifier</text>
+<text x="553" y="75">Ultra</text>
+<text x="655" y="59" font-size="13">Synthesiser</text>
+<text x="655" y="75">Ultra</text>
+<text x="757" y="59" font-size="13">Answer</text>
+<text x="757" y="75">checked</text>
+<text x="61" y="163">Change</text>
+<text x="61" y="177">detection</text>
+<text x="174" y="170.5">Metrics</text>
+<text x="287" y="170.5">Drill-downs</text>
+<text x="400" y="163">Experiment</text>
+<text x="400" y="177">analysis</text>
+<text x="513" y="170.5">Read-only SQL</text>
+<text x="626" y="170.5">Annotations</text>
+<text x="739" y="163">Document</text>
+<text x="739" y="177">search</text>
+<text x="12" y="137" text-anchor="start">Tools</text>
+<text x="443" y="106" text-anchor="end">tool calls</text>
+<text x="561" y="106" text-anchor="start">evidence</text>
+<text x="502" y="11">gaps, so another round</text>
+<text x="343.5" y="247" font-size="13">Query engine</text>
+<text x="343.5" y="263">a semantic layer on DuckDB or cuDF</text>
+<text x="739" y="247" font-size="13">Milvus</text>
+<text x="739" y="263">hybrid search</text>
+</g>
+</svg>

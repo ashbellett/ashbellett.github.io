@@ -6,10 +6,12 @@ permalink: /projects/product-analytics-agent
 ---
 
 {%- comment -%}
-The short post. The interactive figures are bundles built in the project's
-private repository and copied to assets/js/product-analytics-agent, with their
-data in assets/data/product-analytics-agent; README.md says how. Each figure's
-static table or list is what shows without JavaScript.
+The short post. Its charts are SVG files written in the project's private
+repository and copied to _includes/product-analytics-agent. The trace replay
+is a bundle built there and copied to assets/js/product-analytics-agent, with
+its data in assets/data/product-analytics-agent; assets/js/lazy-module.js
+imports it when the reader scrolls near it, and its static list is what shows
+until then and without JavaScript. README.md says how to update them.
 {%- endcomment -%}
 {%- assign build = site.time | date: "%s" -%}
 {%- assign data = "/assets/data/product-analytics-agent/" | relative_url -%}
@@ -33,7 +35,7 @@ So the person with the question waits, or guesses from the dashboard. A tool tha
 
 The figure below replays a recorded run on the export question, one step at a time. The agent classifies the question, resolves which feature, metric and dates it means, then plans in rounds. In the first round it finds the day the rate changed, lists the releases and incidents around that day and searches the documents. The verifier then notices that nothing has split the drop by segment and sends the planner back. In the second round the agent drills down by platform and by app version, and searches again for what the version changed.
 
-<div class="paa" data-paa="trace" data-src="{{ data }}trace.json?v={{ build }}" markdown="1">
+<div class="paa" data-paa="trace" data-src="{{ data }}trace.json?v={{ build }}" data-module="{{ js }}trace.js?v={{ build }}" markdown="1">
 1. **Router:** a diagnostic question.
 2. **Resolver:** feature `f_export`, metric `feature_success_rate`, 8 to 14 March 2026.
 3. **Round 1:** change detection on daily export success; releases and incidents around it; a document search.
@@ -48,11 +50,12 @@ Before an answer is shown, code checks every number in it against a tool result 
 
 ## How it works
 
-The agent is a LangGraph graph. A small, fast model routes the question and resolves its entities, and a large reasoning model plans, verifies and writes. The planner doesn't write SQL for metrics. It calls tools that compile each metric from a semantic layer, so every number has one definition. Free SQL is the fallback, and it runs in a read-only sandbox. In the figure below, choose a question type to see which tools the agent must use for it and which it chose.
+The agent is a LangGraph graph. A small, fast model routes the question and resolves its entities, and a large reasoning model plans, verifies and writes. The planner doesn't write SQL for metrics. It calls tools that compile each metric from a semantic layer, so every number has one definition. Free SQL is the fallback, and it runs in a read-only sandbox. The figure shows the graph and the services its tools run on.
 
-<div class="paa" data-paa="architecture" data-src="{{ data }}paths.json?v={{ build }}" markdown="1">
-Question → guardrails → router → resolver → planner → tools (change detection, metrics, drill-downs, experiment analysis, annotations, read-only SQL, document search) → verifier, which can send the planner back → synthesiser → a checked answer. The data tools run in a query-engine service over the warehouse; document search runs over Milvus.
-</div>
+<figure class="chart">
+{% include product-analytics-agent/agent-graph.svg %}
+<figcaption>The agent&rsquo;s graph. The planner calls tools, and the verifier either accepts their evidence or sends the planner back for another round. Lightning and Ultra are the two Nemotron models.</figcaption>
+</figure>
 
 {% callout key %}
 Numbers come from tools. The models choose which tool to call, and the tool computes the metric from its one definition. Code then checks every number and citation in the answer against what the tools returned.
@@ -81,16 +84,22 @@ I wrote 42 questions: 34 across the five question types, 4 that the data can't a
 Correctness is scored on the 21 questions whose answers are numbers or facts, root cause on the 13 diagnostic questions, and over-refusal on the 34 answerable ones. Faithfulness, whether each cited claim is supported by what it cites, was graded by Nemotron 3 Ultra, which is also the agent's reasoning model. Latency is the median with rate-limit queueing removed, on a shared free-trial API.
 {% endcallout %}
 
-The figure compares the agent with the baselines and the ablations on each measure.
+The figure compares the agent with the baselines and the ablations on each measure, and the table gives the same numbers.
 
-<div class="paa" data-paa="results" data-src="{{ data }}results.json?v={{ build }}" markdown="1">
+<figure class="chart">
+{% include product-analytics-agent/results.svg %}
+<figcaption>Each system on each measure. The agent is in blue, the baselines in orange and the ablations in aqua. A lower value is better for over-refusal, cost and latency.</figcaption>
+</figure>
+
 | System | Correct | Root cause first | Faithful | Over-refusal | Cost per 1,000 answers | Median latency |
 | --- | --- | --- | --- | --- | --- | --- |
 | Full agent | 90% | 95% | 84% | 0% | $17 | 137 s |
 | RAG baseline | 67% | 74% | 92% | 18% | $3.50 | 29 s |
 | Text-to-SQL baseline | 76% | 31% | 67% | 22% | $5.50 | 50 s |
-
-</div>
+| No verifier | 86% | 92% | 83% | 0% | $7.50 | 48 s |
+| Free SQL | 95% | 100% | 80% | 0% | $17 | 88 s |
+| No reranker | 90% | 100% | 91% | 0% | $16 | 90 s |
+| Vector search only | 95% | 85% | 84% | 0% | $17 | 102 s |
 
 {% callout result %}
 The agent named the planted cause first in 37 of 39 diagnostic runs (95%), against 29 for RAG (74%) and 12 for text-to-SQL (31%). Those are 13 questions run three times each.
@@ -120,17 +129,18 @@ Every result here is on simulated data with one planted cause per scenario, from
 
 ## GPU benchmarks
 
-The data step is the part of the system that a GPU can speed up. I benchmarked eight of the agent's workloads, covering change detection, drill-downs, active users, cohort retention and an experiment readout, on DuckDB and on RAPIDS cuDF. Each ran at 10 million, 100 million and 514 million events on one H100, once cold and then five times warm, and I kept the median of the warm runs. Reading Parquet dominated cuDF's time, so the fastest setup keeps the event table resident in GPU memory, where 514 million events load in about a second.
+The data step is the part of the system that a GPU can speed up. I benchmarked eight of the agent's workloads, covering change detection, drill-downs, active users, cohort retention and an experiment readout, on DuckDB and on RAPIDS cuDF. Each ran at 10 million, 100 million and 514 million events on one H100, once cold and then five times warm, and I kept the median of the warm runs. Reading Parquet dominated cuDF's time, so the fastest setup keeps the event table resident in GPU memory, where 514 million events load in about a second. The figure shows the total time for the eight workloads on each engine at each size, and the table gives the same numbers.
 
-<div class="paa" data-paa="gpu" data-src="{{ data }}gpu.json?v={{ build }}" markdown="1">
+<figure class="chart">
+{% include product-analytics-agent/gpu.svg %}
+<figcaption>Total of the median times for eight workloads on each engine. Each panel has its own scale. cuDF is in blue and DuckDB in orange, and the paler bars are the engines reading Parquet from disk.</figcaption>
+</figure>
+
 | Events | DuckDB on Parquet | DuckDB in memory | cuDF on Parquet | cuDF in GPU memory |
 | --- | --- | --- | --- | --- |
 | 10M | 1.24 s | 0.63 s | 1.22 s | 0.31 s |
 | 100M | 2.37 s | 1.23 s | 2.58 s | 0.60 s |
 | 514M | 6.23 s | 3.71 s | 4.87 s | 1.80 s |
-
-Total of the median times for eight workloads.
-</div>
 
 With the table resident in GPU memory, cuDF is about twice as fast as DuckDB in memory at every size, and 3.5 times as fast as DuckDB reading Parquet at 514 million events. The gain is uneven across workloads. Against DuckDB in memory at 514 million events, cohort retention is 5.8 times faster on the GPU, while the drill-downs are slower there, at 0.34 seconds against 0.15 seconds. At December 2026 hourly prices and 514 million events, 1,000 queries cost about $0.20 on one H100 and $0.17 on a 32-vCPU machine running DuckDB in memory.
 
@@ -168,7 +178,4 @@ These four address the failures above, and the deep dive lists three more.
 
 The [technical deep dive]({{ '/projects/product-analytics-agent/deep-dive' | relative_url }}) covers the data model, the simulator, retrieval, the agent graph, the evaluation method, the full benchmarks, the failure cases and the deployment.
 
-<script type="module" src="{{ js }}trace.js?v={{ build }}"></script>
-<script type="module" src="{{ js }}architecture.js?v={{ build }}"></script>
-<script type="module" src="{{ js }}results.js?v={{ build }}"></script>
-<script type="module" src="{{ js }}gpu.js?v={{ build }}"></script>
+<script src="{{ '/assets/js/lazy-module.js' | relative_url }}?v={{ build }}" defer></script>

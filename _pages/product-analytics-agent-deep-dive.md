@@ -6,12 +6,10 @@ permalink: /projects/product-analytics-agent/deep-dive
 ---
 
 {%- comment -%}
-The technical deep dive. Its figures share the short post's bundles and data;
-see _pages/product-analytics-agent.md.
-{%- endcomment -%}
-{%- assign build = site.time | date: "%s" -%}
-{%- assign data = "/assets/data/product-analytics-agent/" | relative_url -%}
-{%- assign js = "/assets/js/product-analytics-agent/" | relative_url %}
+The technical deep dive. Its figures are SVG files in
+_includes/product-analytics-agent, some shared with the short post; see
+_pages/product-analytics-agent.md. The page loads no script of its own.
+{%- endcomment %}
 
 # Product Analytics Agent: technical deep dive
 
@@ -21,11 +19,25 @@ This is the long version of [the Product Analytics Agent]({{ '/projects/product-
 
 There are three layers. Offline jobs build a simulated product's warehouse and its documents. A query engine and a search index serve them. The agent reaches both only through typed tools, so every number in an answer traces to a query and every quote to a document. An evaluation harness scores the answers against an answer key that the simulator writes alongside the data.
 
-<div class="paa" data-paa="architecture" data-src="{{ data }}paths.json?v={{ build }}" markdown="1">
-Question → guardrails → router → resolver → planner → tools → verifier, which can send the planner back → synthesiser → a checked answer. Seven data tools run in the query-engine service; document search runs over Milvus. The router, resolver and guardrails use Nemotron 3.5 Lightning; the planner, verifier and synthesiser use Nemotron 3 Ultra.
-</div>
+<figure class="chart">
+{% include product-analytics-agent/agent-graph.svg %}
+<figcaption>The agent&rsquo;s graph. The guardrails, the router and the resolver use Nemotron 3.5 Lightning, and the planner, the verifier and the synthesiser use Nemotron 3 Ultra. The six data tools the planner calls run in the query-engine service, and document search runs over Milvus.</figcaption>
+</figure>
 
 The question type decides the path. A definition needs only documents; a count needs only a metric; a diagnosis needs a dated change, a drill-down, the releases and incidents around it, and the documents that explain them. The verifier enforces those minimums without a model call before it asks a model whether the evidence answers the question.
+
+The table gives the share of the agent's answers of each type that called each tool, with the tools named as in the figure. The tools the verifier requires for a type are in bold, and where a type needs one of two tools, both are.
+
+| Tool | Diagnostic | Descriptive | Experiment | Definition | Qualitative |
+| --- | --- | --- | --- | --- | --- |
+| Change detection | **97%** | 19% | 0% | 0% | 0% |
+| Metrics | **53%** | **65%** | 0% | 0% | 0% |
+| Drill-downs | **90%** | 9% | 0% | 0% | 0% |
+| Experiment analysis | 0% | 7% | **88%** | 0% | 0% |
+| Read-only SQL | 7% | **21%** | 38% | 10% | 0% |
+| Annotations | **97%** | 26% | 0% | 80% | 25% |
+| Document search | **100%** | 47% | **100%** | **100%** | **100%** |
+| Answers | 40 | 43 | 8 | 20 | 12 |
 
 ## 2. Jobs to be done and data model
 
@@ -157,7 +169,13 @@ Guardrails are off in the main comparison and measured separately. The first ful
 
 ## 7. Results, baselines and ablations
 
-<div class="paa" data-paa="results" data-src="{{ data }}results.json?v={{ build }}" markdown="1">
+The figure compares the seven systems on each measure, and the table gives the same numbers.
+
+<figure class="chart">
+{% include product-analytics-agent/results.svg %}
+<figcaption>Each system on each measure. The agent is in blue, the baselines in orange and the ablations in aqua. A lower value is better for over-refusal, cost and latency.</figcaption>
+</figure>
+
 | System | Correct | Root cause first | Faithful | Over-refusal | Cost per 1,000 | Median latency, no queueing |
 | --- | --- | --- | --- | --- | --- | --- |
 | Full agent | 90% | 95% | 84% | 0% | $17 | 137 s |
@@ -167,8 +185,6 @@ Guardrails are off in the main comparison and measured separately. The first ful
 | Free SQL | 95% | 100% | 80% | 0% | $17 | 88 s |
 | No reranker | 90% | 100% | 91% | 0% | $16 | 90 s |
 | Vector search only | 95% | 85% | 84% | 0% | $17 | 102 s |
-
-</div>
 
 Correctness covers the 21 questions with gold numbers or facts; root cause, the 13 diagnostic questions; over-refusal, every answerable question. Ablations ran once, so differences of a few points between them and the agent are within noise.
 
@@ -197,7 +213,13 @@ The rails stop everything they should in this sample, but also refuse the questi
 
 **Method.** Eight workloads that the agent's tools generate, run through the same semantic-layer plans on four engines: DuckDB reading Parquet, DuckDB with the tables loaded into memory, cuDF reading Parquet, and cuDF with the event table resident in GPU memory. Each workload ran once cold, to take the first read of the files and the GPU's start-up, then five times warm, and the median was kept. All engines returned identical results. The machine had two H100 NVL GPUs (94 GB each) and 128 vCPUs; one GPU was used. DuckDB was also run limited to 32 threads, to price a right-sized CPU machine.
 
-<div class="paa" data-paa="gpu" data-src="{{ data }}gpu.json?v={{ build }}" markdown="1">
+The figure shows each workload's median time at 514 million events on the two engines that hold the table in memory, and the table gives all four engines.
+
+<figure class="chart">
+{% include product-analytics-agent/gpu-workloads.svg %}
+<figcaption>Median time for each workload at 514 million events. The upper bar of each pair is DuckDB in memory and the lower is cuDF in GPU memory.</figcaption>
+</figure>
+
 | Workload, 514M events | DuckDB on Parquet | DuckDB in memory | cuDF on Parquet | cuDF in GPU memory |
 | --- | --- | --- | --- | --- |
 | Daily success rate | 0.55 s | 0.31 s | 0.78 s | 0.17 s |
@@ -209,8 +231,6 @@ The rails stop everything they should in this sample, but also refuse the questi
 | Experiment readout | 0.31 s | 0.19 s | 0.12 s | 0.02 s |
 | Events by version | 0.43 s | 0.23 s | 0.79 s | 0.12 s |
 | **Total** | **6.23 s** | **3.71 s** | **4.87 s** | **1.80 s** |
-
-</div>
 
 **What the numbers say.**
 
@@ -305,6 +325,3 @@ Installed on kind, the worked example runs end to end through the UI's proxy wit
 6. Expose the tools through an MCP server, so other agents and clients can use the semantic layer directly.
 7. A scheduled scan that runs change detection over every metric and segment on the GPU query engine, and queues the changes worth explaining before anyone asks.
 
-<script type="module" src="{{ js }}architecture.js?v={{ build }}"></script>
-<script type="module" src="{{ js }}results.js?v={{ build }}"></script>
-<script type="module" src="{{ js }}gpu.js?v={{ build }}"></script>

@@ -1,7 +1,7 @@
-// The Product Analytics Agent report's interactive figures
-// (assets/js/product-analytics-agent). Series colours are the site's, from
-// _sass/main.scss: 1 the agent and cuDF, 2 the baselines and DuckDB, 3 the
-// ablations.
+// The Product Analytics Agent pages' trace replay
+// (assets/js/product-analytics-agent) and reference architecture. Their
+// charts are inline SVG that take the site's own variables. Series colours
+// are the site's, from _sass/main.scss.
 @use "main" as m;
 
 .paa {
@@ -13,7 +13,6 @@
   --paa-grid: #e6e6e6;
   --paa-axis: #b3b3b3;
   --paa-border: #d9d9d9;
-  --paa-surface-2: #ffffff;
   --paa-hover: rgb(0 0 0 / 4%);
   --paa-pressed: #eef4fc;
 
@@ -22,7 +21,6 @@
     --paa-grid: #2c2c2c;
     --paa-axis: #4d4d4d;
     --paa-border: #3a3a3a;
-    --paa-surface-2: #222222;
     --paa-hover: rgb(255 255 255 / 5%);
     --paa-pressed: #1d2a3a;
   }
@@ -38,53 +36,8 @@
     margin-top: 6px;
     color: var(--paa-text-secondary);
   }
-
-  // Recharts sizes its own SVG; the site's figure rules would stretch it
-  .recharts-surface {
-    overflow: visible;
-  }
 }
 
-.paa-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-bottom: 12px;
-}
-
-.paa-toggle {
-  display: inline-flex;
-  flex-wrap: wrap;
-  border: 1px solid var(--paa-border);
-  border-radius: 6px;
-  overflow: hidden;
-
-  button {
-    padding: 4px 10px;
-    font: inherit;
-    font-size: 0.875em;
-    color: var(--paa-text);
-    background: none;
-    border: none;
-    border-right: 1px solid var(--paa-border);
-    cursor: pointer;
-
-    &:last-child {
-      border-right: none;
-    }
-
-    &:hover {
-      background: var(--paa-hover);
-    }
-
-    &[aria-pressed="true"] {
-      font-weight: 600;
-      background: var(--paa-pressed);
-    }
-  }
-}
-
-.paa-link,
 .paa .link {
   padding: 0;
   font: inherit;
@@ -111,74 +64,21 @@
   font-size: 0.875em;
 }
 
-// Architecture diagram
-.paa-diagram {
-  display: block;
-  width: 100%;
-  height: auto;
-  font-family: inherit;
+// Trace replay. Before its module has run, the page keeps room for the replay
+// at its first step, so nothing below it moves when the replay mounts. A
+// reader without scripting sees the short list at its own height. The heights
+// are measured, in the replay's 15px ems: measure again if the recorded run's
+// number of steps changes.
+@media (scripting: enabled) {
+  .paa[data-paa="trace"] {
+    min-height: 49.5em;
 
-  text {
-    fill: var(--paa-text);
-    font-size: 13px;
-  }
-
-  .paa-sub {
-    fill: var(--paa-text-secondary);
-    font-size: 11px;
-  }
-
-  .paa-node rect {
-    fill: var(--background-color);
-    stroke: var(--paa-axis);
-  }
-
-  .paa-node.spine rect {
-    fill: var(--paa-pressed);
-    stroke: var(--paa-1);
-  }
-
-  .paa-node.required rect {
-    stroke: var(--paa-1);
-    stroke-width: 2.5;
-  }
-
-  .paa-node.required text {
-    font-weight: 600;
-  }
-
-  .paa-node.used rect {
-    stroke: var(--paa-1);
-  }
-
-  .paa-node.service rect {
-    fill: var(--paa-surface-2);
-  }
-
-  .paa-edge {
-    fill: none;
-    stroke: var(--paa-grid);
-    stroke-width: 1.5;
-
-    &.live {
-      stroke: var(--paa-axis);
+    @media screen and (max-width: m.$on-palm) {
+      min-height: 60em;
     }
-
-    &.faint {
-      stroke: var(--paa-grid);
-    }
-
-    &.dashed {
-      stroke-dasharray: 4 4;
-    }
-  }
-
-  .paa-arrowhead {
-    fill: var(--paa-axis);
   }
 }
 
-// Trace replay
 .paa-question {
   font-style: italic;
   margin-bottom: 8px;
@@ -311,17 +211,31 @@
     }
   }
 
-  // Chart.tsx's own variable names
+  // The answer's chart, drawn by the bundle as plain SVG
+  .paa-plot {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    text,
+    .paa-plot-name {
+      fill: var(--paa-text);
+      font-size: 12px;
+    }
+  }
+
+  .paa-plot-grid {
+    stroke: var(--paa-grid);
+  }
+
+  .paa-plot-axis {
+    stroke: var(--paa-axis);
+  }
+
+  // The bundle's own names for the series colours
   --series-1: var(--paa-1);
   --series-2: var(--paa-2);
   --series-3: var(--paa-3);
-  --grid: var(--paa-grid);
-  --axis: var(--paa-axis);
-  --text-primary: var(--paa-text);
-  --text-secondary: var(--paa-text-secondary);
-  --surface-2: var(--paa-surface-2);
-  --border: var(--paa-border);
-  --hover: var(--paa-hover);
 }
 
 // Reference architecture (_includes/product-analytics-agent), an inline SVG

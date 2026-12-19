@@ -1436,19 +1436,17 @@ mark {
   }
 }
 
-// A chart drawn as inline SVG, so its text and neutral colours can follow
-// the page's font and the light/dark setting
+// A chart drawn as inline SVG, so its text takes the page's font and its
+// colours, which it reads from the variables above, follow the light/dark
+// setting
 .chart {
   svg {
     display: block;
     width: 100%;
     height: auto;
 
-    // Matplotlib sets these in an inline <style>, which the Content Security
-    // Policy blocks
     * {
       stroke-linejoin: round;
-      stroke-linecap: butt;
     }
   }
 

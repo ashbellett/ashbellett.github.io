@@ -4,7 +4,9 @@ lang: en-AU
 author:
   name: Ash Bellett
 include: [_pages]
-exclude: [README.md, LICENSE, package.json, package-lock.json, docs]
+# docs holds the conventions the pages are written to. Spreadsheets are
+# working files, such as a labelled sample. Neither is ever a page.
+exclude: [README.md, LICENSE, package.json, package-lock.json, docs, "*.xlsx"]
 collections_dir: _posts
 baseurl: ""
 url: "https://ashbellett.com"

@@ -17,25 +17,21 @@ static table or list is what shows without JavaScript.
 
 # Product Analytics Agent
 
-An agent that answers a product team's questions in plain English, from the product's event data and its documents together, with every number traced to a query and every claim to a source. It runs on NVIDIA NIM models, NeMo Retriever and RAPIDS cuDF, and I scored it against an answer key rather than by eye. The [technical deep dive]({{ '/projects/product-analytics-agent/deep-dive' | relative_url }}) has the details.
+Product Analytics Agent answers a product team's questions in plain English from the product's event data and its documents. Every number in an answer traces to a query and every claim to a source. It runs on NVIDIA NIM models, NeMo Retriever and RAPIDS cuDF. On 13 diagnostic questions with planted causes it named the cause first in 95% of runs, against 74% for retrieval over the documents alone and 31% for text-to-SQL alone. An answer uses about 21,000 tokens, against 3,300 to 4,500 for the baselines, and took a median of 137 seconds. The repository is private, and the [technical deep dive]({{ '/projects/product-analytics-agent/deep-dive' | relative_url }}) has the details.
 
-## The question every product team asks
+## The problem
 
-A product manager opens the weekly dashboard and sees that export success, the share of attempted exports that finish, fell in the second week of March. The question is simple: *why?* The answer decides whether an engineer rolls back a release today, a designer revisits a flow next sprint, or nobody does anything because the drop is noise.
+A product manager opens the weekly dashboard and sees that export success, the share of attempted exports that finish, fell in the second week of March. They need to know why. If a release caused the drop, an engineer rolls it back today. If a flow confuses people, a designer revisits it next sprint. If the drop is noise, nobody does anything.
 
-Every software company asks some version of this question every week, about sign-ups, retention, a feature's adoption or an experiment's result. The data to answer it usually exists. Getting to the answer is the slow part.
+Product teams ask this kind of question every week about sign-ups, retention, a feature's adoption or an experiment's result. The data to answer it is already collected, and most of the time goes on getting to it.
 
-## Why it's slow today
+The dashboard shows that export success fell. It can't show that Android shipped a rewritten export pipeline the day before. Breaking the change down by platform, version or country needs SQL, which for most product managers means a ticket in an analyst's queue and a wait of days. The context that explains the change sits in release notes, support tickets, experiment readouts and old analyses, spread over several tools and partly out of date.
 
-The numbers live in a warehouse and the explanations live everywhere else.
+So the person with the question waits, or guesses from the dashboard. A tool that answers it needs the metrics computed correctly and the documents read critically, joined in one answer that shows its working.
 
-Dashboards show *what* moved but rarely *why*: a chart of export success can't tell you that Android shipped a rewritten export pipeline the day before. Breaking the change down by platform, version or country needs SQL, which means a ticket in an analyst's queue and a wait of days. The context that explains the change is spread across release notes, support tickets, experiment readouts and old analyses in four different tools, and half of it is out of date.
+## A worked example
 
-So the person with the question either waits, or guesses from the dashboard. A tool that answers it well needs both halves: the metrics, computed correctly, and the documents, read critically, joined into one answer that shows its working.
-
-## What the agent does
-
-Here is a recorded run on that question. Step through it: the agent classifies the question, pins down which feature, metric and dates it means, then plans in rounds. The first round finds the day the rate changed, lists the releases and incidents around it, and searches the documents. The verifier notices that nothing has yet split the drop by segment and sends the planner back. The second round drills down by platform and by app version, and searches again for what the version changed.
+The figure below replays a recorded run on the export question, one step at a time. The agent classifies the question, resolves which feature, metric and dates it means, then plans in rounds. In the first round it finds the day the rate changed, lists the releases and incidents around that day and searches the documents. The verifier then notices that nothing has split the drop by segment and sends the planner back. In the second round the agent drills down by platform and by app version, and searches again for what the version changed.
 
 <div class="paa" data-paa="trace" data-src="{{ data }}trace.json?v={{ build }}" markdown="1">
 1. **Router:** a diagnostic question.
@@ -46,15 +42,23 @@ Here is a recorded run on that question. Step through it: the agent classifies t
 6. **Answer:** *Export success rate fell 6.2 percentage points starting 2026-03-12, driven almost entirely by Android 5.5.0 (released 2026-03-11), which introduced a regression in the rewritten export pipeline.*
 </div>
 
-The answer quantifies the drop, attributes 97.5% of it to Android and nearly all of that to version 5.5.0, and cites the release notes and two support tickets that describe the regression. Before it is shown, every number in it is checked against a tool result and every citation against the evidence; an answer that fails is rewritten with the problems listed. It also says what it can't know: the exact technical fault needs engineering logs it doesn't have.
+The answer puts the drop at 6.2 percentage points from 12 March. It attributes 97.5% of the drop to Android and nearly all of that to version 5.5.0, and it cites the release notes and two support tickets that describe the regression. It also says what the agent can't know: the exact technical fault is in engineering logs the agent doesn't have.
+
+Before an answer is shown, code checks every number in it against a tool result and every citation against the evidence. An answer that fails is rewritten once with the problems listed. If it fails again, it is shown marked as not fully verified.
 
 ## How it works
 
-The agent is a LangGraph graph. A small, fast model routes the question and resolves its entities; a large reasoning model plans, verifies and writes. The planner can't write SQL for metrics: it calls tools that compile each metric from a semantic layer, so every number has one definition, and free SQL is a last resort in a read-only sandbox. Choose a question type to see which tools it must use and which it chose.
+The agent is a LangGraph graph. A small, fast model routes the question and resolves its entities, and a large reasoning model plans, verifies and writes. The planner doesn't write SQL for metrics. It calls tools that compile each metric from a semantic layer, so every number has one definition. Free SQL is the fallback, and it runs in a read-only sandbox. In the figure below, choose a question type to see which tools the agent must use for it and which it chose.
 
 <div class="paa" data-paa="architecture" data-src="{{ data }}paths.json?v={{ build }}" markdown="1">
 Question → guardrails → router → resolver → planner → tools (change detection, metrics, drill-downs, experiment analysis, annotations, read-only SQL, document search) → verifier, which can send the planner back → synthesiser → a checked answer. The data tools run in a query-engine service over the warehouse; document search runs over Milvus.
 </div>
+
+{% callout key %}
+Numbers come from tools. The models choose which tool to call, and the tool computes the metric from its one definition. Code then checks every number and citation in the answer against what the tools returned.
+{% endcallout %}
+
+The table lists the NVIDIA component at each layer.
 
 | Layer | NVIDIA component |
 | --- | --- |
@@ -65,36 +69,58 @@ Question → guardrails → router → resolver → planner → tools (change de
 | Safety | NeMo Guardrails |
 | Serving | Kubernetes, with NIM Operator for self-hosted models |
 
-Documents are chunked and indexed in Milvus with both dense vectors and BM25, searched together and reranked. The whole system, including Milvus and the jobs that build its data, installs on a local Kubernetes cluster with one Helm command.
+Documents are chunked and indexed in Milvus with both dense vectors and BM25. A query runs both searches, and the results are fused and reranked. The whole system, including Milvus and the jobs that build its data, installs on a local Kubernetes cluster with one Helm command.
 
-## Does it work?
+## Evaluation
 
-Because the product, its users and its documents are all simulated, I planted the causes: a release regression, an experiment that only works for some users, a retention slide that is really a change in acquisition mix, and more. That turns evaluation into scoring. I wrote 42 questions across the five question types, plus questions the data can't answer and ambiguous ones, and ran each three times against the agent and two baselines: RAG over the documents alone, and text-to-SQL over the warehouse alone. Four ablations each switch off one part of the agent.
+The product, its users and its documents are all simulated, so I planted the causes. They include a release regression, an experiment that works only for some users, and a retention slide that is really a change in acquisition mix. Planting the causes gives every question a known answer to score against.
+
+I wrote 42 questions: 34 across the five question types, 4 that the data can't answer and 4 that are ambiguous. Each ran three times against the agent and against two baselines, RAG over the documents alone and text-to-SQL over the warehouse alone. Four ablations each switch off one part of the agent, and each ran once.
+
+{% callout method %}
+Correctness is scored on the 21 questions whose answers are numbers or facts, root cause on the 13 diagnostic questions, and over-refusal on the 34 answerable ones. Faithfulness, whether each cited claim is supported by what it cites, was graded by Nemotron 3 Ultra, which is also the agent's reasoning model. Latency is the median with rate-limit queueing removed, on a shared free-trial API.
+{% endcallout %}
+
+The figure compares the agent with the baselines and the ablations on each measure.
 
 <div class="paa" data-paa="results" data-src="{{ data }}results.json?v={{ build }}" markdown="1">
-| System | Correct | Root cause first | Faithful | Over-refusal | Cost per 1,000 answers |
-| --- | --- | --- | --- | --- | --- |
-| Full agent | 90% | 95% | 84% | 0% | $17 |
-| RAG baseline | 67% | 74% | 92% | 18% | $3.50 |
-| Text-to-SQL baseline | 76% | 31% | 67% | 22% | $5.50 |
+| System | Correct | Root cause first | Faithful | Over-refusal | Cost per 1,000 answers | Median latency |
+| --- | --- | --- | --- | --- | --- | --- |
+| Full agent | 90% | 95% | 84% | 0% | $17 | 137 s |
+| RAG baseline | 67% | 74% | 92% | 18% | $3.50 | 29 s |
+| Text-to-SQL baseline | 76% | 31% | 67% | 22% | $5.50 | 50 s |
 
 </div>
 
-The agent names the planted cause first in 95% of diagnostic runs, against 74% for RAG and 31% for text-to-SQL. Neither half alone is enough: RAG has the release notes but no numbers to localise a change, and SQL has the numbers but none of the documents that explain them. The agent also never refused a question it should have answered, where both baselines did about one time in five.
+{% callout result %}
+The agent named the planted cause first in 37 of 39 diagnostic runs (95%), against 29 for RAG (74%) and 12 for text-to-SQL (31%). Those are 13 questions run three times each.
+{% endcallout %}
 
-It isn't free. An answer uses five to six times the tokens of a baseline answer, roughly $17 per 1,000 answers at list prices. The verifier is the most expensive single part: without it, answers cost less than half as much and are slightly less often right, drawing on less of the evidence.
+Each baseline has half of what a diagnosis needs. RAG has the release notes but no numbers to localise a change, and text-to-SQL has the numbers but none of the documents that explain them. The agent also refused none of the 34 answerable questions, where RAG refused 18% of the time and text-to-SQL 22%. RAG scores highest on faithfulness because it quotes its documents back, so its claims are supported, but it is right less often.
 
-It also has clear gaps:
+The agent's accuracy costs tokens and time. An answer uses about 21,000 tokens, against 3,300 for RAG and 4,500 for text-to-SQL. At list prices that is about $17 per 1,000 answers, against $3.50 and $5.50. Its median answer took 137 seconds, against 29 seconds for RAG and 50 seconds for text-to-SQL. The rate-limited trial API shaped these times, and a dedicated deployment was not measured.
 
-- **It never asks a clarifying question.** On ambiguous questions it picks one reading and answers with caveats.
-- **On simple counts, text-to-SQL is better:** 100% against the agent's 76%, partly because the agent once read "last month" as January.
-- **It answered one unanswerable question in every run** ("how many customers did we lose to competitors?"), saying no measure exists but offering two app reviews instead.
+The verifier is the most expensive single part. Without it an answer used about 9,600 tokens and took 48 seconds. Document recall fell from 88% to 79%, and correctness from 90% to 86%, which is one question in 21 on a single run.
 
-Faithfulness, whether each cited claim is supported by what it cites, was graded by a second model. NeMo Guardrails, run separately on a sample, refused all eight out-of-scope and data-changing requests, withheld all eight documents carrying hidden instructions, and let every answerable question through. It did refuse the ambiguous and unanswerable questions in the sample, which the agent should get to clarify or decline in its own words: tuning the input rail is the next job.
+The other three ablations replace the semantic layer with free SQL, remove the reranker, and remove keyword search. Each scored within one question of the full agent on correctness, and two of them scored 95% against the agent's 90%. With one run each, the evaluation doesn't show that any of those three parts improves correctness.
 
-## What the GPU buys
+I measured NeMo Guardrails separately on a sample, with the guardrails off in the main comparison. The rails refused all 8 out-of-scope and data-changing requests, withheld all 8 passages that carried hidden instructions and withheld none of the 8 ordinary passages. They also refused 4 of 13 legitimate questions, the two ambiguous and two unanswerable ones in the sample, which the agent should get to clarify or decline in its own words.
 
-The data step is where a GPU should help. I benchmarked eight of the agent's workloads (change detection, drill-downs, active users, cohort retention and an experiment readout) on DuckDB and on RAPIDS cuDF, at 10 million, 100 million and 514 million events, on an H100. Reading Parquet dominated cuDF's time, so the fastest setup keeps the event table resident in GPU memory: it loads 514 million events in about a second.
+## Limitations
+
+The agent never asks a clarifying question. In all 12 runs of the ambiguous questions it picked one reading and answered with caveats.
+
+Text-to-SQL is better on simple counts. It got every descriptive question right, against 76% for the agent, which in one run read "last month" as January.
+
+The agent answered one of the four unanswerable questions in every run. Asked how many customers were lost to competitors, it said that no measure exists and then offered two app reviews as evidence.
+
+{% callout limitation %}
+Every result here is on simulated data with one planted cause per scenario, from a warehouse of about 5 million events. Real warehouses have overlapping causes, missing events and documents nobody maintains, and none of that was tested.
+{% endcallout %}
+
+## GPU benchmarks
+
+The data step is the part of the system that a GPU can speed up. I benchmarked eight of the agent's workloads, covering change detection, drill-downs, active users, cohort retention and an experiment readout, on DuckDB and on RAPIDS cuDF. Each ran at 10 million, 100 million and 514 million events on one H100, once cold and then five times warm, and I kept the median of the warm runs. Reading Parquet dominated cuDF's time, so the fastest setup keeps the event table resident in GPU memory, where 514 million events load in about a second.
 
 <div class="paa" data-paa="gpu" data-src="{{ data }}gpu.json?v={{ build }}" markdown="1">
 | Events | DuckDB on Parquet | DuckDB in memory | cuDF on Parquet | cuDF in GPU memory |
@@ -106,26 +132,41 @@ The data step is where a GPU should help. I benchmarked eight of the agent's wor
 Total of the median times for eight workloads.
 </div>
 
-Resident in GPU memory, cuDF is about twice as fast as DuckDB in memory at every size, and three and a half times faster than DuckDB reading Parquet at 514 million events. Per query, a single H100 costs about the same as a right-sized CPU machine: around 20 cents per 1,000 queries at the largest size.
+With the table resident in GPU memory, cuDF is about twice as fast as DuckDB in memory at every size, and 3.5 times as fast as DuckDB reading Parquet at 514 million events. The gain is uneven across workloads. Against DuckDB in memory at 514 million events, cohort retention is 5.8 times faster on the GPU, while the drill-downs are slower there, at 0.34 seconds against 0.15 seconds. At December 2026 hourly prices and 514 million events, 1,000 queries cost about $0.20 on one H100 and $0.17 on a 32-vCPU machine running DuckDB in memory.
 
-For this agent answering one question at a time, though, the data step isn't the bottleneck: its queries took a median of 35 milliseconds per answer, about 0.01% of the answer's time. The models are the latency. The GPU earns its place where the data work is heavier or more frequent: larger tenants, many analysts at once, or a scheduled scan of every metric and segment for changes worth explaining before anyone asks.
+For this agent answering one question at a time, the data step is not the bottleneck. Across 123 completed answers on the 5-million-event warehouse, its queries took a median of 35 ms per answer, about 0.03% of the 137-second median. The models account for nearly all of the wait. The GPU matters where the data work is heavier or more frequent: larger tenants, many analysts at once, or a scheduled scan of every metric and segment for changes worth explaining.
 
-## What I'd tell a customer
+## Deployment
 
-The design is generic: any product whose users emit events plugs in through a config file that names its features, metrics and documents. For a customer deployment I'd start from this reference architecture and size it to their data and their users.
+Nothing in the design is specific to the simulated product. A product whose users emit events plugs in through a config file that names its features, metrics and documents. For a customer deployment I'd start from the reference architecture below and size it to their data and their users.
 
 <figure class="chart paa">
 {% include product-analytics-agent/reference-architecture.svg %}
-<figcaption>A reference architecture for a customer deployment. The models and the query engine run on GPU nodes; the agent, search index and UI on CPU nodes. A smaller deployment keeps the same services and uses hosted NIM endpoints instead of its own GPUs.</figcaption>
+<figcaption>A reference architecture for a customer deployment. The models and the query engine run on GPU nodes, and the agent, the search index and the UI run on CPU nodes. A smaller deployment keeps the same services and uses hosted NIM endpoints in place of its own GPUs.</figcaption>
 </figure>
 
-- **Small product, a few million events a month:** hosted NIM endpoints, DuckDB on a modest CPU machine and a standalone Milvus. No GPU of their own; the spend is tokens.
-- **Growing product, hundreds of millions of events, a team of analysts:** the query engine on one GPU with the event table resident, because concurrent drill-downs and scheduled scans start to queue on CPU. Self-host the small routing and guardrail model with NIM Operator, where its volume of short calls can make a dedicated GPU cheaper than paying per token; keep the large reasoning model hosted.
-- **Large enterprise, billions of events, many teams:** query-engine replicas on GPU nodes, each holding its tenant's or time range's data resident; self-hosted NIMs for every model on Kubernetes for data residency and predictable latency; Milvus in cluster mode with GPU indexing.
+The table gives a starting point at three sizes.
 
-In every case, the first deliverable is the answer key: a set of questions the team already knows the answers to. It is what tells you whether the agent is good enough to trust, and which part to fix next.
+| Deployment | Models | Query engine and search |
+| --- | --- | --- |
+| Small product, a few million events a month | Hosted NIM endpoints | DuckDB on a modest CPU machine and a standalone Milvus |
+| Growing product, hundreds of millions of events, a team of analysts | The small routing and guardrail model self-hosted with NIM Operator, the large reasoning model hosted | The query engine on one GPU with the event table resident |
+| Large enterprise, billions of events, many teams | Every model self-hosted as a NIM on Kubernetes | Query-engine replicas on GPU nodes, each holding one tenant's or time range's data resident, and Milvus in cluster mode with GPU indexing |
 
-The [technical deep dive]({{ '/projects/product-analytics-agent/deep-dive' | relative_url }}) covers the data model, simulator, retrieval, agent graph, evaluation method, full benchmarks, failure cases and deployment.
+The small deployment has no GPU of its own, and its spend is tokens. The growing one moves the query engine to a GPU because concurrent drill-downs and scheduled scans start to queue on CPU. It self-hosts the small model because that model's volume of short calls can make a dedicated GPU cheaper than paying per token. The large one self-hosts every model for data residency and predictable latency.
+
+At every size I'd build the answer key first, a set of questions the team already knows the answers to. The scores on it say whether the agent is good enough to trust and which part to fix next.
+
+## Next steps
+
+These four address the failures above, and the deep dive lists three more.
+
+1. Route an ambiguous question to one clarifying question back to the user, and score it.
+2. Resolve relative dates such as "last month" in code, which removes the January error.
+3. Use guided decoding on a self-hosted NIM, so a model reply can't fail to parse. Three of the agent's 126 runs failed that way.
+4. Tune the guardrail input rail so that it passes the questions the agent should clarify or decline itself.
+
+The [technical deep dive]({{ '/projects/product-analytics-agent/deep-dive' | relative_url }}) covers the data model, the simulator, retrieval, the agent graph, the evaluation method, the full benchmarks, the failure cases and the deployment.
 
 <script type="module" src="{{ js }}trace.js?v={{ build }}"></script>
 <script type="module" src="{{ js }}architecture.js?v={{ build }}"></script>

@@ -39,6 +39,14 @@ $lm-table-border-color:    $lm-border-color-01;
 
 $lm-logo-backdrop-color:   transparent;
 
+// Series in a figure and the kinds of callout, in a fixed order: blue, orange,
+// aqua. A categorical palette checked for colour-vision deficiency on each
+// scheme's background. Orange and aqua are below 3:1 on the light background,
+// so they colour marks, never text.
+$lm-series-color-1:        #257de0;
+$lm-series-color-2:        #f47230;
+$lm-series-color-3:        #00b894;
+
 // Search: the text a query matched, and the chosen result
 $lm-highlight-color:       #fff0a6;
 $lm-selected-color:        color.adjust($lm-brand-color, $lightness: 43%);
@@ -72,6 +80,10 @@ $dm-table-border-color:    $dm-border-color-01;
 // Off-white tile behind logos drawn in dark ink on a transparent background
 $dm-logo-backdrop-color:   #e6e6e6;
 
+$dm-series-color-1:        #338ced;
+$dm-series-color-2:        #e76624;
+$dm-series-color-3:        #00a888;
+
 $dm-highlight-color:       #5a4a12;
 $dm-selected-color:        color.adjust($dm-background-color, $lightness: 10%);
 
@@ -103,6 +115,10 @@ $dm-selected-color:        color.adjust($dm-background-color, $lightness: 10%);
   --table-border-color: #{$lm-table-border-color};
 
   --logo-backdrop-color: #{$lm-logo-backdrop-color};
+
+  --series-color-1: #{$lm-series-color-1};
+  --series-color-2: #{$lm-series-color-2};
+  --series-color-3: #{$lm-series-color-3};
 
   --highlight-color: #{$lm-highlight-color};
   --selected-color: #{$lm-selected-color};
@@ -140,6 +156,10 @@ $dm-selected-color:        color.adjust($dm-background-color, $lightness: 10%);
   --table-border-color: #{$dm-table-border-color};
 
   --logo-backdrop-color: #{$dm-logo-backdrop-color};
+
+  --series-color-1: #{$dm-series-color-1};
+  --series-color-2: #{$dm-series-color-2};
+  --series-color-3: #{$dm-series-color-3};
 
   --highlight-color: #{$dm-highlight-color};
   --selected-color: #{$dm-selected-color};
@@ -193,6 +213,10 @@ $table-header-border: var(--table-header-border);
 $table-border-color: var(--table-border-color);
 
 $logo-backdrop-color: var(--logo-backdrop-color);
+
+$series-color-1: var(--series-color-1);
+$series-color-2: var(--series-color-2);
+$series-color-3: var(--series-color-3);
 
 $highlight-color: var(--highlight-color);
 $selected-color: var(--selected-color);
@@ -372,6 +396,64 @@ figure > img {
 }
 
 figcaption {
+  font-size: $small-font-size;
+}
+
+
+
+/**
+ * Callouts
+ */
+// A few sentences set apart on a project page, written with the callout tag
+// of _plugins/callout.rb. The label and icon name the kind, so the colour of
+// the rule and the tint is never the only cue. The text keeps the text colour.
+.callout {
+  --callout-color: #{$brand-color};
+
+  margin-bottom: calc($spacing-unit / 2);
+  padding: 10px 14px;
+  border-left: 3px solid var(--callout-color);
+  background: color-mix(in srgb, var(--callout-color) 9%, transparent);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.callout-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-size: $small-font-size;
+  font-weight: 600;
+
+  svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--callout-color);
+  }
+}
+
+.callout-key {
+  --callout-color: #{$series-color-1};
+}
+
+.callout-result {
+  --callout-color: #{$series-color-3};
+}
+
+.callout-limitation {
+  --callout-color: #{$series-color-2};
+}
+
+// A method note can be skipped, so it is the quietest: outlined, untinted
+// and in smaller text
+.callout-method {
+  border: 1px solid $border-color-01;
+  border-radius: 6px;
+  background: none;
   font-size: $small-font-size;
 }
 

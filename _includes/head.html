@@ -58,7 +58,6 @@
   {%- comment -%} Not deferred: it must set the saved theme before the first paint {%- endcomment %}
   <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ build }}"></script>
   <script src="{{ '/assets/js/menu.js' | relative_url }}?v={{ build }}" defer></script>
-  <script src="{{ '/assets/js/lightbox.js' | relative_url }}?v={{ build }}" defer></script>
   {%- comment -%} The index is tagged like the assets, so it always matches the notes' ids {%- endcomment %}
   <script src="{{ '/assets/js/search.js' | relative_url }}?v={{ build }}" data-index="{{ '/notes/search.json' | relative_url }}?v={{ build }}" defer></script>
   {%- comment -%} Notes, and any other page with math: true in its front matter {%- endcomment %}

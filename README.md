@@ -57,6 +57,10 @@ A page's screenshots sit in `<div class="shot-gallery">` grids of `<figure>`s, a
 
 A project page sets a few sentences apart as a callout, written `{% callout key %}` ... `{% endcallout %}`, where the kind is `key`, `result`, `method` or `limitation`. `_plugins/callout.rb` writes the `<aside>` with the kind's label and its icon from `_includes/icons`, so every page names a kind the same way, and an unknown kind fails the build. The rule down the left and the tint take the kind's colour from the series colours, blue for a key idea, aqua for a result and orange for a limitation, while the label and the text keep the text colour. A method note is outlined, untinted and in smaller text.
 
+## Conventions
+
+Project pages are written to [docs/writing.md](docs/writing.md), and their callouts, diagrams and charts are drawn to [docs/figures.md](docs/figures.md). The `docs` folder is excluded from the built site.
+
 ## Search
 
 Notes are searched by topic, note and defined term. A note marks each term it defines in bold, and `_plugins/search.rb` gives every bold term an id from its text, e.g. `/notes/probability/moments#variance`, so a result opens at the definition, which is highlighted. A term defined twice in one note, as `expectation` is in Moments, keeps its first id and the repeat takes the next number, `expectation-2`. Renaming a bold term changes its id, which breaks links to the old one. The plugin publishes the topics, notes and terms as `/notes/search.json`, about 20 KB compressed.

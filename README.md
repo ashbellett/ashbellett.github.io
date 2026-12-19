@@ -76,6 +76,10 @@ bayesian-statistics/computational-inference:
 
 where `text` is the word as written, `before` the words just before it since the last formula or link, `target` the definition as note and id, and an optional `use` picks the second or later of several uses with the same words before them. The build fails if a listed use or target is not found, so after editing a note's text near a listed word, or renaming a bold term, update its entry. The list was made by judging each use of each single word against its definition; a new note's single words are not linked until they are added.
 
+## Links
+
+`_plugins/link-check.rb` fails the build, locally and in CI, if a page links to a page, file or id that the site does not have, and lists each as `page: link`. It reads the written site, so it covers the layouts' links, an inline SVG's references and the data files that scripts fetch, and it finds a path as GitHub Pages serves it: `/notes` from `notes.html` or `notes/index.html`. Links to other sites are not fetched.
+
 ## Analytics
 
 Production builds load two analytics services; local builds load neither. [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) counts page views, its site token being `analytics` in `_config.yml`. [PostHog](https://posthog.com/) records page views, clicks, time on page and Core Web Vitals, configured under `posthog` in `_config.yml`. PostHog's library comes from its CDN, always at the latest release, and `assets/js/analytics.js` starts it, because the Content Security Policy blocks PostHog's usual inline snippet. It runs in cookieless mode, so it stores nothing in the browser and needs no consent banner. PostHog's servers tell visitors apart with a daily hash, which requires *Cookieless server hash mode* in the project's settings; without it, PostHog drops every event. Session replay does not work without cookies. The Content Security Policy reads PostHog's hosts from `_config.yml`, so moving to another region needs no other change.

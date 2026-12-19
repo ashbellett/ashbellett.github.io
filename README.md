@@ -55,6 +55,92 @@ Product Analytics Agent has two pages: a short post, `/projects/product-analytic
 
 A page's screenshots sit in `<div class="shot-gallery">` grids of `<figure>`s, and any of them opens full size over the darkened page when clicked. The page layout adds the viewer, a modal `<dialog>` in `_includes/lightbox.html`, to a page with a gallery, and `assets/js/lightbox.js` makes each screenshot a button that opens it there with its caption. A click anywhere or Escape closes it. Without JavaScript the screenshots are plain images.
 
+## Writing
+
+Project pages are written to these conventions. The notes keep their own form.
+
+Voice:
+
+- First person singular for what I built, ran and decided: "I benchmarked", not "we" or "the author".
+- "You" only for something the reader does, such as playing the game or using a figure.
+- The thing that acts is the subject: "the agent plans", "the server decides every hit".
+- Present tense for what a system does, past tense for what was run and measured.
+- Australian spelling. Contractions are fine.
+
+Structure:
+
+- The opening paragraph says what the project is, what it found or where it stands, and links to the code or to the thing itself.
+- An analysis or a system then goes problem, method, results, limitations, what next. A showcase goes what it is, how it plays, what is in it.
+- Headings are in sentence case and name their content, such as "Results" or "GPU benchmarks". They are not questions and have no colon.
+- A term is defined where it first appears and keeps one name. A "sliding window" does not become "forgetting" two paragraphs later.
+- The text introduces every figure and table before it appears.
+
+Sentences:
+
+- One claim to a sentence, stated plainly, with its reason or its number beside it.
+- A colon introduces a list, a definition or an example. It does not set up a reveal, as in "The question is simple: why?".
+- A paragraph does not end on a short sentence for effect. "It isn't free." becomes what it costs.
+- No italics for contrast ("*what* moved but rarely *why*"), no rhetorical questions, and no "not X but Y" where Y alone says it.
+- A list in a sentence has as many items as there are things, not three for the rhythm.
+- No em dashes. Use commas, brackets or a new sentence.
+- No serial comma: "features, metrics and documents".
+- No words that claim what the page should show: "simply", "clearly", "powerful", "seamless", "robust".
+
+Lists and tables:
+
+- Bullets are for items the reader scans or compares, such as spells or settings. Reasoning stays in paragraphs.
+- Items that share attributes go in a table. A bold name and a colon at the start of a bullet is for a list of named things only.
+
+Numbers:
+
+- Words for one to twelve when counting things, and numerals from 13: "five spells", "31 spells". Always numerals with a unit symbol, in a range, for a result and in a table: "35 ms", "2 to 10 players".
+- SI symbols after a space ("200 kB"), "%" closed up, "to" in a range, and dates as day, month, year ("8 to 14 March 2026").
+- A result says what it was measured over and how sure it is: the questions, runs or replications behind it, and what any "±" or band means.
+- A comparison names both sides and the measure: "95% of diagnostic runs, against 74% for RAG". A rounded figure takes "about".
+- A claim that one thing does better than another points to the figure or table that shows it. What was not tested is said beside the result, not only in a limitations section.
+
+Captions and links:
+
+- A chart's or diagram's caption is full sentences: what it shows, then what to notice in it. A screenshot's caption is a label with no full stop, such as "The forest from the air".
+- Alt text describes what is in the picture for someone who cannot see it.
+- A link's text names where it goes.
+
+## Figures and callouts
+
+Project pages draw their callouts, diagrams and charts to these conventions, so that a figure on one page reads like a figure on another.
+
+### Callouts
+
+A callout sets apart a few sentences that a reader skimming the page should still meet. There are four kinds, each an `<aside>` with a label and an icon, so colour is never the only thing that tells them apart.
+
+| Kind | Holds | Drawn as |
+| --- | --- | --- |
+| Key idea | The one thing to take from a section | A blue rule down the left and a faint blue tint |
+| Result | A headline finding, with its number and what it was measured over | An aqua rule and a faint aqua tint |
+| Method | How something was measured or built, which a reader can skip | A hairline border all round, no tint, smaller text |
+| Limitation | Where a result does not hold, or what was not tested | An orange rule and a faint orange tint |
+
+- The label and the text are in the text colour. Only the rule and the icon take the kind's colour, because orange and aqua are below 3:1 as text on the light background.
+- A callout holds at most three sentences. Anything longer is a section.
+- A section has at most one key idea, and a callout does not repeat the sentence before it. The page reads in order with its callouts in place.
+- Callouts do not nest and hold no headings or figures. A formula or a short list is fine.
+
+### Diagrams and charts
+
+- A figure is an inline SVG in `<figure class="chart">`, drawn 800 units wide, the width of the content, so a unit is a pixel on a desktop.
+- Strokes come in three weights: 1 for gridlines, axes and outlines, 1.5 for connectors, arrows and reference lines, and 2 for data lines and the one box a diagram emphasises. Joins and caps are round.
+- Nothing is framed: no box round the plot, the legend or the figure. A chart keeps its baseline and hairline horizontal gridlines, with no vertical gridlines on a time axis and no tick marks.
+- Labels sit on the data: a series is named at the end of its line, a bar carries its value, a region is named inside it. A legend is for more than four series or labels that would collide, and then it sits above the plot with no box.
+- Text in a figure is in the page's font and the text colour, in sentence case, 13 units for labels and 11.5 for secondary text. It never takes a series' colour.
+- Neutral colours are the site's variables. Series take one palette in a fixed order, blue, orange then aqua, and a thing keeps its colour in every figure on a page. Colour always has a second cue: a label, a dash pattern or a marker.
+- An uncertainty band is its series' colour at 20% opacity with no outline, and the caption says what interval it is.
+- A reference line, such as a change point or a target, is dashed, in the secondary colour, and named on the line.
+- A box is a rectangle with a corner radius of 6 and a hairline outline on the page's background. A group is a dashed hairline frame with its name at the top left. A tag is a pill.
+- There is one arrowhead, a filled triangle 7 units long. Connectors run horizontally and vertically with right-angle turns and do not cross a box.
+- Icons are drawn like those in `_includes/icons`: a 24-unit grid, a stroke of 2, round caps and joins, no fill, `currentColor`. An icon appears only where it says something, such as a callout's kind or a link that leaves the site.
+- Every figure has `role="img"` and a title that says what it shows, and a chart's numbers are also on the page as a table.
+- Every colour is a CSS variable with a light and a dark value.
+
 ## Search
 
 Notes are searched by topic, note and defined term. A note marks each term it defines in bold, and `_plugins/search.rb` gives every bold term an id from its text, e.g. `/notes/probability/moments#variance`, so a result opens at the definition, which is highlighted. A term defined twice in one note, as `expectation` is in Moments, keeps its first id and the repeat takes the next number, `expectation-2`. Renaming a bold term changes its id, which breaks links to the old one. The plugin publishes the topics, notes and terms as `/notes/search.json`, about 20 KB compressed.

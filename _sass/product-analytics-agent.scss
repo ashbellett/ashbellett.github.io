@@ -1,13 +1,13 @@
 // The Product Analytics Agent report's interactive figures
-// (assets/js/product-analytics-agent). Series colours are the first three slots
-// of a categorical palette checked for colour-vision deficiency, in each scheme:
-// 1 the agent and cuDF, 2 the baselines and DuckDB, 3 the ablations.
+// (assets/js/product-analytics-agent). Series colours are the site's, from
+// _sass/main.scss: 1 the agent and cuDF, 2 the baselines and DuckDB, 3 the
+// ablations.
 @use "main" as m;
 
 .paa {
-  --paa-1: #257de0;
-  --paa-2: #f47230;
-  --paa-3: #00b894;
+  --paa-1: #{m.$series-color-1};
+  --paa-2: #{m.$series-color-2};
+  --paa-3: #{m.$series-color-3};
   --paa-text: var(--text-color);
   --paa-text-secondary: #666666;
   --paa-grid: #e6e6e6;
@@ -18,9 +18,6 @@
   --paa-pressed: #eef4fc;
 
   @include m.dark-mode {
-    --paa-1: #338ced;
-    --paa-2: #e76624;
-    --paa-3: #00a888;
     --paa-text-secondary: #9c9c9c;
     --paa-grid: #2c2c2c;
     --paa-axis: #4d4d4d;

@@ -22,7 +22,7 @@ docs/figures; README.md says how they get here.
 
 # Contextual Bandits
 
-A contextual bandit is a repeated choice among a few options, called arms, where a number seen before each choice changes which arm is best. This project simulates one whose rewards change twice without warning. The agent models each arm with a Gaussian process, chooses by Thompson sampling and forgets observations older than 200 rounds. Over 3,000 rounds it lost 105.5 ± 2.7 in expected reward against always pulling the best arm. The same agent without forgetting lost 395.2 ± 19.8, and choosing uniformly at random loses 933. The code and the method notes are on [GitHub](https://github.com/ashbellett/contextual-bandits).
+A contextual bandit is a repeated choice among a few options, called arms, where a number seen before each choice changes which arm is best. This project simulates one whose rewards change twice without warning. The agent models each arm with a Gaussian process, chooses by Thompson sampling and forgets observations older than 200 rounds. Over 3&nbsp;000 rounds it lost 105.5 ± 2.7 in expected reward against always pulling the best arm. The same agent without forgetting lost 395.2 ± 19.8, and choosing uniformly at random loses 933. The code and the method notes are on [GitHub](https://github.com/ashbellett/contextual-bandits).
 
 ## The problem
 
@@ -104,17 +104,17 @@ which carries the sliding window of Garivier and Moulines (2011) over to Gaussia
 
 The window counts rounds. Had it kept each arm's last $$W$$ pulls, an arm that looked bad before a change would stop being pulled, keep its old posterior and might never be tried again. Counted in rounds, an arm left alone for $$W$$ rounds has no observations, its posterior is the prior again and its draws are wide enough to win a pull.
 
-The size of the window trades two costs. A short window forgets a change quickly and always works from few observations, so the agent goes on exploring while nothing changes. A long window learns the curves well and is slow to drop them. For a sliding-window bandit with $$\Upsilon_T$$ change points in $$T$$ rounds the two costs balance at a window of order $$\sqrt{T\log T/\Upsilon_T}$$ (Garivier and Moulines, 2011), which is 110 rounds for 3,000 rounds and two change points. The main experiments use $$W=200,$$ and the last part of the results tries six sizes.
+The size of the window trades two costs. A short window forgets a change quickly and always works from few observations, so the agent goes on exploring while nothing changes. A long window learns the curves well and is slow to drop them. For a sliding-window bandit with $$\Upsilon_T$$ change points in $$T$$ rounds the two costs balance at a window of order $$\sqrt{T\log T/\Upsilon_T}$$ (Garivier and Moulines, 2011), which is 110 rounds for 3&nbsp;000 rounds and two change points. The main experiments use $$W=200,$$ and the last part of the results tries six sizes.
 
 ### Experiments
 
-I ran the agent in two environments. In the stationary environment the curves stay in their first regime for 1,000 rounds and the agent keeps every observation. In the piecewise-stationary environment the curves change at rounds 1,000 and 2,000 of 3,000, and the agent uses the window. The table gives the settings.
+I ran the agent in two environments. In the stationary environment the curves stay in their first regime for 1&nbsp;000 rounds and the agent keeps every observation. In the piecewise-stationary environment the curves change at rounds 1&nbsp;000 and 2&nbsp;000 of 3&nbsp;000, and the agent uses the window. The table gives the settings.
 
 | Setting | Stationary | Piecewise-stationary |
 |---|---|---|
 | Arms | 3 | 3 |
-| Rounds | 1,000 | 3,000 |
-| Change points | none | rounds 1,000 and 2,000 |
+| Rounds | 1&nbsp;000 | 3&nbsp;000 |
+| Change points | none | rounds 1&nbsp;000 and 2&nbsp;000 |
 | Reward noise $$\sigma$$ | 0.1 | 0.1 |
 | Window | none | 200 rounds |
 | Hyperparameter refit | every 25 pulls of an arm | every 25 pulls of an arm |
@@ -139,7 +139,7 @@ Every run has 30 replications, each with its own contexts, noise and draws from 
 
 ### Stationary environment
 
-The figure compares the agent with the two simpler reward models. The agent's cumulative regret after 1,000 rounds was 13.7 ± 2.2, and 9.1 of it came in the first 100 rounds. Over the last 100 rounds it lost 0.002 a round. The linear model ended at 225.9 ± 7.8 and the agent with no context at 260.1 ± 3.2, against 283 for choosing uniformly at random. A straight line or a single number per arm can't follow curves whose best arm changes five times.
+The figure compares the agent with the two simpler reward models. The agent's cumulative regret after 1&nbsp;000 rounds was 13.7 ± 2.2, and 9.1 of it came in the first 100 rounds. Over the last 100 rounds it lost 0.002 a round. The linear model ended at 225.9 ± 7.8 and the agent with no context at 260.1 ± 3.2, against 283 for choosing uniformly at random. A straight line or a single number per arm can't follow curves whose best arm changes five times.
 
 <figure class="chart">
 {% include contextual-bandits/stationary-regret.svg %}
@@ -161,12 +161,12 @@ The last comparison in this environment keeps the Gaussian processes and changes
 </figure>
 
 {% callout result %}
-With fixed curves the upper confidence bound lost less than Thompson sampling, 9.9 ± 0.8 against 13.7 ± 2.2 over 1,000 rounds. That is one environment and one width for the bound.
+With fixed curves the upper confidence bound lost less than Thompson sampling, 9.9 ± 0.8 against 13.7 ± 2.2 over 1&nbsp;000 rounds. That is one environment and one width for the bound.
 {% endcallout %}
 
 The table gives each policy's cumulative regret and how often its learned best arm, the arm with the highest posterior mean, was the best arm.
 
-| Policy | Cumulative regret after 1,000 rounds | Contexts where the learned best arm is best |
+| Policy | Cumulative regret after 1&nbsp;000 rounds | Contexts where the learned best arm is best |
 |---|---|---|
 | Thompson sampling, the agent | 13.7 ± 2.2 | 97% |
 | Upper confidence bound | 9.9 ± 0.8 | 98% |
@@ -177,7 +177,7 @@ The table gives each policy's cumulative regret and how often its learned best a
 
 ### Piecewise-stationary environment
 
-The figure shows the agent with its 200-round window beside the same agent with no window and the one told the change points. After the change at round 1,000 the windowed agent's regret climbs for about 200 rounds and flattens, and it ended at 105.5 ± 2.7. Without a window the agent ended at 395.2 ± 19.8, 3.7 times as much.
+The figure shows the agent with its 200-round window beside the same agent with no window and the one told the change points. After the change at round 1&nbsp;000 the windowed agent's regret climbs for about 200 rounds and flattens, and it ended at 105.5 ± 2.7. Without a window the agent ended at 395.2 ± 19.8, 3.7 times as much.
 
 <figure class="chart">
 {% include contextual-bandits/piecewise-regret.svg %}
@@ -186,7 +186,7 @@ The figure shows the agent with its 200-round window beside the same agent with 
 
 The table splits regret by regime. Without a window each change costs more than the last, 138.3 in the second regime and 243.2 in the third, because each leaves more old observations to outweigh. In the 200 rounds after the second change that agent lost 0.41 a round, which is worse than the 0.33 of choosing uniformly at random. Its posterior was confident about curves that had gone.
 
-| Policy | Regime 1 | Regime 2 | Regime 3 | All 3,000 rounds |
+| Policy | Regime 1 | Regime 2 | Regime 3 | All 3&nbsp;000 rounds |
 |---|---|---|---|---|
 | Window of 200 rounds, the agent | 25.8 ± 1.2 | 39.5 ± 1.3 | 40.2 ± 2.2 | 105.5 ± 2.7 |
 | No window | 13.7 ± 2.2 | 138.3 ± 4.7 | 243.2 ± 17.2 | 395.2 ± 19.8 |
@@ -199,7 +199,7 @@ The table splits regret by regime. Without a window each change costs more than 
 The window has a price while nothing changes. In the first regime the windowed agent lost 25.8 ± 1.2 and the agent that keeps everything lost 13.7 ± 2.2. The agent told the change points ended at 35.5 ± 2.7, so about two thirds of the windowed agent's regret comes from not knowing when the curves change. With the same window the upper confidence bound ended at 102.9 ± 2.4, and its difference from Thompson sampling's 105.5 ± 2.7 is 2.6 ± 3.6, too small for 30 replications to separate.
 
 {% callout result %}
-A 200-round window cut the agent's regret over 3,000 rounds and two changes from 395.2 ± 19.8 to 105.5 ± 2.7. An agent told when the curves changed lost 35.5 ± 2.7.
+A 200-round window cut the agent's regret over 3&nbsp;000 rounds and two changes from 395.2 ± 19.8 to 105.5 ± 2.7. An agent told when the curves changed lost 35.5 ± 2.7.
 {% endcallout %}
 
 The figure below shows the windowed agent's posteriors after the last round of one replication. Each arm rests on 55 to 89 observations where the stationary agent had 275 to 363, and the bands are wider wherever an arm has not been pulled lately.
@@ -225,7 +225,7 @@ The last figure and the table give cumulative regret for every size. In the piec
 <figcaption>Cumulative regret at the end of a run against window size, as the mean of 30 replications. Each bar through a point is a 95% confidence interval for the mean.</figcaption>
 </figure>
 
-| Window in rounds | Piecewise-stationary, 3,000 rounds | Stationary, 1,000 rounds |
+| Window in rounds | Piecewise-stationary, 3&nbsp;000 rounds | Stationary, 1&nbsp;000 rounds |
 |---|---|---|
 | 25 | 335.6 ± 4.9 | 107.3 ± 2.5 |
 | 50 | 203.2 ± 3.8 | 65.2 ± 1.7 |
@@ -238,11 +238,11 @@ The last figure and the table give cumulative regret for every size. In the piec
 ## Limitations
 
 {% callout limitation %}
-Every result comes from one simulated environment with one family of reward curves, one noise level and a change every 1,000 rounds. The curves were built to oscillate, so the linear model and the agent with no context fail by construction.
+Every result comes from one simulated environment with one family of reward curves, one noise level and a change every 1&nbsp;000 rounds. The curves were built to oscillate, so the linear model and the agent with no context fail by construction.
 {% endcallout %}
 
 - The context is one number, and the reward curves, the agent's code and every figure assume it.
-- I chose the window of 200 rounds knowing the curves change every 1,000 rounds. Without that knowledge the size is a guess.
+- I chose the window of 200 rounds knowing the curves change every 1&nbsp;000 rounds. Without that knowledge the size is a guess.
 - All three curves change at once and abruptly. A slow drift and a change to one arm were not tested.
 - The upper confidence bound ran at one width, 2, so its lead over Thompson sampling in the stationary environment is for that width.
 - The agent has no regret bound. The one for Gaussian-process Thompson sampling assumes known hyperparameters and no contexts.

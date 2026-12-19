@@ -3,6 +3,14 @@ layout: page
 title: "Product Analytics Agent: technical deep dive"
 description: "How the Product Analytics Agent is built, evaluated and deployed: data model, simulator, retrieval, agent graph, results, GPU benchmarks, failure cases and Kubernetes."
 permalink: /projects/product-analytics-agent/deep-dive
+project: true
+image:
+  path: /assets/img/projects/product-analytics-agent.jpg
+  width: 640
+  height: 360
+  alt: "A reference architecture for deploying the Product Analytics Agent"
+twitter:
+  card: summary_large_image
 ---
 
 {%- comment -%}

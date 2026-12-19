@@ -1,0 +1,328 @@
+// The Product Analytics Agent report's interactive figures
+// (assets/js/product-analytics-agent). Series colours are the first three slots
+// of a categorical palette checked for colour-vision deficiency, in each scheme:
+// 1 the agent and cuDF, 2 the baselines and DuckDB, 3 the ablations.
+@use "main" as m;
+
+.paa {
+  --paa-1: #257de0;
+  --paa-2: #f47230;
+  --paa-3: #00b894;
+  --paa-text: var(--text-color);
+  --paa-text-secondary: #666666;
+  --paa-grid: #e6e6e6;
+  --paa-axis: #b3b3b3;
+  --paa-border: #d9d9d9;
+  --paa-surface-2: #ffffff;
+  --paa-hover: rgb(0 0 0 / 4%);
+  --paa-pressed: #eef4fc;
+
+  @include m.dark-mode {
+    --paa-1: #338ced;
+    --paa-2: #e76624;
+    --paa-3: #00a888;
+    --paa-text-secondary: #9c9c9c;
+    --paa-grid: #2c2c2c;
+    --paa-axis: #4d4d4d;
+    --paa-border: #3a3a3a;
+    --paa-surface-2: #222222;
+    --paa-hover: rgb(255 255 255 / 5%);
+    --paa-pressed: #1d2a3a;
+  }
+
+  margin: 0 0 m.$spacing-unit;
+  font-size: 0.9375em;
+}
+
+.paa-figure {
+  margin: 0;
+
+  figcaption {
+    margin-top: 6px;
+    color: var(--paa-text-secondary);
+  }
+
+  // Recharts sizes its own SVG; the site's figure rules would stretch it
+  .recharts-surface {
+    overflow: visible;
+  }
+}
+
+.paa-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.paa-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--paa-border);
+  border-radius: 6px;
+  overflow: hidden;
+
+  button {
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 0.875em;
+    color: var(--paa-text);
+    background: none;
+    border: none;
+    border-right: 1px solid var(--paa-border);
+    cursor: pointer;
+
+    &:last-child {
+      border-right: none;
+    }
+
+    &:hover {
+      background: var(--paa-hover);
+    }
+
+    &[aria-pressed="true"] {
+      font-weight: 600;
+      background: var(--paa-pressed);
+    }
+  }
+}
+
+.paa-link,
+.paa .link {
+  padding: 0;
+  font: inherit;
+  color: var(--link-base-color);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.paa-table,
+.paa .table-wrap {
+  overflow-x: auto;
+
+  table {
+    margin-bottom: 8px;
+    font-size: 0.875em;
+  }
+}
+
+.paa-muted,
+.paa .muted {
+  color: var(--paa-text-secondary);
+  font-size: 0.875em;
+}
+
+// Architecture diagram
+.paa-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+
+  text {
+    fill: var(--paa-text);
+    font-size: 13px;
+  }
+
+  .paa-sub {
+    fill: var(--paa-text-secondary);
+    font-size: 11px;
+  }
+
+  .paa-node rect {
+    fill: var(--background-color);
+    stroke: var(--paa-axis);
+  }
+
+  .paa-node.spine rect {
+    fill: var(--paa-pressed);
+    stroke: var(--paa-1);
+  }
+
+  .paa-node.required rect {
+    stroke: var(--paa-1);
+    stroke-width: 2.5;
+  }
+
+  .paa-node.required text {
+    font-weight: 600;
+  }
+
+  .paa-node.used rect {
+    stroke: var(--paa-1);
+  }
+
+  .paa-node.service rect {
+    fill: var(--paa-surface-2);
+  }
+
+  .paa-edge {
+    fill: none;
+    stroke: var(--paa-grid);
+    stroke-width: 1.5;
+
+    &.live {
+      stroke: var(--paa-axis);
+    }
+
+    &.faint {
+      stroke: var(--paa-grid);
+    }
+
+    &.dashed {
+      stroke-dasharray: 4 4;
+    }
+  }
+
+  .paa-arrowhead {
+    fill: var(--paa-axis);
+  }
+}
+
+// Trace replay
+.paa-question {
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.paa-trace-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: 16px;
+
+  @media screen and (max-width: m.$on-palm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.paa-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 4px 8px;
+    font: inherit;
+    font-size: 0.875em;
+    text-align: left;
+    color: var(--paa-text);
+    background: none;
+    border: none;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--paa-hover);
+    }
+
+    &[aria-current="step"] {
+      background: var(--paa-pressed);
+      border-left-color: var(--paa-1);
+    }
+  }
+}
+
+.paa-step-node {
+  display: block;
+  font-weight: 600;
+}
+
+.paa-step-summary {
+  display: block;
+  overflow: hidden;
+  color: var(--paa-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paa-step-detail {
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--paa-border);
+  border-radius: 6px;
+}
+
+.paa-step-title {
+  font-weight: 600;
+}
+
+.paa-code {
+  max-height: 16em;
+  overflow: auto;
+  font-size: 0.8125em;
+}
+
+.paa-wrap {
+  white-space: pre-wrap;
+}
+
+.paa-step-nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+
+  button {
+    padding: 4px 12px;
+    font: inherit;
+    color: var(--paa-text);
+    background: none;
+    border: 1px solid var(--paa-border);
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+}
+
+.paa-headline {
+  font-weight: 600;
+}
+
+// The chat UI's answer pieces, reused in the replay
+.paa {
+  .cites {
+    white-space: nowrap;
+  }
+
+  .cite {
+    margin: 0 2px;
+    padding: 0 4px;
+    font: inherit;
+    font-size: 0.8125em;
+    color: var(--link-base-color);
+    background: var(--paa-pressed);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .chart {
+    margin: 12px 0;
+
+    figcaption {
+      display: flex;
+      justify-content: space-between;
+      margin: 0 0 6px;
+      color: var(--paa-text);
+    }
+  }
+
+  // Chart.tsx's own variable names
+  --series-1: var(--paa-1);
+  --series-2: var(--paa-2);
+  --series-3: var(--paa-3);
+  --grid: var(--paa-grid);
+  --axis: var(--paa-axis);
+  --text-primary: var(--paa-text);
+  --text-secondary: var(--paa-text-secondary);
+  --surface-2: var(--paa-surface-2);
+  --border: var(--paa-border);
+  --hover: var(--paa-hover);
+}

@@ -67,14 +67,28 @@
 // Trace replay. Before its module has run, the page keeps room for the replay
 // at its first step, so nothing below it moves when the replay mounts. A
 // reader without scripting sees the short list at its own height. The heights
-// are measured, in the replay's 15px ems: measure again if the recorded run's
-// number of steps changes.
+// are measured, in the replay's 15px ems, and rounded up. Narrower screens wrap
+// its text onto more lines, so each width up to which a line is added has its
+// own height. Measure again if the recorded run or the replay's text changes.
+$paa-trace-heights: (
+  639px: 50.9em,
+  m.$on-palm: 61.8em,
+  486px: 63.3em,
+  456px: 64.8em,
+  423px: 66.2em,
+  351px: 67.7em,
+  340px: 69.1em,
+);
+
 @media (scripting: enabled) {
   .paa[data-paa="trace"] {
     min-height: 49.5em;
 
-    @media screen and (max-width: m.$on-palm) {
-      min-height: 60em;
+    // Widest first, so a narrower screen's rule wins.
+    @each $max-width, $height in $paa-trace-heights {
+      @media screen and (max-width: $max-width) {
+        min-height: $height;
+      }
     }
   }
 }

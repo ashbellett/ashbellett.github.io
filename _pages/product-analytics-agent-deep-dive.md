@@ -261,6 +261,11 @@ The agent anchored on a coincidence and spent its rounds confirming it; a gradua
 
 The system installs on a Kubernetes cluster with one Helm chart. Locally it runs on kind, a cluster inside Docker; the same chart targets a GPU cluster by changing values.
 
+<figure class="chart paa">
+{% include product-analytics-agent/reference-architecture.svg %}
+<figcaption>The reference architecture for a customer: the same services as the local install, with the models self-hosted as NIMs on GPU nodes, the query engine on a GPU with the event table resident, and a scheduled change scan.</figcaption>
+</figure>
+
 | Workload | What it runs | Notes |
 | --- | --- | --- |
 | UI | The React app, behind nginx | Proxies the API on the same origin, with buffering off for streamed traces |

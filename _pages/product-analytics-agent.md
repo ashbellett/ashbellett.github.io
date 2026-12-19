@@ -114,6 +114,11 @@ For this agent answering one question at a time, though, the data step isn't the
 
 The design is generic: any product whose users emit events plugs in through a config file that names its features, metrics and documents. For a customer deployment I'd start from this reference architecture and size it to their data and their users.
 
+<figure class="chart paa">
+{% include product-analytics-agent/reference-architecture.svg %}
+<figcaption>A reference architecture for a customer deployment. The models and the query engine run on GPU nodes; the agent, search index and UI on CPU nodes. A smaller deployment keeps the same services and uses hosted NIM endpoints instead of its own GPUs.</figcaption>
+</figure>
+
 - **Small product, a few million events a month:** hosted NIM endpoints, DuckDB on a modest CPU machine and a standalone Milvus. No GPU of their own; the spend is tokens.
 - **Growing product, hundreds of millions of events, a team of analysts:** the query engine on one GPU with the event table resident, because concurrent drill-downs and scheduled scans start to queue on CPU. Self-host the small routing and guardrail model with NIM Operator, where its volume of short calls can make a dedicated GPU cheaper than paying per token; keep the large reasoning model hosted.
 - **Large enterprise, billions of events, many teams:** query-engine replicas on GPU nodes, each holding its tenant's or time range's data resident; self-hosted NIMs for every model on Kubernetes for data residency and predictable latency; Milvus in cluster mode with GPU indexing.

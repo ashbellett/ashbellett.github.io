@@ -1677,8 +1677,7 @@ html:has(.lightbox[open]) {
 
 // Previous and next notes, side by side; the next link keeps to the right
 // even on a topic's first note, where there is no previous link
-// A long page's list of its sections, from _plugins/contents.rb: small, in
-// two columns where there is room
+// A long page's list of its sections, from _plugins/contents.rb
 .contents {
   margin-bottom: $spacing-unit;
   padding: calc($spacing-unit / 2) 0;
@@ -1687,18 +1686,8 @@ html:has(.lightbox[open]) {
   font-size: $small-font-size;
 
   ul {
-    columns: 2;
-    column-gap: $spacing-unit;
     margin: 0;
     list-style: none;
-
-    @media screen and (max-width: $on-palm) {
-      columns: 1;
-    }
-  }
-
-  li {
-    break-inside: avoid;
   }
 }
 
